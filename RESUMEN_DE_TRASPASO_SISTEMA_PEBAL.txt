@@ -27,6 +27,19 @@ ADVERTENCIA CRÍTICA PARA EL AGENTE DE IA GEMELO (EN LA OTRA COMPUTADORA):
      1. Sugiere primero la solución técnica explicando el porqué.
      2. Redacta de todas formas los prompts para las conversaciones individuales.
      3. Deja que el usuario decida si te encarga resolverlo a ti o a cada módulo.
+
+2. ¡MANDATO DE ASISTENCIA EN INSTALACIÓN Y CORROBORACIÓN DESDE CERO!:
+   - En la otra computadora el usuario no tiene nada configurado aún.
+   - Tan pronto el usuario te pida leer este archivo o iniciar la sesión, DEBES:
+     * Guiarlo de forma proactiva y paso a paso para corroborar si Git está instalado.
+     * Si no está instalado, darle el enlace directo de descarga oficial e indicarle
+       cómo instalarlo (opciones por defecto).
+     * Ejecutar tú mismo en la terminal (o darle los comandos exactos para CMD/PowerShell)
+       las comprobaciones: 'git --version', 'git config --global -l' y 'git remote -v'.
+     * Corroborar que la ruta C:\APLICACIONES\PEBAL\SISTEMA PEBAL exista y sea correcta.
+     * Ayudarlo a verificar que los proyectos ASISTENCIA y ANEXOS queden bien enlazados.
+     * No dar nada por sentado: verifica cada paso ejecutando comandos de diagnóstico
+       y confirmando que todo esté 100% operativo antes de continuar.
 ****************************************************************************************
 
 ----------------------------------------------------------------------------------------
