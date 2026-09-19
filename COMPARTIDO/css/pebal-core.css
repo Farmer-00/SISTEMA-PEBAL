@@ -1,0 +1,521 @@
+/**
+ * =========================================================================================
+ * SISTEMA PEBAL 2026 - SISTEMA DE DISEÑO Y ESTILOS GLOBALES
+ * Archivo: pebal-core.css
+ * Ubicación: COMPARTIDO/css/pebal-core.css
+ * =========================================================================================
+ * Consumido por: LOGIN CENTRAL, CETPRO, CEBA, SECRETARÍA, DIRECCIÓN
+ * =========================================================================================
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* --- PALETA PRIMARIA INSTITUCIONAL (Azul Marino y Carbón Pizarra) --- */
+  --pebal-primary-900: #07253d;      /* Azul pizarra muy profundo / Carbón */
+  --pebal-primary-800: #0b3b60;      /* Azul marino institucional PEBAL */
+  --pebal-primary-700: #0f4c7d;      /* Azul institucional formal */
+  --pebal-primary-600: #155d99;      /* Azul interactivo para botones y enlaces */
+  --pebal-primary-500: #2563eb;      /* Azul de acento */
+  --pebal-primary-100: #e0f2fe;      /* Fondo azul muy sutil */
+  --pebal-primary-50:  #f0f9ff;      /* Tinte azul ultra claro */
+
+  /* --- COLORES DE ACENTO OFICIALES POR MÓDULO --- */
+  --pebal-cetpro:            #0b3b60; /* CETPRO: Azul institucional */
+  --pebal-cetpro-bg:         #e0f2fe;
+  --pebal-cetpro-border:     #bae6fd;
+
+  --pebal-ceba:              #047857; /* CEBA: Verde esmeralda sobrio */
+  --pebal-ceba-bg:           #ecfdf5;
+  --pebal-ceba-border:       #a7f3d0;
+
+  --pebal-secretaria:        #6d28d9; /* SECRETARÍA: Púrpura institucional */
+  --pebal-secretaria-bg:     #f5f3ff;
+  --pebal-secretaria-border: #ddd6fe;
+
+  --pebal-direccion:         #b91c1c; /* DIRECCIÓN: Carmesí sobrio */
+  --pebal-direccion-bg:      #fef2f2;
+  --pebal-direccion-border:  #fecaca;
+
+  --pebal-gold-500:          #d97706; /* Ocre / Dorado sobrio */
+  --pebal-gold-600:          #b45309;
+
+  /* --- FONDOS Y SUPERFICIES (Descanso visual y elegancia) --- */
+  --pebal-bg-body:     #f8fafc;      /* Fondo general de aplicación (Slate 50) */
+  --pebal-bg-surface:  #ffffff;      /* Superficie de tarjetas y modales */
+  --pebal-bg-muted:    #f1f5f9;      /* Fondos secundarios, cabeceras de tablas */
+  --pebal-bg-hover:    #e2e8f0;      /* Estados de hover sutiles */
+
+  /* --- TEXTOS Y TIPOGRAFÍA (Alta legibilidad) --- */
+  --pebal-font:        'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --pebal-font-main:   var(--pebal-font); /* Alias para total compatibilidad */
+  --pebal-text-title:  #0f172a;      /* Títulos principales y encabezados destacados */
+  --pebal-text-body:   #334155;      /* Texto de lectura y párrafos */
+  --pebal-text-muted:  #64748b;      /* Leyendas, metadatos, placeholders */
+  --pebal-text-light:  #94a3b8;      /* Iconos y textos secundarios tenues */
+  --pebal-white:       #ffffff;
+
+  /* --- BORDES Y SEPARADORES --- */
+  --pebal-border:       #e2e8f0;     /* Borde estándar para tarjetas y tablas */
+  --pebal-border-focus: #155d99;     /* Borde activo al enfocar inputs */
+
+  /* --- ESTADOS, ASISTENCIA Y ALERTAS (Sobrios / Cero fosforescencia) --- */
+  /* Presente / Éxito (Verde bosque sereno) */
+  --pebal-success:        #059669;
+  --pebal-success-text:   #065f46;
+  --pebal-success-bg:     #f0fdf4;
+  --pebal-success-border: #bbf7d0;
+
+  /* Tardanza / Advertencia (Ámbar quemado) */
+  --pebal-warning:        #d97706;
+  --pebal-warning-text:   #92400e;
+  --pebal-warning-bg:     #fffbeb;
+  --pebal-warning-border: #fde68a;
+
+  /* Falta / Peligro (Rojo carmesí sobrio) */
+  --pebal-danger:         #dc2626;
+  --pebal-danger-text:    #991b1b;
+  --pebal-danger-bg:      #fef2f2;
+  --pebal-danger-border:  #fecaca;
+
+  /* Justificada / Informativo (Azul acero / Pizarra) */
+  --pebal-info:           #0284c7;
+  --pebal-info-text:      #334155;
+  --pebal-info-bg:        #f1f5f9;
+  --pebal-info-border:    #cbd5e1;
+
+  /* --- ESCALA DE GRISES SLATE --- */
+  --pebal-gray-900:    #0f172a;
+  --pebal-gray-800:    #1e293b;
+  --pebal-gray-700:    #334155;
+  --pebal-gray-600:    #475569;
+  --pebal-gray-500:    #64748b;
+  --pebal-gray-400:    #94a3b8;
+  --pebal-gray-300:    #cbd5e1;
+  --pebal-gray-200:    #e2e8f0;
+  --pebal-gray-100:    #f1f5f9;
+  --pebal-gray-50:     #f8fafc;
+
+  /* --- BORDES REDONDEADOS Y SOMBRAS --- */
+  --pebal-radius-sm:  6px;
+  --pebal-radius-md:  10px;
+  --pebal-radius-lg:  16px;
+  --pebal-radius-xl:  24px;
+  --pebal-shadow-sm:  0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --pebal-shadow-md:  0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  --pebal-shadow-lg:  0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
+  --pebal-shadow-xl:  0 20px 25px -5px rgba(0, 0, 0, 0.12), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Reset Global & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--pebal-font);
+}
+
+body {
+  background-color: var(--pebal-gray-50);
+  color: var(--pebal-gray-800);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Encabezado Institucional Unificado */
+.pebal-header {
+  background: linear-gradient(135deg, var(--pebal-primary-900) 0%, var(--pebal-primary-800) 45%, var(--pebal-primary-600) 100%);
+  color: var(--pebal-white);
+  padding: 0.85rem 1.5rem;
+  box-shadow: var(--pebal-shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.pebal-header .header-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pebal-header .header-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pebal-header .header-subtitle {
+  font-size: 0.8rem;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+.pebal-header .header-user-info {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Tarjetas (Cards) */
+.pebal-card {
+  background: var(--pebal-bg-surface);
+  border: 1px solid var(--pebal-border);
+  border-radius: var(--pebal-radius-md);
+  box-shadow: var(--pebal-shadow-sm);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pebal-card:hover {
+  box-shadow: var(--pebal-shadow-md);
+}
+
+.pebal-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--pebal-border);
+}
+
+.pebal-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--pebal-text-title);
+  margin-bottom: 4px;
+}
+
+.pebal-card-subtitle {
+  font-size: 0.82rem;
+  color: var(--pebal-text-muted);
+}
+
+/* Botones Institucionales (Doble Compatibilidad: .pebal-btn y .btn-pebal) */
+.pebal-btn,
+.btn-pebal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: var(--pebal-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.pebal-btn-primary,
+.btn-pebal-primary {
+  background: linear-gradient(135deg, var(--pebal-primary-800), var(--pebal-primary-700));
+  color: var(--pebal-white);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.pebal-btn-primary:hover,
+.btn-pebal-primary:hover {
+  background: linear-gradient(135deg, var(--pebal-primary-900), var(--pebal-primary-800));
+  box-shadow: var(--pebal-shadow-sm);
+}
+
+.pebal-btn-secondary,
+.btn-pebal-secondary {
+  background-color: var(--pebal-bg-muted);
+  border-color: var(--pebal-border);
+  color: var(--pebal-text-body);
+}
+
+.pebal-btn-secondary:hover,
+.btn-pebal-secondary:hover {
+  background-color: var(--pebal-bg-hover);
+  color: var(--pebal-text-title);
+}
+
+.pebal-btn-outline,
+.btn-pebal-outline {
+  background: transparent;
+  color: var(--pebal-primary-700);
+  border-color: var(--pebal-border);
+}
+
+.pebal-btn-outline:hover,
+.btn-pebal-outline:hover {
+  background-color: var(--pebal-primary-100);
+  border-color: var(--pebal-primary-600);
+}
+
+.pebal-btn-success,
+.btn-pebal-success {
+  background-color: var(--pebal-success);
+  color: var(--pebal-white);
+}
+
+.pebal-btn-success:hover,
+.btn-pebal-success:hover {
+  background-color: #047857;
+}
+
+.pebal-btn-danger,
+.btn-pebal-danger {
+  background-color: var(--pebal-danger-bg);
+  color: var(--pebal-danger-text);
+  border-color: var(--pebal-danger-border);
+}
+
+.pebal-btn-danger:hover,
+.btn-pebal-danger:hover {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+}
+
+/* Campos de Formulario */
+.pebal-form-group {
+  margin-bottom: 1rem;
+}
+
+.pebal-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--pebal-text-body);
+  margin-bottom: 0.35rem;
+}
+
+.pebal-input,
+.pebal-select,
+.pebal-textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.88rem;
+  font-family: inherit;
+  border: 1.5px solid var(--pebal-border);
+  border-radius: var(--pebal-radius-sm);
+  background-color: var(--pebal-bg-surface);
+  color: var(--pebal-text-title);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.pebal-input:focus,
+.pebal-select:focus,
+.pebal-textarea:focus {
+  border-color: var(--pebal-border-focus);
+  box-shadow: 0 0 0 3px rgba(21, 93, 153, 0.12);
+}
+
+/* Tablas Institucionales */
+.pebal-table-container,
+.pebal-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--pebal-border);
+  border-radius: var(--pebal-radius-md);
+  background: var(--pebal-bg-surface);
+}
+
+.pebal-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+.pebal-table th {
+  background-color: var(--pebal-bg-muted);
+  color: var(--pebal-text-title);
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--pebal-border);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+}
+
+.pebal-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--pebal-border);
+  color: var(--pebal-text-body);
+}
+
+.pebal-table tbody tr:hover {
+  background-color: var(--pebal-primary-50);
+}
+
+/* Insignias (Badges) Institucionales de Rol, Módulo y Estado */
+.pebal-badge,
+.badge-pebal {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  border: 1px solid transparent;
+}
+
+/* Insignias por Módulo Oficial */
+.badge-cetpro {
+  background-color: var(--pebal-cetpro-bg);
+  color: var(--pebal-cetpro);
+  border-color: var(--pebal-cetpro-border);
+}
+
+.badge-ceba {
+  background-color: var(--pebal-ceba-bg);
+  color: var(--pebal-ceba);
+  border-color: var(--pebal-ceba-border);
+}
+
+.badge-secretaria {
+  background-color: var(--pebal-secretaria-bg);
+  color: var(--pebal-secretaria);
+  border-color: var(--pebal-secretaria-border);
+}
+
+.badge-direccion {
+  background-color: var(--pebal-direccion-bg);
+  color: var(--pebal-direccion);
+  border-color: var(--pebal-direccion-border);
+}
+
+.badge-rol {
+  background-color: var(--pebal-primary-100);
+  color: var(--pebal-primary-800);
+  border-color: #bfdbfe;
+}
+
+/* Insignias de Asistencia y Estados (Sobrios) */
+.badge-presente,
+.badge-success {
+  background-color: var(--pebal-success-bg);
+  color: var(--pebal-success-text);
+  border-color: var(--pebal-success-border);
+}
+
+.badge-falta,
+.badge-danger {
+  background-color: var(--pebal-danger-bg);
+  color: var(--pebal-danger-text);
+  border-color: var(--pebal-danger-border);
+}
+
+.badge-tardanza,
+.badge-warning {
+  background-color: var(--pebal-warning-bg);
+  color: var(--pebal-warning-text);
+  border-color: var(--pebal-warning-border);
+}
+
+.badge-justificada,
+.badge-info {
+  background-color: var(--pebal-info-bg);
+  color: var(--pebal-info-text);
+  border-color: var(--pebal-info-border);
+}
+
+/* Indicador de Estado Cloud/Google Sheets */
+.cloud-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+}
+
+.cloud-connected {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.cloud-syncing {
+  background-color: #fef9c3;
+  color: #a16207;
+  animation: pulse 1.5s infinite;
+}
+
+.cloud-local {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Spinner de Carga */
+.pebal-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================================================
+   ESTÁNDARES INSTITUCIONALES OBLIGATORIOS (SISTEMA PEBAL 2026)
+   Aplica a todos los módulos actuales y futuros (Dirección, Cetpro, Ceba, Anexos 1 al 4)
+   ========================================================================= */
+
+/* 1. Encabezado Oficial Sólido */
+.pebal-header-institucional {
+  background: #07253d !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 4px 16px rgba(5, 25, 41, 0.25) !important;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.pebal-header-institucional h1,
+.pebal-header-institucional h2,
+.pebal-header-institucional p,
+.pebal-header-institucional span {
+  color: #ffffff !important;
+}
+
+/* 2. Botón Oficial de Cerrar Sesión */
+.pebal-btn-logout {
+  background: #dc2626 !important;
+  border: 1px solid #b91c1c !important;
+  color: #ffffff !important;
+  padding: 0.45rem 0.95rem !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.4rem !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease !important;
+  line-height: 1.2 !important;
+}
+
+.pebal-btn-logout:hover {
+  background: #b91c1c !important;
+  border-color: #991b1b !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.35);
+}

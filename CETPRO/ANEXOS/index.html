@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Anexos Oficiales | CETPRO PEBAL La Inmaculada</title>
+  <link rel="icon" type="image/jpeg" href="../../COMPARTIDO/mini logo.jpg">
+  
+  <!-- Tipografía Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Estilos Centrales Institucionales -->
+  <link rel="stylesheet" href="../../COMPARTIDO/css/pebal-core.css">
+
+  <style>
+    :root {
+      --cetpro-primary: #0b3b60;
+      --cetpro-primary-dark: #07253d;
+      --cetpro-accent: #155d99;
+      --card-bg: #ffffff;
+      --badge-ready-bg: #ecfdf5;
+      --badge-ready-color: #065f46;
+      --badge-ready-border: #a7f3d0;
+      --badge-soon-bg: #fef3c7;
+      --badge-soon-color: #92400e;
+      --badge-soon-border: #fde68a;
+    }
+
+    body {
+      background: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Encabezado Superior */
+    .top-header {
+      background: #07253d;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 0.9rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(7, 37, 61, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .top-header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .btn-back-menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-back-menu:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: translateX(-2px);
+      color: #ffffff;
+    }
+
+    .brand-logo-wrap {
+      width: 46px;
+      height: 46px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+      margin: 2px 0 0 0;
+    }
+
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .header-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      padding: 0.38rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Contenedor Principal (Compacto para no cansar la vista) */
+    .main-container {
+      max-width: 1040px;
+      margin: 1.75rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, #d97706, #f59e0b);
+    }
+
+    .hero-text h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-text p {
+      color: #64748b;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      max-width: 620px;
+    }
+
+    .hero-badges-group {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-chip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Título de Sección */
+    .modules-section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Grilla de Tarjetas de Anexos (2x2 Compacta) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .module-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .module-card.active-module:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -6px rgba(11, 59, 96, 0.15), 0 0 0 2px rgba(15, 76, 125, 0.2);
+      border-color: #93c5fd;
+    }
+
+    .module-card.disabled-module {
+      background: #fafafa;
+      border-color: #e5e7eb;
+      cursor: not-allowed;
+      opacity: 0.88;
+    }
+
+    .card-top {
+      margin-bottom: 1rem;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+    }
+
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .icon-anexo1 {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .icon-anexo2 {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .icon-anexo3 {
+      background: #f3e8ff;
+      color: #7e22ce;
+      border: 1px solid #e9d5ff;
+    }
+
+    .icon-anexo4 {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .status-badge.ready {
+      background: var(--badge-ready-bg);
+      color: var(--badge-ready-color);
+      border: 1px solid var(--badge-ready-border);
+    }
+
+    .status-badge.soon {
+      background: var(--badge-soon-bg);
+      color: var(--badge-soon-color);
+      border: 1px solid var(--badge-soon-border);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.3rem;
+      line-height: 1.3;
+    }
+
+    .card-indicator {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #2563eb;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      padding-top: 1rem;
+      border-top: 1px solid #f1f5f9;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0b3b60;
+      transition: gap 0.2s ease;
+    }
+
+    .module-card.active-module:hover .btn-action {
+      gap: 0.75rem;
+      color: #2563eb;
+    }
+
+    .btn-action.disabled {
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* Pie de Página */
+    .page-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 1.25rem 2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      .top-header {
+        padding: 0.8rem 1rem;
+      }
+      .main-container {
+        padding: 0 1rem;
+        margin: 1.25rem auto;
+      }
+      .hero-banner {
+        padding: 1.25rem;
+      }
+      .hero-text h2 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado Institucional Superior -->
+  <header class="top-header pebal-header-institucional">
+    <div class="top-header-inner">
+      <div class="brand-section">
+        <div class="brand-logo-wrap">
+          <img src="../../COMPARTIDO/mini logo.jpg" alt="Logo PEBAL" onerror="this.src='../../COMPARTIDO/logo pebal.jpg';">
+        </div>
+        <div class="brand-text">
+          <h1>CETPRO PEBAL LA INMACULADA</h1>
+          <p>Módulo Oficial de Generación de Anexos (UGEL 01)</p>
+        </div>
+      </div>
+
+      <a href="../index.html" class="btn-back-menu" title="Volver al Portal Docente CETPRO">
+        Volver al Menú CETPRO
+      </a>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="main-container">
+
+    <!-- Banner Informativo Institucional -->
+    <section class="hero-banner">
+      <div class="hero-text">
+        <h2>Programas de Formación Continua (Anexos 1 al 4)</h2>
+        <p>
+          Formatos oficiales regulados por la Norma Técnica MINEDU para Centros de Educación Técnico-Productiva. Permite la emisión organizada de expedientes pedagógicos y fichas de matrícula ante la UGEL 01.
+        </p>
+      </div>
+      <div class="hero-badges-group">
+        <div class="badge-chip">
+          <span>🏛️ Norma Técnica:</span>
+          <strong>Formación Continua CETPRO</strong>
+        </div>
+        <div class="badge-chip">
+          <span>🏫 Institución:</span>
+          <strong>CETPRO La Inmaculada</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Título de Selección -->
+    <h3 class="modules-section-title">
+      <span>📑</span> Formatos Reglamentarios para Trámite ante UGEL 01
+    </h3>
+
+    <!-- Grilla de Tarjetas: Anexo 1 al 4 -->
+    <div class="cards-grid">
+
+      <!-- Tarjeta 1: ANEXO 1 (Activo) -->
+      <a href="./ANEXO 1/index.html" class="module-card active-module" title="Abrir Anexo N° 01: Ficha de Registro de Matrícula">
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="icon-box icon-anexo1">📋</div>
+            <span class="status-badge ready">Oficial / Activo</span>
+          </div>
+          <h4 class="card-title">Anexo N° 01: Ficha de Registro de Matrícula</h4>
+          <span class="card-indicator">Ficha de Matrícula del Programa de Formación Continua</span>
+          <p class="card-desc">
+            Ficha oficial de registro de matrícula del estudiante con asignación de Unidades Didácticas (UD), desglose de créditos, horas acumuladas y firmas del Director, Coordinador y Estudiante.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="btn-action">Ingresar al Anexo 1</span>
+        </div>
+      </a>
+
+      <!-- Tarjeta 2: ANEXO 2 (Activo) -->
+      <a href="./ANEXO 2/index.html" class="module-card active-module" title="Abrir Anexo N° 02: Programa de Formación Continua">
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="icon-box icon-anexo2">📝</div>
+            <span class="status-badge ready">Oficial / Activo</span>
+          </div>
+          <h4 class="card-title">Anexo N° 02: Programa de Formación Continua</h4>
+          <span class="card-indicator">Competencias Específicas y para la Empleabilidad</span>
+          <p class="card-desc">
+            Estructura y diseño curricular del programa: definición de Unidades de Competencia (UC), competencias para la empleabilidad e indicadores de logro técnicos para el sector productivo.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="btn-action">Ingresar al Anexo 2</span>
+        </div>
+      </a>
+
+      <!-- Tarjeta 3: ANEXO 3 (Activo) -->
+      <a href="./ANEXO 3/index.html" class="module-card active-module" title="Abrir Anexo N° 03: Organización del Módulo">
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="icon-box icon-anexo3">📊</div>
+            <span class="status-badge ready">Oficial / Activo</span>
+          </div>
+          <h4 class="card-title">Anexo N° 03: Organización del Módulo</h4>
+          <span class="card-indicator">Organización del Módulo del Programa y EFSRT</span>
+          <p class="card-desc">
+            Organización integral del módulo: capacidades técnicas, contenidos, calendarización de Unidades Didácticas, créditos teóricos/prácticos, horas totales y estrategia de EFSRT.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="btn-action">Ingresar al Anexo 3</span>
+        </div>
+      </a>
+
+      <!-- Tarjeta 4: ANEXO 4 (Activo) -->
+      <a href="./ANEXO 4/index.html" class="module-card active-module" title="Abrir Anexo N° 04: Organización de la Unidad Didáctica">
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="icon-box icon-anexo4" style="background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0;">🎓</div>
+            <span class="status-badge ready">Oficial / Activo</span>
+          </div>
+          <h4 class="card-title">Anexo N° 04: Organización de la Unidad Didáctica</h4>
+          <span class="card-indicator">Planificación y dosificación curricular de la UD</span>
+          <p class="card-desc">
+            Dosificación analítica de la Unidad Didáctica: capacidades específicas, indicadores de logro pedagógicos, contenidos de aprendizaje, horas formativas y perfil docente requerido.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="btn-action">Ingresar al Anexo 4</span>
+        </div>
+      </a>
+
+    </div>
+
+  </main>
+
+  <!-- Pie de Página Institucional -->
+  <footer class="page-footer">
+    <p>© 2026 CETPRO PEBAL LA INMACULADA — Sistema de Gestión y Portal Docente</p>
+  </footer>
+
+  <!-- Scripts de Sesión -->
+  <script src="../../COMPARTIDO/js/auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Leer usuario de la sesión activa
+      let nombreDocente = 'Gerson Vilca Ayllon';
+      try {
+        if (window.PEBAL_AUTH) {
+          const u = window.PEBAL_AUTH.getUsuario();
+          if (u && u.nombre) nombreDocente = u.nombre;
+        }
+        if (nombreDocente === 'Gerson Vilca Ayllon') {
+          const raw = sessionStorage.getItem('pebal_usuario') || localStorage.getItem('pebal_usuario');
+          if (raw) {
+            const user = JSON.parse(raw);
+            if (user && user.nombre) nombreDocente = user.nombre;
+          }
+        }
+      } catch (e) {
+        const rawStr = sessionStorage.getItem('pebal_usuario');
+        if (rawStr) nombreDocente = rawStr;
+      }
+
+      const headerTag = document.getElementById('headerDocenteTag');
+      if (headerTag) {
+        headerTag.textContent = nombreDocente;
+      }
+    })();
+  </script>
+</body>
+</html>

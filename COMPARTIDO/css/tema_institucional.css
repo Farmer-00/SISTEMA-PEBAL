@@ -1,0 +1,11 @@
+﻿/**
+ * =========================================================================================
+ * SISTEMA INTEGRADO PEBAL - TEMA INSTITUCIONAL OFICIAL
+ * Ubicacion: COMPARTIDO/css/tema_institucional.css
+ * =========================================================================================
+ * Archivo de compatibilidad que hereda directamente de la hoja de estilos maestra:
+ * COMPARTIDO/css/pebal-core.css
+ * =========================================================================================
+ */
+
+@import url('pebal-core.css');

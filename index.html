@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Integrado PEBAL - Acceso Institucional</title>
+  <link rel="icon" type="image/jpeg" href="./COMPARTIDO/mini logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./COMPARTIDO/css/tema_institucional.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: var(--pebal-font-main);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      padding: 20px;
+      color: #1e293b;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-header {
+      background: #ffffff;
+      padding: 32px 32px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--pebal-border);
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .logo-badge img {
+      max-height: 64px;
+      max-width: 170px;
+      object-fit: contain;
+    }
+
+    .login-header h1 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--pebal-primary-900);
+      letter-spacing: -0.02em;
+    }
+
+    .login-header p {
+      font-size: 13px;
+      color: var(--pebal-text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .login-body {
+      padding: 28px 32px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pebal-text-body);
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--pebal-text-light);
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px 12px 42px;
+      font-size: 14px;
+      border: 1.5px solid var(--pebal-border);
+      border-radius: var(--pebal-radius-sm);
+      outline: none;
+      transition: all 0.2s ease;
+      background: var(--pebal-bg-body);
+      color: var(--pebal-text-title);
+    }
+
+    .form-input:focus {
+      background: #ffffff;
+      border-color: var(--pebal-primary-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      color: var(--pebal-text-light);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .toggle-pass:hover {
+      color: var(--pebal-text-body);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      background: var(--pebal-primary-700);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--pebal-radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit:hover {
+      background: var(--pebal-primary-800);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      background: var(--pebal-text-light);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .alert-error {
+      background: var(--pebal-danger-bg);
+      border: 1px solid var(--pebal-danger-border);
+      color: var(--pebal-danger-text);
+      padding: 12px 14px;
+      border-radius: var(--pebal-radius-sm);
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.4;
+    }
+
+    .alert-success {
+      background: var(--pebal-success-bg, #f0fdf4);
+      border: 1px solid var(--pebal-success-border, #bbf7d0);
+      color: var(--pebal-success-text, #166534);
+      padding: 12px 14px;
+      border-radius: var(--pebal-radius-sm);
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.4;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px;
+      background: transparent;
+      color: var(--pebal-text-muted);
+      border: 1px solid var(--pebal-border);
+      border-radius: var(--pebal-radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--pebal-bg-muted);
+      color: var(--pebal-text-body);
+      border-color: var(--pebal-text-light);
+    }
+
+    .login-footer {
+      padding: 16px 32px 20px;
+      background: var(--pebal-bg-body);
+      border-top: 1px solid var(--pebal-border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--pebal-text-muted);
+      line-height: 1.5;
+    }
+
+    .login-footer strong {
+      color: var(--pebal-text-body);
+    }
+
+    /* --- SELECTOR DE MÓDULOS (PARA ACCESO TOTAL) --- */
+    .modules-selector {
+      display: none;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .selector-header {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .selector-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--pebal-primary-900);
+    }
+
+    .selector-header p {
+      font-size: 13px;
+      color: var(--pebal-text-muted);
+      margin-top: 3px;
+    }
+
+    .module-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .module-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--pebal-bg-body);
+      border: 1.5px solid var(--pebal-border);
+      border-radius: var(--pebal-radius-md);
+      text-decoration: none;
+      color: var(--pebal-text-title);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .module-btn:hover {
+      background: #ffffff;
+      border-color: var(--pebal-primary-600);
+      box-shadow: var(--pebal-shadow-md);
+      transform: translateX(3px);
+    }
+
+    .module-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .module-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--pebal-radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--pebal-primary-100);
+      color: var(--pebal-primary-700);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .module-text h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--pebal-primary-900);
+      margin: 0;
+    }
+
+    .module-text span {
+      font-size: 12px;
+      color: var(--pebal-text-muted);
+    }
+
+    .module-arrow {
+      color: var(--pebal-text-light);
+      font-size: 16px;
+      transition: transform 0.2s;
+    }
+
+    .module-btn:hover .module-arrow {
+      color: var(--pebal-primary-600);
+      transform: translateX(4px);
+    }
+
+    .btn-logout-selector {
+      margin-top: 18px;
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid var(--pebal-border);
+      color: var(--pebal-text-muted);
+      border-radius: var(--pebal-radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-logout-selector:hover {
+      background: var(--pebal-bg-muted);
+      color: var(--pebal-danger-text);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-header">
+      <div class="logo-badge">
+        <img src="./COMPARTIDO/mini logo.jpg" alt="Logo PEBAL" onerror="this.src='./COMPARTIDO/logo pebal.jpg'; this.onerror=null;">
+      </div>
+      <h1>SISTEMA INTEGRADO PEBAL</h1>
+      <p>CETPRO &bull; CEBA</p>
+    </div>
+
+    <!-- VISTA 1: LOGIN -->
+    <div class="login-body" id="viewLogin">
+      <div id="errorAlert" class="alert-error" style="display: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0; margin-top: 1px;">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="errorMessage">Credenciales incorrectas.</span>
+      </div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label for="inputDni">Usuario / DNI</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <input type="text" id="inputDni" class="form-input" placeholder="Ingrese su usuario o DNI" required autofocus>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputPassword">Contraseña</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input type="password" id="inputPassword" class="form-input" placeholder="••••••••" required>
+            <button type="button" id="btnTogglePass" class="toggle-pass" title="Mostrar/Ocultar contraseña">
+              <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btnSubmit" class="btn-submit">
+          <span id="btnText">Ingresar al Sistema</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- VISTA 3: CAMBIO DE CONTRASEÑA OBLIGATORIO (Primer Ingreso) -->
+    <div class="login-body" id="viewChangePass" style="display: none; animation: fadeIn 0.3s ease-out;">
+      <div class="selector-header" style="text-align: left; margin-bottom: 18px;">
+        <h2 style="font-size: 16px; font-weight: 700; color: var(--pebal-primary-900); display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--pebal-primary-700); flex-shrink: 0;">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Primer Ingreso — Actualización de Seguridad
+        </h2>
+        <p style="font-size: 13px; color: var(--pebal-text-muted); margin-top: 5px; line-height: 1.4;">
+          Por seguridad institucional, debe definir una contraseña personal antes de continuar.
+        </p>
+      </div>
+
+      <div id="changePassAlert" class="alert-error" style="display: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0; margin-top: 1px;">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="changePassErrorMessage"></span>
+      </div>
+
+      <div id="changePassSuccess" class="alert-success" style="display: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0; margin-top: 1px;">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span id="changePassSuccessMessage">Contraseña actualizada exitosamente. Ingresando al sistema...</span>
+      </div>
+
+      <form id="changePassForm" autocomplete="off">
+        <div class="form-group">
+          <label for="inputNewPass">Nueva Contraseña</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input type="password" id="inputNewPass" class="form-input" placeholder="••••••••" required minlength="6">
+            <button type="button" id="btnToggleNewPass" class="toggle-pass" title="Mostrar/Ocultar contraseña">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputConfirmPass">Confirmar Nueva Contraseña</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </span>
+            <input type="password" id="inputConfirmPass" class="form-input" placeholder="••••••••" required minlength="6">
+            <button type="button" id="btnToggleConfirmPass" class="toggle-pass" title="Mostrar/Ocultar contraseña">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <small style="display: block; font-size: 12px; color: var(--pebal-text-muted); margin-top: 6px;">
+            Mínimo 6 caracteres. No puede ser igual a su DNI.
+          </small>
+        </div>
+
+        <button type="submit" id="btnSubmitChangePass" class="btn-submit">
+          <span id="btnTextChangePass">Guardar y Continuar al Sistema</span>
+        </button>
+
+        <button type="button" id="btnCancelChangePass" class="btn-secondary">
+          &larr; Cancelar y volver al login
+        </button>
+      </form>
+    </div>
+
+    <!-- VISTA 2: SELECTOR GLOBAL DE CARPETAS / MÓDULOS -->
+    <div class="login-body modules-selector" id="viewSelector">
+      <div class="selector-header">
+        <h2 id="welcomeAdmin">Panel Maestro de Accesos</h2>
+        <p>Seleccione la interfaz a la que desea ingresar:</p>
+      </div>
+
+      <div class="module-list">
+        <div class="module-btn" onclick="goToModule('./SECRETARIA/index.html')">
+          <div class="module-info">
+            <div class="module-icon">📋</div>
+            <div class="module-text">
+              <h3>Secretaría PEBAL</h3>
+              <span>Matrículas CETPRO/CEBA, caja y recibos</span>
+            </div>
+          </div>
+          <span class="module-arrow">&rarr;</span>
+        </div>
+
+        <div class="module-btn" onclick="goToModule('./CETPRO/index.html')">
+          <div class="module-info">
+            <div class="module-icon">🎓</div>
+            <div class="module-text">
+              <h3>Portal Docente CETPRO</h3>
+              <span>Dashboard principal docente y cursos</span>
+            </div>
+          </div>
+          <span class="module-arrow">&rarr;</span>
+        </div>
+
+        <div class="module-btn" onclick="goToModule('./CETPRO/ASISTENCIA/index.html')">
+          <div class="module-info">
+            <div class="module-icon">📝</div>
+            <div class="module-text">
+              <h3>CETPRO (Asistencia Diaria)</h3>
+              <span>Control oficial de asistencias, Excel y PDF</span>
+            </div>
+          </div>
+          <span class="module-arrow">&rarr;</span>
+        </div>
+
+        <div class="module-btn" onclick="goToModule('./CETPRO/ANEXOS/ANEXO 1/index.html')">
+          <div class="module-info">
+            <div class="module-icon">📄</div>
+            <div class="module-text">
+              <h3>CETPRO (Generador Anexo 1)</h3>
+              <span>Fichas oficiales y nóminas de matrícula</span>
+            </div>
+          </div>
+          <span class="module-arrow">&rarr;</span>
+        </div>
+
+        <div class="module-btn" onclick="goToModule('./CEBA/index.html')">
+          <div class="module-info">
+            <div class="module-icon">🏫</div>
+            <div class="module-text">
+              <h3>Docente CEBA</h3>
+              <span>Ciclo Avanzado 1º a 4º y asistencias</span>
+            </div>
+          </div>
+          <span class="module-arrow">&rarr;</span>
+        </div>
+
+        <div class="module-btn" onclick="goToModule('./DIRECCION/index.html')">
+          <div class="module-info">
+            <div class="module-icon">📊</div>
+            <div class="module-text">
+              <h3>Dirección General</h3>
+              <span>Supervisión institucional, metas y caja</span>
+            </div>
+          </div>
+          <span class="module-arrow">&rarr;</span>
+        </div>
+      </div>
+
+      <button type="button" class="pebal-btn-logout" onclick="logoutAdmin()" style="margin-top: 1.5rem; width: 100%; justify-content: center; padding: 0.75rem 1.25rem;">
+        Cerrar Sesión
+      </button>
+    </div>
+
+    <div class="login-footer">
+      Clave inicial = Número de DNI o Usuario con mayúscula inicial (Ej: <strong>Gerson</strong>, <strong>Cecilia</strong>, <strong>Admin</strong>).<br>
+      Para restablecimientos, acuda a la <strong>Administración Institucional</strong>.
+    </div>
+  </div>
+
+  <!-- Catálogo Maestro de Docentes, Catálogo de Alumnos y Conector Oficial -->
+  <script src="./COMPARTIDO/js/docentes_data.js"></script>
+  <script src="./COMPARTIDO/js/alumnos_data.js"></script>
+  <script src="./COMPARTIDO/GOOGLE_APPS_SCRIPT_CONECTOR.js"></script>
+
+  <script>
+    // Limpieza de cola offline local (reset de ciclo)
+    try {
+      localStorage.removeItem('pebal_offline_queue');
+    } catch (e) {}
+
+    // =========================================================================
+    // USUARIOS OFICIALES ENLACE CON GOOGLE SHEETS (BD_SISTEMA_PEBAL_2026)
+    // Coinciden exactamente con la pestaña USUARIOS de tu hoja central
+    // =========================================================================
+    const USUARIOS_FALLBACK = [
+      { dni: 'Admin',          pass: 'Admin',          rol: 'SUPERADMIN',     nombre: 'Dirección General PEBAL', usuario: 'Admin' },
+      { dni: 'direccion',      pass: 'direccion',      rol: 'DIRECCION',      nombre: 'Dirección General PEBAL', usuario: 'Direccion', debeCambiarPass: false },
+      { dni: 'Secretaria',     pass: 'Secretaria',     rol: 'SECRETARIA',     nombre: 'Secretaría Institucional', usuario: 'Secretaria' },
+      { dni: 'Docente_Cetpro', pass: 'Docente_Cetpro', rol: 'DOCENTE_CETPRO', nombre: 'Docente CETPRO Demo', usuario: 'Docente_Cetpro' },
+      { dni: 'Docente_Ceba',   pass: 'Docente_Ceba',   rol: 'DOCENTE_CEBA',   nombre: 'Docente CEBA Demo', usuario: 'Docente_Ceba' },
+      { dni: '40364616',       pass: '40364616',       rol: 'SECRETARIA',     nombre: 'Irene Maribel Perez Romero', usuario: 'Irene' }
+    ];
+
+    // Integrar los 16 docentes oficiales en las cuentas permitidas con Title Case
+    if (typeof window.DOCENTES_CATALOGO !== 'undefined' && Array.isArray(window.DOCENTES_CATALOGO)) {
+      window.DOCENTES_CATALOGO.forEach(d => {
+        const uName = d.usuario || (d.key.charAt(0).toUpperCase() + d.key.slice(1).toLowerCase());
+        // Acceso por DNI
+        USUARIOS_FALLBACK.push({
+          dni: String(d.dni),
+          pass: String(d.dni),
+          rol: 'DOCENTE_CETPRO',
+          nombre: d.nombre,
+          usuario: uName,
+          docenteKey: d.key,
+          programaCurso: d.programa || d.especialidad
+        });
+        // Acceso por Usuario con primera letra en Mayúscula (Ej: Gerson, Cecilia, etc.)
+        USUARIOS_FALLBACK.push({
+          dni: uName,
+          pass: uName,
+          rol: 'DOCENTE_CETPRO',
+          nombre: d.nombre,
+          usuario: uName,
+          docenteKey: d.key,
+          programaCurso: d.programa || d.especialidad
+        });
+      });
+    }
+
+    const btnTogglePass = document.getElementById('btnTogglePass');
+    const inputPassword = document.getElementById('inputPassword');
+    btnTogglePass.addEventListener('click', () => {
+      const isPass = inputPassword.type === 'password';
+      inputPassword.type = isPass ? 'text' : 'password';
+    });
+
+    const loginForm = document.getElementById('loginForm');
+    const errorAlert = document.getElementById('errorAlert');
+    const errorMessage = document.getElementById('errorMessage');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const btnText = document.getElementById('btnText');
+    const viewLogin = document.getElementById('viewLogin');
+    const viewSelector = document.getElementById('viewSelector');
+    const welcomeAdmin = document.getElementById('welcomeAdmin');
+
+    // Elementos de la vista de Cambio de Contraseña Obligatorio (Primer Ingreso)
+    let usuarioEnCambioClave = null;
+    const viewChangePass = document.getElementById('viewChangePass');
+    const changePassForm = document.getElementById('changePassForm');
+    const changePassAlert = document.getElementById('changePassAlert');
+    const changePassErrorMessage = document.getElementById('changePassErrorMessage');
+    const changePassSuccess = document.getElementById('changePassSuccess');
+    const changePassSuccessMessage = document.getElementById('changePassSuccessMessage');
+    const inputNewPass = document.getElementById('inputNewPass');
+    const inputConfirmPass = document.getElementById('inputConfirmPass');
+    const btnToggleNewPass = document.getElementById('btnToggleNewPass');
+    const btnToggleConfirmPass = document.getElementById('btnToggleConfirmPass');
+    const btnSubmitChangePass = document.getElementById('btnSubmitChangePass');
+    const btnTextChangePass = document.getElementById('btnTextChangePass');
+    const btnCancelChangePass = document.getElementById('btnCancelChangePass');
+
+    // Toggles de visibilidad para nueva contraseña y confirmación
+    btnToggleNewPass.addEventListener('click', () => {
+      const isPass = inputNewPass.type === 'password';
+      inputNewPass.type = isPass ? 'text' : 'password';
+    });
+
+    btnToggleConfirmPass.addEventListener('click', () => {
+      const isPass = inputConfirmPass.type === 'password';
+      inputConfirmPass.type = isPass ? 'text' : 'password';
+    });
+
+    function showError(msg) {
+      errorMessage.textContent = msg;
+      errorAlert.style.display = 'flex';
+      btnSubmit.disabled = false;
+      btnText.textContent = 'Ingresar al Sistema';
+    }
+
+    function showChangePassError(msg) {
+      changePassErrorMessage.textContent = msg;
+      changePassAlert.style.display = 'flex';
+      changePassSuccess.style.display = 'none';
+      btnSubmitChangePass.disabled = false;
+      btnCancelChangePass.disabled = false;
+      btnTextChangePass.textContent = 'Guardar y Continuar al Sistema';
+    }
+
+    function mostrarVistaCambioPass(usuario, passActual) {
+      usuarioEnCambioClave = { ...usuario, passActual: passActual };
+      inputNewPass.value = '';
+      inputConfirmPass.value = '';
+      inputNewPass.type = 'password';
+      inputConfirmPass.type = 'password';
+      changePassAlert.style.display = 'none';
+      changePassSuccess.style.display = 'none';
+      btnSubmitChangePass.disabled = false;
+      btnCancelChangePass.disabled = false;
+      btnTextChangePass.textContent = 'Guardar y Continuar al Sistema';
+
+      viewLogin.style.display = 'none';
+      viewSelector.style.display = 'none';
+      viewChangePass.style.display = 'block';
+
+      setTimeout(() => inputNewPass.focus(), 100);
+    }
+
+    btnCancelChangePass.addEventListener('click', () => {
+      usuarioEnCambioClave = null;
+      inputNewPass.value = '';
+      inputConfirmPass.value = '';
+      changePassAlert.style.display = 'none';
+      changePassSuccess.style.display = 'none';
+      viewChangePass.style.display = 'none';
+      viewLogin.style.display = 'block';
+      btnSubmit.disabled = false;
+      btnText.textContent = 'Ingresar al Sistema';
+      inputPassword.value = '';
+      inputPassword.focus();
+    });
+
+    function toTitleCase(str) {
+      if (!str) return '';
+      return String(str)
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+    }
+    window.toTitleCase = toTitleCase;
+
+    // Guardado de sesión oficial y redirección según rol
+    function culminarSesionYRedireccionar(usuario) {
+      const fnTitle = toTitleCase;
+      const dniString = String(usuario.dni || '').trim();
+      const nombreFinal = fnTitle(usuario.nombre_completo || usuario.nombre || dniString);
+      const rolFinal = usuario.rol;
+      const usuarioFinal = fnTitle(usuario.usuario || dniString);
+
+      sessionStorage.setItem('pebal_usuario', JSON.stringify({
+        dni: dniString,
+        usuario: usuarioFinal,
+        nombre: nombreFinal,
+        rol: rolFinal,
+        docenteKey: usuario.docenteKey || '',
+        programa_curso: usuario.programa_curso || usuario.programaCurso || 'TODOS',
+        fechaInicio: new Date().toISOString(),
+        debeCambiarPass: false
+      }));
+
+      if (rolFinal === 'SUPERADMIN' || (dniString.toLowerCase() === 'admin' && rolFinal === 'DIRECCION')) {
+        welcomeAdmin.textContent = '¡Bienvenido(a), ' + nombreFinal + '!';
+        viewLogin.style.display = 'none';
+        if (viewChangePass) viewChangePass.style.display = 'none';
+        viewSelector.style.display = 'block';
+      } else {
+        switch (rolFinal) {
+          case 'SECRETARIA':
+            window.location.href = './SECRETARIA/index.html';
+            break;
+          case 'DOCENTE_CETPRO':
+            window.location.href = './CETPRO/index.html';
+            break;
+          case 'DOCENTE_CEBA':
+            window.location.href = './CEBA/index.html';
+            break;
+          case 'DIRECCION':
+            window.location.href = './DIRECCION/index.html';
+            break;
+          default:
+            showError('El rol del usuario (' + rolFinal + ') no tiene una ruta configurada.');
+            break;
+        }
+      }
+    }
+
+    // Procesar formulario de cambio de contraseña
+    changePassForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      changePassAlert.style.display = 'none';
+      changePassSuccess.style.display = 'none';
+
+      if (!usuarioEnCambioClave) {
+        showChangePassError('Sesión expirada o usuario no definido. Vuelva al login.');
+        return;
+      }
+
+      const passNueva = inputNewPass.value.trim();
+      const passConfirm = inputConfirmPass.value.trim();
+      const userDni = String(usuarioEnCambioClave.dni || '').trim();
+
+      // 1. Validar longitud mínima de 6 caracteres
+      if (passNueva.length < 6) {
+        showChangePassError('La nueva contraseña debe tener al menos 6 caracteres.');
+        inputNewPass.focus();
+        return;
+      }
+
+      // 2. Validar que no sea igual a su DNI
+      if (passNueva.toLowerCase() === userDni.toLowerCase()) {
+        showChangePassError('La nueva contraseña no puede ser igual a su DNI.');
+        inputNewPass.focus();
+        return;
+      }
+
+      // 3. Validar que ambas contraseñas coincidan
+      if (passNueva !== passConfirm) {
+        showChangePassError('Las contraseñas no coinciden.');
+        inputConfirmPass.focus();
+        return;
+      }
+
+      // Mostrar estado de carga
+      btnSubmitChangePass.disabled = true;
+      btnCancelChangePass.disabled = true;
+      btnTextChangePass.textContent = 'Actualizando contraseña en la nube...';
+
+      try {
+        // 4. Llamar a la función oficial del conector
+        if (window.PEBAL_CONECTOR && typeof window.PEBAL_CONECTOR.cambiarPassword === 'function') {
+          const res = await window.PEBAL_CONECTOR.cambiarPassword(
+            userDni,
+            usuarioEnCambioClave.passActual,
+            passNueva
+          );
+          if (res && res.status === 'error') {
+            throw new Error(res.message || 'Error al actualizar contraseña en Google Sheets.');
+          }
+        }
+
+        // Actualizar datos del usuario
+        usuarioEnCambioClave.debeCambiarPass = false;
+        usuarioEnCambioClave.debe_cambiar_pass = 'NO';
+        usuarioEnCambioClave.DEBE_CAMBIAR_PASS = 'NO';
+
+        // 5. Mostrar mensaje de éxito breve
+        changePassSuccess.style.display = 'flex';
+        btnTextChangePass.textContent = '¡Contraseña actualizada!';
+
+        // 6. Redirección normal según rol
+        setTimeout(() => {
+          culminarSesionYRedireccionar(usuarioEnCambioClave);
+        }, 900);
+
+      } catch (err) {
+        console.error('Error al cambiar contraseña:', err);
+        showChangePassError('Error al actualizar contraseña: ' + (err.message || 'No se pudo conectar con el servidor.'));
+      }
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorAlert.style.display = 'none';
+
+      const dni = document.getElementById('inputDni').value.trim();
+      const pass = inputPassword.value.trim();
+
+      if (!dni || !pass) {
+        showError('Por favor complete todos los campos.');
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      btnText.textContent = 'Validando credenciales...';
+
+      try {
+        let usuarioValido = null;
+
+        // 1. Intentar validar en Google Sheets mediante el conector de COMPARTIDO
+        if (window.PEBAL_CONECTOR && typeof window.PEBAL_CONECTOR.validarLogin === 'function') {
+          try {
+            usuarioValido = await window.PEBAL_CONECTOR.validarLogin(dni, pass);
+          } catch (err) {
+            console.warn('Conector remoto no respondió, verificando localmente:', err.message);
+          }
+        }
+
+        // 2. Si no hay conexión a internet, usar los usuarios oficiales de respaldo
+        if (!usuarioValido) {
+          const cleanDni = String(dni).trim().toLowerCase();
+          const cleanPass = String(pass).trim().toLowerCase();
+          usuarioValido = USUARIOS_FALLBACK.find(u => 
+            (String(u.dni).toLowerCase() === cleanDni || (u.usuario && String(u.usuario).toLowerCase() === cleanDni)) &&
+            (String(u.pass).toLowerCase() === cleanPass)
+          );
+        }
+
+        if (!usuarioValido) {
+          showError('Usuario o contraseña incorrectos. Verifique sus datos.');
+          return;
+        }
+
+        // 3. Detección de primer ingreso: Verificar si debe cambiar contraseña
+        const tieneFlagSi = (
+          usuarioValido.debeCambiarPass === true ||
+          String(usuarioValido.debeCambiarPass).toUpperCase() === 'SI' ||
+          String(usuarioValido.debe_cambiar_pass).toUpperCase() === 'SI' ||
+          String(usuarioValido.DEBE_CAMBIAR_PASS).toUpperCase() === 'SI'
+        );
+
+        const tieneFlagNo = (
+          usuarioValido.debeCambiarPass === false ||
+          String(usuarioValido.debeCambiarPass).toUpperCase() === 'NO' ||
+          String(usuarioValido.debe_cambiar_pass).toUpperCase() === 'NO' ||
+          String(usuarioValido.DEBE_CAMBIAR_PASS).toUpperCase() === 'NO'
+        );
+
+        const dniUserStr = String(usuarioValido.dni || dni).trim();
+        const esDniNumerico = /^\d{7,12}$/.test(String(dni).trim());
+        const passIgualDni = (String(pass).trim().toLowerCase() === dniUserStr.toLowerCase()) || 
+                             (String(pass).trim().toLowerCase() === String(dni).trim().toLowerCase());
+
+        const debeCambiar = tieneFlagSi || (esDniNumerico && passIgualDni) || (passIgualDni && !tieneFlagNo);
+
+        // Si debe cambiar contraseña: NO redirigir todavía, mostrar vista de cambio
+        if (debeCambiar) {
+          btnSubmit.disabled = false;
+          btnText.textContent = 'Ingresar al Sistema';
+          mostrarVistaCambioPass(usuarioValido, pass);
+          return;
+        }
+
+        // 4. Si no requiere cambio, proceder con la sesión y redirección normal
+        culminarSesionYRedireccionar(usuarioValido);
+
+      } catch (ex) {
+        showError('Error al procesar el ingreso: ' + ex.message);
+      }
+    });
+
+    function goToModule(path) {
+      window.location.href = path;
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('pebal_usuario');
+      viewSelector.style.display = 'none';
+      if (viewChangePass) viewChangePass.style.display = 'none';
+      viewLogin.style.display = 'block';
+      btnSubmit.disabled = false;
+      btnText.textContent = 'Ingresar al Sistema';
+      document.getElementById('inputPassword').value = '';
+    }
+  </script>
+</body>
+</html>

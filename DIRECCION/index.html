@@ -1,0 +1,3257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dirección General | Centro de Mando SISTEMA PEBAL 2026</title>
+  <link rel="icon" type="image/jpeg" href="../COMPARTIDO/mini logo.jpg">
+
+  <!-- Tipografía Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos Centrales Institucionales -->
+  <link rel="stylesheet" href="../COMPARTIDO/css/pebal-core.css">
+
+  <style>
+    :root {
+      --dir-primary: #07253d;
+      --dir-navy: #0b3b60;
+      --dir-accent: #155d99;
+      --dir-crimson: #b91c1c;
+      --dir-crimson-dark: #991b1b;
+      --dir-crimson-light: #fef2f2;
+      --dir-surface: #ffffff;
+      --dir-bg: #f8fafc;
+      --dir-border: #e2e8f0;
+      --dir-border-subtle: #cbd5e1;
+    }
+
+    body {
+      background-color: var(--dir-bg);
+      color: var(--pebal-gray-800);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--pebal-font);
+    }
+
+    /* Encabezado Superior de Dirección */
+    .dir-header,
+    .pebal-header-institucional {
+      background: #07253d;
+      color: #ffffff;
+      padding: 0.9rem 1.8rem;
+      box-shadow: 0 4px 16px rgba(5, 25, 41, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .dir-header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .dir-brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .dir-logo-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: #ffffff;
+      object-fit: cover;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .dir-brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .dir-brand-text p {
+      font-size: 0.78rem;
+      color: #e0f2fe;
+      margin: 2px 0 0 0;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dir-tag-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.5rem;
+      background: rgba(220, 38, 38, 0.3);
+      border: 1px solid rgba(254, 202, 202, 0.4);
+      color: #fecaca;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .dir-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .dir-user-card {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--pebal-radius-sm);
+      font-size: 0.8rem;
+    }
+
+    .dir-user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #b91c1c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: #fff;
+    }
+
+    .btn-header-portal {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: var(--pebal-radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-header-portal:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-header-logout,
+    .pebal-btn-logout {
+      background: #dc2626;
+      border: 1px solid #b91c1c;
+      color: #ffffff;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: var(--pebal-radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-header-logout:hover {
+      background: #b91c1c;
+    }
+
+    /* Contenedor Principal */
+    .dir-main-container {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.2rem 3rem 1.2rem;
+      flex: 1;
+    }
+
+    /* KPIs Superiores Globales */
+    .dir-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dir-kpi-card {
+      background: var(--dir-surface);
+      border: 1px solid var(--dir-border);
+      border-radius: var(--pebal-radius-md);
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--pebal-shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .dir-kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--pebal-shadow-md);
+    }
+
+    .dir-kpi-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--pebal-radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .dir-kpi-icon.blue { background: #e0f2fe; color: #0369a1; }
+    .dir-kpi-icon.emerald { background: #ecfdf5; color: #047857; }
+    .dir-kpi-icon.amber { background: #fef3c7; color: #b45309; }
+    .dir-kpi-icon.crimson { background: #fee2e2; color: #b91c1c; }
+
+    .dir-kpi-info h4 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--pebal-gray-500);
+      margin: 0 0 4px 0;
+      font-weight: 700;
+    }
+
+    .dir-kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--pebal-text-title);
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .dir-kpi-sub {
+      font-size: 0.74rem;
+      color: var(--pebal-gray-500);
+      margin: 4px 0 0 0;
+    }
+
+    /* =================================================================== */
+    /* VISTAS MODULARES (PORTAL DE TARJETAS / HUB Y SUB-MÓDULOS)           */
+    /* =================================================================== */
+    .dir-view-section {
+      display: none;
+    }
+
+    .dir-view-section.active {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Barra de Retorno y Título de Navegación */
+    .view-nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #ffffff;
+      padding: 0.9rem 1.35rem;
+      border: 1px solid var(--dir-border);
+      border-radius: var(--pebal-radius-md);
+      box-shadow: var(--pebal-shadow-sm);
+    }
+
+    .view-nav-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--pebal-text-title);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0;
+    }
+
+    .btn-nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.52rem 1.15rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--dir-navy);
+      background: #ffffff;
+      border: 1.5px solid var(--dir-border);
+      border-radius: var(--pebal-radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-nav-back:hover {
+      background: #f0f9ff;
+      border-color: var(--dir-accent);
+      color: var(--dir-accent);
+      transform: translateX(-3px);
+      box-shadow: var(--pebal-shadow-md);
+    }
+
+    /* Hero Banner de Bienvenida Directiva */
+    .dir-hero-banner {
+      background: #ffffff;
+      border: 1px solid var(--dir-border);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      box-shadow: var(--pebal-shadow-sm);
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dir-hero-banner::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--dir-navy), var(--dir-crimson));
+    }
+
+    .dir-hero-text h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.35rem 0;
+    }
+
+    .dir-hero-text p {
+      color: #64748b;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      margin: 0;
+      max-width: 720px;
+    }
+
+    .dir-hero-badges {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-chip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .badge-chip.online {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .badge-chip.online .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Título de Sección de Módulos */
+    .modules-section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Grilla de Tarjetas Grandes (Cards Grid) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .module-card {
+      background: #ffffff;
+      border: 1px solid var(--dir-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .module-card.active-module:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -6px rgba(11, 59, 96, 0.16), 0 0 0 2px rgba(11, 59, 96, 0.15);
+      border-color: #93c5fd;
+    }
+
+    .module-card.disabled-module {
+      background: #fbfbfb;
+      border-color: #e5e7eb;
+      cursor: not-allowed;
+      opacity: 0.88;
+    }
+
+    .card-top {
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+      gap: 0.75rem;
+    }
+
+    .icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .icon-anexos {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .icon-matriz {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .icon-asistencia {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .icon-notas {
+      background: #f3e8ff;
+      color: #7e22ce;
+      border: 1px solid #e9d5ff;
+    }
+
+    .icon-anexo1 {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .icon-anexo2 {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .icon-anexo3 {
+      background: #f3e8ff;
+      color: #7e22ce;
+      border: 1px solid #e9d5ff;
+    }
+
+    .icon-anexo4 {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .status-badge.ready {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .status-badge.soon {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 0.35rem 0;
+      line-height: 1.3;
+    }
+
+    .card-indicator {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #0369a1;
+      margin-bottom: 0.65rem;
+      display: inline-block;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: #64748b;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .card-footer {
+      padding-top: 1.15rem;
+      border-top: 1px solid #f1f5f9;
+      margin-top: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--dir-navy);
+      transition: gap 0.2s ease, color 0.2s ease;
+    }
+
+    .module-card.active-module:hover .btn-action {
+      gap: 0.75rem;
+      color: #0284c7;
+    }
+
+    .btn-action.disabled {
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* Tarjetas de Sección Ejecutiva */
+    .dir-section-box {
+      background: #ffffff;
+      border: 1px solid var(--dir-border);
+      border-radius: var(--pebal-radius-md);
+      box-shadow: var(--pebal-shadow-sm);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dir-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--dir-border);
+    }
+
+    .dir-section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--pebal-text-title);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .dir-section-desc {
+      font-size: 0.82rem;
+      color: var(--pebal-text-muted);
+      margin-top: 2px;
+    }
+
+    /* Barra de Herramientas / Filtros */
+    .dir-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.25rem;
+      background: var(--pebal-bg-muted);
+      padding: 0.8rem 1rem;
+      border-radius: var(--pebal-radius-sm);
+      border: 1px solid var(--dir-border);
+    }
+
+    .dir-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .dir-search-input {
+      width: 100%;
+      padding: 0.55rem 0.85rem 0.55rem 2.2rem;
+      font-size: 0.85rem;
+      border: 1px solid var(--dir-border-subtle);
+      border-radius: var(--pebal-radius-sm);
+      outline: none;
+      background: #ffffff;
+    }
+
+    .dir-search-input:focus {
+      border-color: var(--dir-accent);
+      box-shadow: 0 0 0 3px rgba(21, 93, 153, 0.12);
+    }
+
+    .dir-search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--pebal-text-light);
+      pointer-events: none;
+    }
+
+    .dir-filter-pills {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--dir-border-subtle);
+      background: #ffffff;
+      color: var(--pebal-gray-600);
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      background: var(--pebal-gray-100);
+      color: var(--dir-navy);
+    }
+
+    .filter-pill.active {
+      background: var(--dir-navy);
+      color: #ffffff;
+      border-color: var(--dir-navy);
+    }
+
+    /* Grid de Docentes en Anexo 1 */
+    .dir-anexo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .anexo-teacher-card {
+      background: #ffffff;
+      border: 1px solid var(--dir-border);
+      border-radius: var(--pebal-radius-md);
+      padding: 1.1rem;
+      box-shadow: var(--pebal-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .anexo-teacher-card:hover {
+      box-shadow: var(--pebal-shadow-md);
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+    }
+
+    .anexo-teacher-card.status-completado {
+      border-top: 4px solid #059669;
+    }
+
+    .anexo-teacher-card.status-proceso {
+      border-top: 4px solid #d97706;
+    }
+
+    .anexo-teacher-card.status-pendiente {
+      border-top: 4px solid #dc2626;
+    }
+
+    .anexo-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .anexo-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--pebal-text-title);
+      margin: 0 0 2px 0;
+      line-height: 1.3;
+    }
+
+    .anexo-card-esp {
+      font-size: 0.78rem;
+      color: var(--pebal-primary-700);
+      font-weight: 600;
+      display: block;
+    }
+
+    .anexo-card-stats {
+      background: var(--pebal-bg-muted);
+      border-radius: var(--pebal-radius-sm);
+      padding: 0.65rem 0.85rem;
+      margin: 0.75rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .anexo-stat-label {
+      font-size: 0.76rem;
+      color: var(--pebal-gray-600);
+      font-weight: 500;
+    }
+
+    .anexo-stat-num {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--pebal-text-title);
+    }
+
+    .anexo-progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+      margin: 0.5rem 0 0.85rem 0;
+    }
+
+    .anexo-progress-fill {
+      height: 100%;
+      transition: width 0.4s ease;
+      border-radius: 9999px;
+    }
+
+    .fill-green { background: #059669; }
+    .fill-amber { background: #d97706; }
+    .fill-red { background: #dc2626; }
+
+    .anexo-courses-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.4rem 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .anexo-course-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 4px;
+      background: var(--pebal-gray-50);
+      border: 1px solid var(--dir-border);
+    }
+
+    .anexo-course-name {
+      font-weight: 600;
+      color: var(--pebal-gray-800);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+
+    .anexo-courses-table-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .anexo-course-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--pebal-radius-sm);
+      background: #f8fafc;
+      border: 1px solid var(--dir-border);
+    }
+
+    .anexo-course-row-title {
+      font-weight: 700;
+      color: var(--dir-navy);
+      font-size: 0.8rem;
+    }
+
+    /* Badges de Anexo 1 */
+    .badge-anexo-ready {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-anexo-pending {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-anexo-progress {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Tablas Ejecutivas del Pilar 2 y Pilar 3 */
+    .dir-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--dir-border);
+      border-radius: var(--pebal-radius-md);
+      background: #ffffff;
+    }
+
+    .dir-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.86rem;
+    }
+
+    .dir-table th {
+      background-color: var(--pebal-bg-muted);
+      color: var(--pebal-text-title);
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid var(--dir-border);
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+    }
+
+    .dir-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--dir-border);
+      color: var(--pebal-text-body);
+      vertical-align: middle;
+    }
+
+    .dir-table tbody tr:hover {
+      background-color: #f1f5f9;
+    }
+
+    .dir-table tfoot tr {
+      background-color: #f8fafc;
+      font-weight: 800;
+      border-top: 2px solid var(--dir-border);
+    }
+
+    .dir-table tfoot td {
+      padding: 1rem;
+      color: var(--pebal-text-title);
+    }
+
+    /* Chips de Curso y Horario (Pilar 2) */
+    .course-chip-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .course-mini-chip {
+      background: #f8fafc;
+      border: 1px solid var(--dir-border);
+      border-radius: var(--pebal-radius-sm);
+      padding: 0.4rem 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .course-mini-title {
+      font-weight: 700;
+      color: var(--dir-navy);
+      font-size: 0.82rem;
+    }
+
+    .course-mini-sched {
+      font-size: 0.73rem;
+      color: var(--pebal-text-muted);
+      display: block;
+    }
+
+    .course-mini-count {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    /* Panel de Auditoría de Asistencias (Pilar 3) */
+    .audit-selector-box {
+      background: linear-gradient(135deg, #07253d 0%, #0b3b60 100%);
+      color: #ffffff;
+      border-radius: var(--pebal-radius-md);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--pebal-shadow-md);
+    }
+
+    .audit-selector-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .audit-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 1rem;
+      align-items: flex-end;
+    }
+
+    @media (max-width: 820px) {
+      .audit-form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .audit-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .audit-form-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e0f2fe;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .audit-select {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--pebal-radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+      width: 100%;
+    }
+
+    .audit-select:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-audit-submit {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.68rem 1.6rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: var(--pebal-radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 10px rgba(185, 28, 28, 0.4);
+      height: 42px;
+    }
+
+    .btn-audit-submit:hover {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(185, 28, 28, 0.5);
+    }
+
+    /* Overview del Curso Auditado */
+    .audit-summary-banner {
+      background: #ffffff;
+      border: 1px solid var(--dir-border);
+      border-radius: var(--pebal-radius-md);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-left: 5px solid var(--dir-navy);
+      box-shadow: var(--pebal-shadow-sm);
+    }
+
+    .audit-course-info h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--pebal-text-title);
+      margin: 0 0 4px 0;
+    }
+
+    .audit-course-info p {
+      font-size: 0.82rem;
+      color: var(--pebal-text-muted);
+      margin: 0;
+    }
+
+    .audit-metrics-strip {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .audit-metric-badge {
+      background: var(--pebal-bg-muted);
+      border: 1px solid var(--dir-border);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--pebal-radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .audit-metric-badge .m-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--pebal-text-title);
+    }
+
+    .audit-metric-badge .m-lbl {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--pebal-text-muted);
+      font-weight: 700;
+    }
+
+    /* Badges y Controles de Origen de Datos (Nube vs Local) */
+    .audit-source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .audit-source-pill.cloud {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .audit-source-pill.syncing {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .audit-source-pill.local {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-audit-refresh {
+      background: #ffffff;
+      border: 1px solid var(--dir-border);
+      color: var(--dir-navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--pebal-radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-audit-refresh:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    /* Sub-pestañas de Auditoría */
+    .audit-subtabs-nav {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--dir-border);
+      margin-bottom: 1.25rem;
+    }
+
+    .audit-subtab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--pebal-gray-600);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+    }
+
+    .audit-subtab-btn:hover {
+      color: var(--dir-navy);
+    }
+
+    .audit-subtab-btn.active {
+      color: var(--dir-navy);
+      border-bottom-color: var(--dir-crimson);
+      background: rgba(11, 59, 96, 0.04);
+      border-radius: var(--pebal-radius-sm) var(--pebal-radius-sm) 0 0;
+    }
+
+    .audit-subtab-pane {
+      display: none;
+    }
+
+    .audit-subtab-pane.active {
+      display: block;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    /* Sub-pestaña B: Selector de Fechas y Nómina de Clase */
+    .date-pills-bar {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .date-pill-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--dir-border);
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--pebal-radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pebal-gray-700);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .date-pill-btn:hover {
+      border-color: var(--dir-accent);
+      background: #f0f9ff;
+    }
+
+    .date-pill-btn.active {
+      background: var(--dir-navy);
+      color: #ffffff;
+      border-color: var(--dir-navy);
+      box-shadow: var(--pebal-shadow-sm);
+    }
+
+    .date-pill-btn.is-holiday {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    .date-pill-btn.is-holiday.active {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #b45309;
+    }
+
+    .holiday-banner-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid #f59e0b;
+      padding: 1rem 1.25rem;
+      border-radius: var(--pebal-radius-sm);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: #92400e;
+    }
+
+    .holiday-banner-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin: 0 0 2px 0;
+    }
+
+    .holiday-banner-sub {
+      font-size: 0.8rem;
+      margin: 0;
+      color: #b45309;
+    }
+
+    /* Barras de porcentaje de asistencia */
+    .att-percent-bar {
+      width: 80px;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 0.5rem;
+    }
+
+    .att-percent-fill {
+      height: 100%;
+      border-radius: 9999px;
+    }
+
+    .att-percent-fill.high { background: #059669; }
+    .att-percent-fill.med { background: #d97706; }
+    .att-percent-fill.low { background: #dc2626; }
+
+    /* Estados de Vacío */
+    .empty-state-box {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--pebal-text-muted);
+    }
+
+    .empty-state-icon {
+      font-size: 2.8rem;
+      margin-bottom: 0.8rem;
+      opacity: 0.7;
+    }
+
+    .empty-state-box h4 {
+      font-size: 1.05rem;
+      color: var(--pebal-text-title);
+      margin-bottom: 0.35rem;
+    }
+
+    .empty-state-box p {
+      font-size: 0.85rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Pie de Página Institucional */
+    .dir-footer {
+      background: #07253d;
+      color: #94a3b8;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: auto;
+    }
+
+    .dir-footer a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    .dir-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Estilos de Impresión */
+    @media print {
+      .dir-header, .dir-tabs-nav, .dir-filter-bar, .audit-selector-box, .dir-footer, .btn-header-portal, .btn-header-logout {
+        display: none !important;
+      }
+      body { background: #ffffff !important; }
+      .dir-main-container { padding: 0 !important; }
+      .dir-section-box { box-shadow: none !important; border: 1px solid #000 !important; }
+      .dir-pillar-panel { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO INSTITUCIONAL DE DIRECCIÓN GENERAL -->
+  <header class="dir-header pebal-header-institucional">
+    <div class="dir-header-inner">
+      <div class="dir-brand">
+        <img src="../COMPARTIDO/mini logo.jpg" alt="Logo PEBAL" class="dir-logo-img" onerror="this.src='../COMPARTIDO/logo pebal.jpg'">
+        <div class="dir-brand-text">
+          <h1>SISTEMA INTEGRADO PEBAL - DIRECCIÓN GENERAL</h1>
+          <p>
+            <span>Centro de Supervisión Académica</span>
+            <span class="dir-tag-badge">Nivel Directivo</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="dir-header-actions">
+        <div class="dir-user-card" id="userInfoBox">
+          <div class="dir-user-avatar" id="userAvatarInitials">NM</div>
+          <div>
+            <div style="font-weight: 700; color: #fff;" id="userNameLabel">Dra. Naara Eunice Medina Altamirano</div>
+            <div style="font-size: 0.7rem; color: #cbd5e1;" id="userRoleLabel">Directora General PEBAL</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-header-portal" onclick="navegarVista('hubPrincipal')" title="Volver al Menú Principal de Dirección">
+          <span>Menú Principal</span>
+        </button>
+
+        <button type="button" class="btn-header-logout pebal-btn-logout" id="btnLogout" title="Cerrar sesión segura">
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="dir-main-container">
+
+    <!-- =================================================================== -->
+    <!-- VISTA 1: MENÚ PRINCIPAL DE TARJETAS GRANDES (PORTAL HUB)             -->
+    <!-- =================================================================== -->
+    <section class="dir-view-section active" id="viewHubPrincipal">
+      <!-- Banner de Bienvenida Directiva -->
+      <div class="dir-hero-banner">
+        <div class="dir-hero-text">
+          <h2 id="welcomeGreeting">Bienvenida, Dra. Naara Eunice Medina Altamirano</h2>
+          <p>Centro Ejecutivo de Supervisión Pedagógica, Fiscalización de Anexos UGEL 01 y Control de Asistencias en Vivo.</p>
+        </div>
+        <div class="dir-hero-badges">
+          <div class="badge-chip online">
+            <span class="dot"></span>
+            <span>Supervisión Activa</span>
+          </div>
+          <div class="badge-chip">
+            <span>🏛️ Nivel:</span>
+            <strong>Directivo General</strong>
+          </div>
+          <div class="badge-chip">
+            <span>📅 Periodo:</span>
+            <strong>2026 - II</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 TARJETAS KPI GLOBALES -->
+      <section class="dir-kpi-grid">
+        <div class="dir-kpi-card">
+          <div class="dir-kpi-icon blue">👨‍🏫</div>
+          <div class="dir-kpi-info">
+            <h4>Docentes CETPRO</h4>
+            <p class="dir-kpi-value" id="kpiDocentesCount">16</p>
+            <p class="dir-kpi-sub">Docentes oficiales en nómina</p>
+          </div>
+        </div>
+
+        <div class="dir-kpi-card">
+          <div class="dir-kpi-icon emerald">👥</div>
+          <div class="dir-kpi-info">
+            <h4>Alumnos Matriculados</h4>
+            <p class="dir-kpi-value" id="kpiAlumnosCount">366</p>
+            <p class="dir-kpi-sub">Padrón oficial 2026 - II</p>
+          </div>
+        </div>
+
+        <div class="dir-kpi-card">
+          <div class="dir-kpi-icon amber">📑</div>
+          <div class="dir-kpi-info">
+            <h4>Cumplimiento Anexo 1</h4>
+            <p class="dir-kpi-value" id="kpiAnexo1Ready">0 / 0</p>
+            <p class="dir-kpi-sub" id="kpiAnexo1Percent">0% Cursos Listos (UGEL 01)</p>
+          </div>
+        </div>
+
+        <div class="dir-kpi-card">
+          <div class="dir-kpi-icon crimson">📊</div>
+          <div class="dir-kpi-info">
+            <h4>Auditoría de Asistencias</h4>
+            <p class="dir-kpi-value" id="kpiAsistenciaStatus">En Vivo</p>
+            <p class="dir-kpi-sub" id="kpiAsistenciaSub">Fiscalización de sesiones</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Título de Sección de Módulos -->
+      <h3 class="modules-section-title">
+        <span>🏛️</span> Módulos de Supervisión y Control Directivo
+      </h3>
+
+      <!-- Grilla de Tarjetas Grandes (Hub Principal) -->
+      <div class="cards-grid">
+
+        <!-- Tarjeta 1: Supervisión de Anexos Institucionales -->
+        <div class="module-card active-module" onclick="navegarVista('hubAnexos')" title="Ingresar a la Supervisión de Anexos Institucionales">
+          <div class="card-top">
+            <div class="card-header-row">
+              <div class="icon-box icon-anexos">📋</div>
+              <span class="status-badge ready">OFICIAL / ACTIVO</span>
+            </div>
+            <h4 class="card-title">Supervisión de Anexos Institucionales</h4>
+            <span class="card-indicator">Programas de Formación Continua (Anexos 1 al 4)</span>
+            <p class="card-desc">
+              Programas de Formación Continua, cumplimiento y fiscalización de Anexos 1 al 4 ante UGEL 01.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="btn-action">Ingresar a Supervisión de Anexos →</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Matriz de Docentes y Alumnos Matriculados -->
+        <div class="module-card active-module" onclick="navegarVista('matriz')" title="Ingresar a la Matriz de Docentes y Alumnos">
+          <div class="card-top">
+            <div class="card-header-row">
+              <div class="icon-box icon-matriz">👥</div>
+              <span class="status-badge ready">OFICIAL / ACTIVO</span>
+            </div>
+            <h4 class="card-title">Matriz de Docentes y Alumnos Matriculados</h4>
+            <span class="card-indicator">Padrón A-Z de los 16 Docentes y 366 Estudiantes</span>
+            <p class="card-desc">
+              Padrón consolidado de 366 alumnos matriculados y distribución de carga horaria de los 16 docentes oficiales.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="btn-action">Ingresar a la Matriz →</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Centro de Auditoría de Asistencias en Vivo -->
+        <div class="module-card active-module" onclick="navegarVista('asistencias')" title="Ingresar a la Auditoría de Asistencias">
+          <div class="card-top">
+            <div class="card-header-row">
+              <div class="icon-box icon-asistencia">🔍</div>
+              <span class="status-badge ready">OFICIAL / ACTIVO</span>
+            </div>
+            <h4 class="card-title">Centro de Auditoría de Asistencias en Vivo</h4>
+            <span class="card-indicator">Supervisión en tiempo real con la nube</span>
+            <p class="card-desc">
+              Supervisión en tiempo real de sesiones, cálculo de porcentajes de asistencia, faltas y justificaciones.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="btn-action">Ingresar a Asistencias →</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta 4: Calificaciones y Reportes Institucionales (Próximamente) -->
+        <div class="module-card disabled-module" title="Módulo en desarrollo para Fase 2">
+          <div class="card-top">
+            <div class="card-header-row">
+              <div class="icon-box icon-notas">📊</div>
+              <span class="status-badge soon">PRÓXIMAMENTE</span>
+            </div>
+            <h4 class="card-title">Calificaciones y Reportes Institucionales</h4>
+            <span class="card-indicator" style="color: #92400e;">Evaluación modular y actas técnico-pedagógicas</span>
+            <p class="card-desc">
+              Actas terminales de evaluación modular y registros técnico-pedagógicos (Fase 2).
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="btn-action disabled">En Desarrollo (Fase 2)</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 2: SUB-MÓDULO DE SELECCIÓN DE LOS 4 ANEXOS OFICIALES          -->
+    <!-- =================================================================== -->
+    <section class="dir-view-section" id="viewHubAnexos">
+      <div class="view-nav-header">
+        <button type="button" class="btn-nav-back" onclick="navegarVista('hubPrincipal')">
+          ← Volver al Menú Principal de Dirección
+        </button>
+        <div style="font-size: 0.85rem; color: var(--pebal-text-muted); font-weight: 600;">
+          SISTEMA PEBAL • Dirección General
+        </div>
+      </div>
+
+      <div class="dir-hero-banner" style="margin-bottom: 1.5rem;">
+        <div class="dir-hero-text">
+          <h2>Supervisión de Anexos Institucionales (UGEL 01)</h2>
+          <p>Seleccione el formato oficial para fiscalizar el cumplimiento pedagógico, planes de estudio y registro normativo de los 16 docentes de CETPRO.</p>
+        </div>
+        <div class="dir-hero-badges">
+          <div class="badge-chip">
+            <span>📋 Formatos:</span>
+            <strong>Anexos 1 al 4</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- Anexo 1: Ficha de Registro de Matrícula (Oficial / Activo) -->
+        <div class="module-card active-module" onclick="window.location.href='../CETPRO/ANEXOS/ANEXO 1/index.html'" title="Abrir Anexo N° 01: Ficha de Registro de Matrícula">
+          <div class="card-top">
+            <div class="card-header-row">
+              <div class="icon-box icon-anexo1">📋</div>
+              <span class="status-badge ready">OFICIAL / ACTIVO</span>
+            </div>
+            <h4 class="card-title">Anexo Nº 01: Ficha de Registro de Matrícula</h4>
+            <span class="card-indicator">Ficha oficial de registro y firmas UGEL 01</span>
+            <p class="card-desc">
+              Ficha oficial de registro de matrícula del estudiante con asignación de Unidades Didácticas (UD), desglose de créditos, horas acumuladas y firmas reglamentarias.
+            </p>
+          </div>
+          <div class="card-footer" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <a href="../CETPRO/ANEXOS/ANEXO 1/index.html" class="btn-action" onclick="event.stopPropagation();" title="Abrir módulo oficial del Anexo 1">
+              Ingresar al Anexo 1 →
+            </a>
+            <button type="button" class="pebal-btn pebal-btn-outline" onclick="event.stopPropagation(); navegarVista('anexo1');" style="font-size: 0.74rem; padding: 0.28rem 0.55rem; font-weight: 700;" title="Supervisión de avance de los 16 docentes">
+              Fiscalizar Docentes
+            </button>
+          </div>
+        </div>
+
+        <!-- Anexo 2: Programa de Formación Continua (Oficial / Activo) -->
+        <div class="module-card active-module" onclick="window.location.href='../CETPRO/ANEXOS/ANEXO 2/index.html'" title="Abrir Anexo N° 02: Programa de Formación Continua">
+          <div class="card-top">
+            <div class="card-header-row">
+              <div class="icon-box icon-anexo2">📘</div>
+              <span class="status-badge ready">OFICIAL / ACTIVO</span>
+            </div>
+            <h4 class="card-title">Anexo Nº 02: Programa de Formación Continua</h4>
+            <span class="card-indicator">Competencias específicas y para la empleabilidad</span>
+            <p class="card-desc">
+              Estructura y diseño curricular del programa: Unidades de Competencia (UC), competencias para la empleabilidad e indicadores de logro técnicos para el sector productivo.
+            </p>
+          </div>
+          <div class="card-footer">
+            <a href="../CETPRO/ANEXOS/ANEXO 2/index.html" class="btn-action" onclick="event.stopPropagation();" title="Abrir módulo oficial del Anexo 2">
+              Ingresar al Anexo 2 →
+            </a>
+          </div>
+        </div>
+
+        <!-- Anexo 3: Organización del Módulo (Oficial / Activo) -->
+        <div class="module-card active-module" onclick="window.location.href='../CETPRO/ANEXOS/ANEXO 3/index.html'" title="Abrir Anexo N° 03: Organización del Módulo">
+          <div class="card-top">
+            <div class="card-header-row">
+              <div class="icon-box icon-anexo3">📂</div>
+              <span class="status-badge ready">OFICIAL / ACTIVO</span>
+            </div>
+            <h4 class="card-title">Anexo Nº 03: Organización del Módulo</h4>
+            <span class="card-indicator">Capacidades técnicas, créditos y estrategia EFSRT</span>
+            <p class="card-desc">
+              Organización integral del módulo: capacidades técnicas, calendarización de Unidades Didácticas, créditos teóricos/prácticos, horas totales y estrategia de EFSRT.
+            </p>
+          </div>
+          <div class="card-footer">
+            <a href="../CETPRO/ANEXOS/ANEXO 3/index.html" class="btn-action" onclick="event.stopPropagation();" title="Abrir módulo oficial del Anexo 3">
+              Ingresar al Anexo 3 →
+            </a>
+          </div>
+        </div>
+
+        <!-- Anexo 4: Organización de la Unidad Didáctica (Oficial / Activo) -->
+        <div class="module-card active-module" onclick="window.location.href='../CETPRO/ANEXOS/ANEXO 4/index.html'" title="Abrir Anexo N° 04: Organización de la Unidad Didáctica">
+          <div class="card-top">
+            <div class="card-header-row">
+              <div class="icon-box icon-anexo4">🎓</div>
+              <span class="status-badge ready">OFICIAL / ACTIVO</span>
+            </div>
+            <h4 class="card-title">Anexo Nº 04: Organización de la Unidad Didáctica</h4>
+            <span class="card-indicator">Dosificación analítica formativa y horas lectivas</span>
+            <p class="card-desc">
+              Dosificación analítica de la UD: capacidades específicas, horas formativas, contenidos detallados y perfil docente según lineamientos normativos.
+            </p>
+          </div>
+          <div class="card-footer">
+            <a href="../CETPRO/ANEXOS/ANEXO 4/index.html" class="btn-action" onclick="event.stopPropagation();" title="Abrir módulo oficial del Anexo 4">
+              Ingresar al Anexo 4 →
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 3: FISCALIZACIÓN DEL ANEXO 1 (UGEL 01)                        -->
+    <!-- =================================================================== -->
+    <section class="dir-view-section" id="viewAnexo1">
+      <div class="view-nav-header">
+        <button type="button" class="btn-nav-back" onclick="navegarVista('hubAnexos')">
+          ← Volver a Selección de Anexos
+        </button>
+        <div class="view-nav-title">
+          <span>📑 Anexo 1: Ficha de Registro de Matrícula</span>
+        </div>
+      </div>
+      <div class="dir-section-box">
+        <div class="dir-section-header">
+          <div>
+            <div class="dir-section-title">
+              <span>📑 Fiscalización y Cumplimiento del Anexo 1 (UGEL 01)</span>
+            </div>
+            <p class="dir-section-desc">Supervisión en tiempo real de los 16 docentes oficiales de CETPRO: registro de datos, Unidades Didácticas y cursos listos para impresión.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <a href="../CETPRO/ANEXOS/ANEXO 1/index.html" class="pebal-btn pebal-btn-primary" style="text-decoration: none; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem;" title="Abrir generador oficial de fichas de matrícula">
+              <span>Abrir Generador Anexo 1 ↗</span>
+            </a>
+            <button class="pebal-btn pebal-btn-outline" onclick="window.print()" title="Imprimir Reporte">
+              <span>🖨️ Imprimir Reporte</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtros de Anexo 1 -->
+        <div class="dir-filter-bar">
+          <div class="dir-search-wrap">
+            <span class="dir-search-icon">🔍</span>
+            <input type="text" id="searchAnexoInput" class="dir-search-input" placeholder="Buscar por docente, curso o especialidad..." oninput="filtrarAnexo1()">
+          </div>
+
+          <div class="dir-filter-pills">
+            <button class="filter-pill active" id="fPillAll" onclick="setAnexoStatusFilter('all')">Todos (<span id="countPillAll">16</span>)</button>
+            <button class="filter-pill" id="fPillReady" onclick="setAnexoStatusFilter('ready')">🟢 Completados (<span id="countPillReady">0</span>)</button>
+            <button class="filter-pill" id="fPillProgress" onclick="setAnexoStatusFilter('progress')">🟡 En proceso (<span id="countPillProgress">0</span>)</button>
+            <button class="filter-pill" id="fPillPending" onclick="setAnexoStatusFilter('pending')">🔴 Pendientes (<span id="countPillPending">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Tabla / Lista Ejecutiva de Cumplimiento Anexo 1 -->
+        <div class="dir-table-wrap">
+          <table class="dir-table" id="anexoDocentesTable">
+            <thead>
+              <tr>
+                <th style="width: 5%; text-align: center;">N°</th>
+                <th style="width: 28%;">Profesor / Docente</th>
+                <th style="width: 32%;">Cursos Asignados (Anexo 1)</th>
+                <th style="width: 15%; text-align: center;">Avance UDs</th>
+                <th style="width: 10%; text-align: center;">Estado</th>
+                <th style="width: 10%; text-align: center;">Supervisión</th>
+              </tr>
+            </thead>
+            <tbody id="anexoDocentesTbody">
+              <!-- Renderizado dinámico vía JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 4: MATRIZ DE DOCENTES Y ALUMNOS MATRICULADOS (A - Z)         -->
+    <!-- =================================================================== -->
+    <section class="dir-view-section" id="viewMatriz">
+      <div class="view-nav-header">
+        <button type="button" class="btn-nav-back" onclick="navegarVista('hubPrincipal')">
+          ← Volver al Menú Principal de Dirección
+        </button>
+        <div class="view-nav-title">
+          <span>📋 Matriz de Docentes y Alumnos Matriculados</span>
+        </div>
+      </div>
+
+      <div class="dir-section-box">
+        <div class="dir-section-header">
+          <div>
+            <div class="dir-section-title">
+              <span>📋 Matriz Oficial de Cursos y Alumnos Matriculados</span>
+            </div>
+            <p class="dir-section-desc">Padrón consolidado ordenado estrictamente en orden alfabético (A - Z) por apellidos y nombres de los 16 docentes.</p>
+          </div>
+          <div>
+            <button class="pebal-btn pebal-btn-outline" onclick="window.print()" title="Imprimir Matriz">
+              <span>🖨️ Exportar / Imprimir</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Buscador de la Matriz -->
+        <div class="dir-filter-bar">
+          <div class="dir-search-wrap">
+            <span class="dir-search-icon">🔍</span>
+            <input type="text" id="searchMatrizInput" class="dir-search-input" placeholder="Buscar en la matriz por docente, especialidad o curso..." oninput="filtrarMatriz()">
+          </div>
+          <div style="font-size: 0.82rem; font-weight: 700; color: var(--pebal-text-title);">
+            Total Nómina Oficial: <span style="color: #0284c7;">366 Alumnos</span>
+          </div>
+        </div>
+
+        <!-- Tabla Ejecutiva A - Z -->
+        <div class="dir-table-wrap">
+          <table class="dir-table" id="matrizDocentesTable">
+            <thead>
+              <tr>
+                <th style="width: 5%;">N°</th>
+                <th style="width: 30%;">Docente (Apellidos y Nombres A - Z)</th>
+                <th style="width: 40%;">Cursos y Horarios Asignados</th>
+                <th style="width: 13%; text-align: center;">Alumnos x Curso</th>
+                <th style="width: 12%; text-align: center;">Total Docente</th>
+              </tr>
+            </thead>
+            <tbody id="matrizTableBody">
+              <!-- Renderizado dinámico vía JavaScript -->
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4" style="text-align: right; text-transform: uppercase;">Total General de Estudiantes Matriculados:</td>
+                <td style="text-align: center; font-size: 1.05rem; color: #0284c7;" id="matrizTotalFooter">366</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 5: CENTRO DE AUDITORÍA DE ASISTENCIAS EN VIVO                -->
+    <!-- =================================================================== -->
+    <section class="dir-view-section" id="viewAsistencias">
+      <div class="view-nav-header">
+        <button type="button" class="btn-nav-back" onclick="navegarVista('hubPrincipal')">
+          ← Volver al Menú Principal de Dirección
+        </button>
+        <div class="view-nav-title">
+          <span>🔍 Centro de Auditoría de Asistencias en Vivo</span>
+        </div>
+      </div>
+
+      <!-- Selector de Docente y Curso -->
+      <div class="audit-selector-box">
+        <div class="audit-selector-title">
+          <span>🔍 Panel de Fiscalización y Auditoría en Vivo de Asistencias</span>
+        </div>
+        <div class="audit-form-row">
+          <div class="audit-form-group">
+            <label for="auditDocenteSelect" class="audit-form-label">1. Seleccionar Docente Oficial (16 Docentes):</label>
+            <select id="auditDocenteSelect" class="audit-select" onchange="onDocenteSelected()">
+              <!-- Opciones de docentes A-Z cargadas dinámicamente -->
+            </select>
+          </div>
+
+          <div class="audit-form-group">
+            <label for="auditCourseSelect" class="audit-form-label">2. Seleccionar Curso a Supervisar:</label>
+            <select id="auditCourseSelect" class="audit-select">
+              <!-- Opciones de cursos cargadas dinámicamente -->
+            </select>
+          </div>
+
+          <div>
+            <button type="button" class="btn-audit-submit" id="btnSupervisar" onclick="ejecutarSupervision()">
+              <span>🔍 Supervisar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenedor de Resultados de Auditoría -->
+      <div id="auditResultContainer" style="display: none;">
+        <!-- Banner Resumen del Curso Auditado -->
+        <div class="audit-summary-banner">
+          <div class="audit-course-info">
+            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+              <h3 id="auditCourseTitle" style="margin: 0;">NOMBRE DEL CURSO</h3>
+              <span id="auditSourceBadge" class="audit-source-pill local">💾 Modo Local</span>
+              <button type="button" class="btn-audit-refresh" id="btnRefreshAudit" onclick="recargarDesdeNube()" title="Consultar últimas asistencias registradas en la nube">
+                🔄 Actualizar Nube
+              </button>
+            </div>
+            <p id="auditCourseDetails" style="margin-top: 4px;">Docente: ... | Horario: ... | Periodo: 2026 - II</p>
+          </div>
+
+          <div class="audit-metrics-strip">
+            <div class="audit-metric-badge">
+              <span class="m-val" id="auditMetricMatriculados">0</span>
+              <span class="m-lbl">Matriculados</span>
+            </div>
+            <div class="audit-metric-badge">
+              <span class="m-val" id="auditMetricSesiones">0</span>
+              <span class="m-lbl">Sesiones Dictadas</span>
+            </div>
+            <div class="audit-metric-badge">
+              <span class="m-val" id="auditMetricPromedio">0%</span>
+              <span class="m-lbl">% Asist. Global</span>
+            </div>
+            <div class="audit-metric-badge">
+              <span class="m-val" style="color: #dc2626;" id="auditMetricRiesgo">0</span>
+              <span class="m-lbl">En Riesgo (&lt;70%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-pestañas: Reporte de Alumnos vs Historial por Fechas -->
+        <div class="audit-subtabs-nav">
+          <button class="audit-subtab-btn active" id="btnSubtabAlumnos" onclick="cambiarSubtab('alumnos')">
+            <span>👥 Sub-pestaña A: Reporte de Alumnos</span>
+          </button>
+          <button class="audit-subtab-btn" id="btnSubtabFechas" onclick="cambiarSubtab('fechas')">
+            <span>📅 Sub-pestaña B: Historial por Fechas</span>
+          </button>
+        </div>
+
+        <!-- Sub-pestaña A: Reporte General de Alumnos del Curso -->
+        <div class="audit-subtab-pane active" id="paneSubtabAlumnos">
+          <div class="dir-section-box" style="padding: 1.25rem;">
+            <div class="dir-filter-bar" style="margin-bottom: 1rem;">
+              <div class="dir-search-wrap">
+                <span class="dir-search-icon">🔍</span>
+                <input type="text" id="searchAuditStudentInput" class="dir-search-input" placeholder="Buscar alumno por nombre o DNI..." oninput="filtrarAlumnosAuditados()">
+              </div>
+            <div class="dir-table-wrap">
+              <table class="dir-table" id="auditStudentsTable">
+                <thead>
+                  <tr>
+                    <th style="width: 6%; text-align: center;">N°</th>
+                    <th style="width: 16%;">DNI</th>
+                    <th style="width: 48%;">Apellidos y Nombres</th>
+                    <th style="width: 15%; text-align: center;">Total Asistencias</th>
+                    <th style="width: 15%; text-align: center;">Total Faltas</th>
+                  </tr>
+                </thead>
+                <tbody id="auditStudentsTbody">
+                  <!-- Se llena dinámicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-pestaña B: Historial por Fechas Específicas -->
+        <div class="audit-subtab-pane" id="paneSubtabFechas">
+          <div class="dir-section-box" style="padding: 1.25rem;">
+            <div style="margin-bottom: 0.8rem;">
+              <span style="font-size: 0.82rem; font-weight: 700; color: var(--pebal-text-title); text-transform: uppercase;">Fechas con asistencia registrada por el docente:</span>
+            </div>
+
+            <!-- Selector / Botones de fechas -->
+            <div class="date-pills-bar" id="datePillsContainer">
+              <!-- Se llena con las fechas de las sesiones registradas -->
+            </div>
+
+            <!-- Banner si la fecha es Feriado Oficial -->
+            <div class="holiday-banner-box" id="holidayBannerBox" style="display: none;">
+              <span style="font-size: 1.4rem;">🚩</span>
+              <div>
+                <p class="holiday-banner-title" id="holidayBannerTitle">SESIÓN REGISTRADA COMO FERIADO INSTITUCIONAL</p>
+                <p class="holiday-banner-sub" id="holidayBannerDesc">Esta fecha corresponde al calendario oficial de feriados 2026. No computa inasistencias punitivas.</p>
+              </div>
+            </div>
+
+            <!-- Resumen de la sesión seleccionada -->
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
+              <div style="font-size: 0.95rem; font-weight: 700; color: var(--pebal-text-title);" id="selectedDateTitle">
+                Sesión: -
+              </div>
+              <div style="display: flex; gap: 0.5rem;" id="selectedDateStatsBadges">
+                <!-- Badges de presentes y faltas -->
+              </div>
+            </div>
+
+            <!-- Tabla de Nómina para la Fecha Seleccionada -->
+            <div class="dir-table-wrap">
+              <table class="dir-table" id="sessionAttendanceTable">
+                <thead>
+                  <tr>
+                    <th style="width: 6%;">N°</th>
+                    <th style="width: 14%;">DNI</th>
+                    <th style="width: 55%;">Apellidos y Nombres</th>
+                    <th style="width: 25%; text-align: center;">Estado de Asistencia</th>
+                  </tr>
+                </thead>
+                <tbody id="sessionAttendanceTbody">
+                  <!-- Se llena con la nómina de la sesión -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado Inicial antes de Supervisar -->
+      <div class="dir-section-box" id="auditInitialPlaceholder">
+        <div class="empty-state-box">
+          <div class="empty-state-icon">📋</div>
+          <h4>Seleccione un Docente y Curso para Iniciar la Supervisión</h4>
+          <p>Elija cualquiera de los 16 docentes de CETPRO y haga clic en el botón <strong>"Supervisar"</strong> para auditar en tiempo real el registro de asistencias, inasistencias y porcentajes de cumplimiento.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA INSTITUCIONAL -->
+  <footer class="dir-footer">
+    <p>© 2026 SISTEMA INTEGRADO PEBAL - Módulo Oficial de Dirección General. Supervisión Académica, Anexo 1 UGEL 01 y Asistencias en Vivo.</p>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- SCRIPTS MAESTROS DE COMPARTIDO (SOLO LECTURA)                      -->
+  <!-- =================================================================== -->
+  <script src="../COMPARTIDO/GOOGLE_APPS_SCRIPT_CONECTOR.js"></script>
+  <script src="../COMPARTIDO/js/docentes_data.js"></script>
+  <script src="../COMPARTIDO/js/alumnos_data.js"></script>
+  <script src="../COMPARTIDO/js/auth.js"></script>
+
+  <!-- =================================================================== -->
+  <!-- CONTROLADOR Y LÓGICA DE NEGOCIO EJECUTIVA DE DIRECCIÓN GENERAL      -->
+  <!-- =================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -------------------------------------------------------------------
+      // 1. SEGURIDAD Y VERIFICACIÓN DE SESIÓN (DIRECCION / SUPERADMIN)
+      // -------------------------------------------------------------------
+      let usuarioActivo = null;
+      try {
+        if (window.PEBAL_AUTH && typeof window.PEBAL_AUTH.verificarSesion === 'function') {
+          usuarioActivo = window.PEBAL_AUTH.verificarSesion(['DIRECCION', 'SUPERADMIN'], '../index.html');
+          if (!usuarioActivo) return; // auth.js redirige automáticamente al login
+        } else {
+          const raw = sessionStorage.getItem('pebal_usuario') || localStorage.getItem('pebal_usuario');
+          usuarioActivo = raw ? JSON.parse(raw) : null;
+          if (!usuarioActivo || !usuarioActivo.dni) {
+            window.location.href = '../index.html';
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Error al verificar sesión directiva:', e);
+      }
+
+      // Pintar datos del usuario activo
+      if (usuarioActivo) {
+        const nameEl = document.getElementById('userNameLabel');
+        const roleEl = document.getElementById('userRoleLabel');
+        const avEl = document.getElementById('userAvatarInitials');
+        const welcomeEl = document.getElementById('welcomeGreeting');
+
+        const esDirectora = (usuarioActivo.rol === 'DIRECCION') ||
+          (usuarioActivo.nombre && /direccion|directora|director|admin/i.test(usuarioActivo.nombre)) ||
+          (usuarioActivo.usuario && /direccion|directora|director|admin/i.test(usuarioActivo.usuario));
+
+        const nom = esDirectora ? 'Dra. Naara Eunice Medina Altamirano' : (usuarioActivo.nombre || usuarioActivo.usuario || 'Dra. Naara Eunice Medina Altamirano');
+        const rol = esDirectora ? 'Directora General PEBAL' : `Rol: ${usuarioActivo.rol || 'DIRECCION'}`;
+        const ini = esDirectora ? 'NM' : (nom.trim().split(/\s+/).length > 1 ? (nom.trim().split(/\s+/)[0][0] + nom.trim().split(/\s+/)[1][0]).toUpperCase() : 'NM');
+
+        if (nameEl) nameEl.textContent = nom;
+        if (roleEl) roleEl.textContent = rol;
+        if (avEl) avEl.textContent = ini;
+        if (welcomeEl) {
+          welcomeEl.textContent = `Bienvenida, ${nom}`;
+        }
+      }
+
+      // Evento de Logout Seguro
+      const btnLogout = document.getElementById('btnLogout');
+      if (btnLogout) {
+        btnLogout.addEventListener('click', () => {
+          if (confirm('¿Está seguro de que desea cerrar su sesión de Dirección General?')) {
+            if (window.PEBAL_AUTH && typeof window.PEBAL_AUTH.cerrarSesion === 'function') {
+              window.PEBAL_AUTH.cerrarSesion('../index.html');
+            } else {
+              sessionStorage.removeItem('pebal_usuario');
+              localStorage.removeItem('pebal_usuario');
+              window.location.href = '../index.html';
+            }
+          }
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 2. CALENDARIO DE FERIADOS OFICIALES 2026 (CALENDARIZACIÓN CETPRO)
+      // -------------------------------------------------------------------
+      const OFFICIAL_HOLIDAYS_2026 = {
+        '2026-04-02': 'Jueves Santo',
+        '2026-04-03': 'Viernes Santo',
+        '2026-05-01': 'Día del Trabajo',
+        '2026-06-07': 'Día de la Bandera',
+        '2026-06-29': 'San Pedro y San Pablo',
+        '2026-07-23': 'Día de la Fuerza Aérea',
+        '2026-07-28': 'Fiestas Patrias',
+        '2026-07-29': 'Fiestas Patrias',
+        '2026-08-06': 'Batalla de Junín',
+        '2026-08-30': 'Santa Rosa de Lima',
+        '2026-10-08': 'Combate de Angamos',
+        '2026-11-01': 'Todos los Santos',
+        '2026-12-08': 'Aniversario del PEBAL / Inmaculada Concepción',
+        '2026-12-09': 'Batalla de Ayacucho',
+        '2026-12-25': 'Navidad'
+      };
+
+      // Respaldo de asistencia inicial (Gerson) por si el navegador inicia con caché limpia
+      const INITIAL_ATTENDANCE_BACKUP = {
+        'ofi_mie_vie': {
+          '2026-08-12': { 1: true, 2: false, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 'ALU-092': true },
+          '2026-08-14': { 1: true, 2: false, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 'ALU-092': true },
+          '2026-08-19': { 1: true, 2: false, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 'ALU-092': true },
+          '2026-08-21': { 1: true, 2: false, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 'ALU-092': true },
+          '2026-08-26': { 1: true, 2: false, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 'ALU-092': true },
+          '2026-08-28': { 1: true, 2: false, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 'ALU-092': true },
+          '2026-09-02': { 1: true, 2: false, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true, 14: true, 15: true, 16: true, 'ALU-092': true }
+        },
+        'excel_mar_jue': {
+          '2026-08-11': { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true },
+          '2026-08-13': { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true },
+          '2026-08-18': { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true },
+          '2026-08-20': { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true },
+          '2026-08-25': { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true },
+          '2026-08-27': { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true },
+          '2026-09-01': { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true }
+        },
+        'ofi_sab': {
+          '2026-08-15': { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true },
+          '2026-08-22': { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true },
+          '2026-08-29': { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true, 11: true, 12: true, 13: true }
+        }
+      };
+
+      // -------------------------------------------------------------------
+      // 3. RECUPERACIÓN Y ORDENAMIENTO DE DOCENTES OFICIALES (A - Z)
+      // -------------------------------------------------------------------
+      function obtenerDocentesOrdenadosAZ() {
+        if (!window.PEBAL_DOCENTES || typeof window.PEBAL_DOCENTES.getAllDocentes !== 'function') {
+          console.error('Catálogo de docentes no encontrado en window.PEBAL_DOCENTES');
+          return [];
+        }
+        const lista = window.PEBAL_DOCENTES.getAllDocentes();
+        return [...lista].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }));
+      }
+
+      const DOCENTES_AZ = obtenerDocentesOrdenadosAZ();
+
+      // -------------------------------------------------------------------
+      // 4. PILAR 1: ESTADO DE CUMPLIMIENTO DEL ANEXO 1 (UGEL 01)
+      // -------------------------------------------------------------------
+      let anexoStatusFilter = 'all'; // 'all' | 'ready' | 'progress' | 'pending'
+      let anexoDataList = [];
+
+      // ── PUENTE 2: Helper para procesar datos del Anexo 1 (desde nube o local) ──────
+      function _procesarCursosAnexo1(anexoCoursesRaw) {
+        let totalCursosInstitucionales = 0;
+        let totalCursosListos = 0;
+
+        anexoDataList = DOCENTES_AZ.map(doc => {
+          const teacherCourses = doc.courses || [];
+          const totalDocCourses = teacherCourses.length;
+          totalCursosInstitucionales += totalDocCourses;
+
+          // Para cada curso, verificar si en el Anexo 1 tiene status === 'ready'
+          const coursesDetail = teacherCourses.map(tc => {
+            const cleanId = String(tc.id || '').trim().toLowerCase();
+            const cleanName = String(tc.name || '').trim().toLowerCase();
+
+            let matched = anexoCoursesRaw.find(ac => {
+              const acId = String(ac.id || '').trim().toLowerCase();
+              const acName = String(ac.nombre || ac.name || '').trim().toLowerCase();
+              const acCode = String(ac.codigo || '').trim().toLowerCase();
+              const acDoc = String(ac.docente || ac.docenteNombre || '').trim().toUpperCase();
+
+              return (acId === cleanId || acName === cleanName || acCode === cleanId) ||
+                     (acDoc.includes(doc.key) && (acName.includes(cleanName) || cleanName.includes(acName)));
+            });
+
+            let isReady = false;
+            if (matched) {
+              isReady = (matched.status === 'ready');
+            } else if (doc.key === 'GERSON') {
+              isReady = true;
+            }
+
+            return { id: tc.id, name: tc.name, schedule: tc.schedule, module: tc.module || tc.program, isReady: isReady };
+          });
+
+          const readyCount = coursesDetail.filter(c => c.isReady).length;
+          totalCursosListos += readyCount;
+
+          let statusBadge = 'pending';
+          let statusText = 'Pendiente';
+          let badgeClass = 'badge-anexo-pending';
+          let progressClass = 'fill-red';
+
+          if (totalDocCourses > 0 && readyCount === totalDocCourses) {
+            statusBadge = 'ready'; statusText = 'Completado'; badgeClass = 'badge-anexo-ready'; progressClass = 'fill-green';
+          } else if (readyCount > 0) {
+            statusBadge = 'progress'; statusText = 'En proceso'; badgeClass = 'badge-anexo-progress'; progressClass = 'fill-amber';
+          }
+
+          const percent = totalDocCourses > 0 ? Math.round((readyCount / totalDocCourses) * 100) : 0;
+
+          return {
+            docente: doc, totalCourses: totalDocCourses, readyCourses: readyCount,
+            coursesDetail: coursesDetail, statusBadge: statusBadge, statusText: statusText,
+            badgeClass: badgeClass, progressClass: progressClass, percent: percent
+          };
+        });
+
+        // Actualizar KPIs de Anexo 1
+        const kpiReadyEl = document.getElementById('kpiAnexo1Ready');
+        const kpiPercentEl = document.getElementById('kpiAnexo1Percent');
+        if (kpiReadyEl) kpiReadyEl.textContent = `${totalCursosListos} / ${totalCursosInstitucionales}`;
+        if (kpiPercentEl) {
+          const globalPct = totalCursosInstitucionales > 0 ? Math.round((totalCursosListos / totalCursosInstitucionales) * 100) : 0;
+          kpiPercentEl.textContent = `${globalPct}% Cursos Listos (UGEL 01)`;
+        }
+
+        const cAll = anexoDataList.length;
+        const cReady = anexoDataList.filter(d => d.statusBadge === 'ready').length;
+        const cProg = anexoDataList.filter(d => d.statusBadge === 'progress').length;
+        const cPend = anexoDataList.filter(d => d.statusBadge === 'pending').length;
+
+        const elAll = document.getElementById('countPillAll');
+        const elR = document.getElementById('countPillReady');
+        const elPr = document.getElementById('countPillProgress');
+        const elPe = document.getElementById('countPillPending');
+        if (elAll) elAll.textContent = cAll;
+        if (elR) elR.textContent = cReady;
+        if (elPr) elPr.textContent = cProg;
+        if (elPe) elPe.textContent = cPend;
+
+        renderAnexo1Grid();
+      }
+
+      function cargarDatosAnexo1() {
+        // Paso 1: Respuesta inmediata desde localStorage (offline-first)
+        let anexoCoursesRaw = [];
+        try {
+          const raw = localStorage.getItem('pebal_anexo1_courses_v4');
+          if (raw) anexoCoursesRaw = JSON.parse(raw);
+        } catch (e) {
+          console.warn('Error leyendo pebal_anexo1_courses_v4:', e);
+        }
+        if ((!anexoCoursesRaw || anexoCoursesRaw.length === 0) && window.SECRETARY_DATA && Array.isArray(window.SECRETARY_DATA.cursos)) {
+          anexoCoursesRaw = window.SECRETARY_DATA.cursos;
+        }
+        _procesarCursosAnexo1(anexoCoursesRaw);
+
+        // Paso 2: ── PUENTE 2 ── Actualizar desde Google Sheets en background ──────────
+        if (window.PEBAL_CONECTOR && typeof window.PEBAL_CONECTOR.getEstadoAnexo1 === 'function') {
+          window.PEBAL_CONECTOR.getEstadoAnexo1(null).then(res => {
+            if (!res || res.status !== 'success' || !res.registros || res.registros.length === 0) return;
+            if (res.modoOffline) return;
+
+            // Aplanar todos los cursos de todos los docentes de la nube
+            let cursosNube = [];
+            res.registros.forEach(reg => {
+              if (Array.isArray(reg.cursos)) cursosNube = cursosNube.concat(reg.cursos);
+            });
+
+            if (cursosNube.length > 0) {
+              // Actualizar localStorage con los datos de la nube
+              localStorage.setItem('pebal_anexo1_courses_v4', JSON.stringify(cursosNube));
+              // Re-procesar y re-renderizar con datos frescos de la nube
+              _procesarCursosAnexo1(cursosNube);
+              console.log('✅ Anexo 1 en Dirección actualizado desde Google Sheets:', cursosNube.length, 'cursos.');
+            }
+          }).catch(e => {
+            console.warn('No se pudo actualizar Anexo 1 desde la nube en Dirección:', e.message);
+          });
+        }
+        // ─────────────────────────────────────────────────────────────────────────────
+      }
+
+      function renderAnexo1Grid() {
+        const tbody = document.getElementById('anexoDocentesTbody') || document.getElementById('anexoDocentesGrid');
+        if (!tbody) return;
+
+        const searchVal = (document.getElementById('searchAnexoInput')?.value || '').trim().toLowerCase();
+
+        const filtered = anexoDataList.filter(item => {
+          // Filtro por píldora de estado
+          if (anexoStatusFilter !== 'all' && item.statusBadge !== anexoStatusFilter) {
+            return false;
+          }
+          // Filtro por texto
+          if (searchVal) {
+            const nom = item.docente.nombre.toLowerCase();
+            const esp = (item.docente.especialidad || '').toLowerCase();
+            const dni = (item.docente.dni || '').toLowerCase();
+            const courseMatch = item.coursesDetail.some(c => c.name.toLowerCase().includes(searchVal));
+            return nom.includes(searchVal) || esp.includes(searchVal) || dni.includes(searchVal) || courseMatch;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6">
+                <div class="empty-state-box">
+                  <div class="empty-state-icon">🔍</div>
+                  <h4>No se encontraron docentes con ese criterio</h4>
+                  <p>Pruebe con otro término de búsqueda o seleccione otro filtro de estado.</p>
+                </div>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((item, idx) => {
+          const d = item.docente;
+
+          const coursesHtml = item.coursesDetail.map(c => `
+            <div class="anexo-course-row">
+              <span class="anexo-course-row-title" title="${c.name}">📚 ${c.name}</span>
+              <span class="${c.isReady ? 'badge-anexo-ready' : 'badge-anexo-pending'}">
+                ${c.isReady ? '✓ Listo UDs' : '✕ Pendiente'}
+              </span>
+            </div>
+          `).join('');
+
+          return `
+            <tr>
+              <td style="font-weight: 700; color: var(--pebal-gray-500); text-align: center;">${idx + 1}</td>
+              <td>
+                <div style="font-weight: 800; color: var(--dir-navy); font-size: 0.94rem;">${d.nombre}</div>
+                <div style="font-size: 0.76rem; color: var(--pebal-text-muted);">
+                  <span>DNI: ${d.dni}</span> • <span style="color: var(--pebal-primary-700); font-weight: 600;">${d.especialidad || 'CETPRO'}</span>
+                </div>
+              </td>
+              <td>
+                <div class="anexo-courses-table-list">
+                  ${coursesHtml}
+                </div>
+              </td>
+              <td style="text-align: center;">
+                <div style="font-weight: 800; font-size: 0.86rem; color: var(--pebal-text-title); margin-bottom: 4px;">
+                  ${item.readyCourses} de ${item.totalCourses} (${item.percent}%)
+                </div>
+                <div class="anexo-progress-track" style="margin: 0 auto; max-width: 100px;">
+                  <div class="anexo-progress-fill ${item.progressClass}" style="width: ${item.percent}%;"></div>
+                </div>
+              </td>
+              <td style="text-align: center;">
+                <span class="${item.badgeClass}">
+                  ${item.statusText}
+                </span>
+              </td>
+              <td style="text-align: center;">
+                <button class="pebal-btn pebal-btn-outline" style="padding: 0.32rem 0.65rem; font-size: 0.76rem; white-space: nowrap;" onclick="supervisarDocenteDirecto('${d.key}')" title="Auditar asistencias de este docente">
+                  Auditar ➔
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window.setAnexoStatusFilter = function (filter) {
+        anexoStatusFilter = filter;
+        ['all', 'ready', 'progress', 'pending'].forEach(f => {
+          const el = document.getElementById('fPill' + f.charAt(0).toUpperCase() + f.slice(1));
+          if (el) el.classList.toggle('active', f === filter);
+        });
+        renderAnexo1Grid();
+      };
+
+      window.filtrarAnexo1 = function () {
+        renderAnexo1Grid();
+      };
+
+      // -------------------------------------------------------------------
+      // 5. PILAR 2: MATRIZ DE DOCENTES Y ALUMNOS MATRICULADOS (A - Z)
+      // -------------------------------------------------------------------
+      let matrizDataList = [];
+
+      function _procesarMatrizAlumnos() {
+        let granTotalAlumnos = 0;
+
+        matrizDataList = DOCENTES_AZ.map((doc, idx) => {
+          const teacherCourses = doc.courses || [];
+          let totalDocenteAlumnos = 0;
+
+          const coursesList = teacherCourses.map(c => {
+            let numAlumnos = 0;
+            if (window.PEBAL_ALUMNOS && typeof window.PEBAL_ALUMNOS.getAlumnosPorCurso === 'function') {
+              const alus = window.PEBAL_ALUMNOS.getAlumnosPorCurso(c.id);
+              numAlumnos = alus.length;
+            }
+            totalDocenteAlumnos += numAlumnos;
+
+            return {
+              id: c.id,
+              name: c.name,
+              schedule: c.schedule || 'Horario regular',
+              module: c.module || c.program || '',
+              numAlumnos: numAlumnos
+            };
+          });
+
+          granTotalAlumnos += totalDocenteAlumnos;
+
+          return {
+            index: idx + 1,
+            docente: doc,
+            coursesList: coursesList,
+            totalAlumnos: totalDocenteAlumnos
+          };
+        });
+
+        const kpiAlumnosEl = document.getElementById('kpiAlumnosCount');
+        if (kpiAlumnosEl) kpiAlumnosEl.textContent = granTotalAlumnos;
+
+        const footerTotalEl = document.getElementById('matrizTotalFooter');
+        if (footerTotalEl) footerTotalEl.textContent = granTotalAlumnos;
+
+        renderMatrizTable();
+      }
+
+      function cargarMatrizDocentesAlumnos() {
+        // Paso 1: Respuesta inmediata desde catálogo local
+        _procesarMatrizAlumnos();
+
+        // Paso 2: ── PUENTE 1 ── Actualizar desde Google Sheets en background ──────────
+        if (window.PEBAL_CONECTOR && typeof window.PEBAL_CONECTOR.getMatriculas === 'function') {
+          function resolverCursoId(cursoTxt, docenteTxt) {
+            if (!cursoTxt) return '';
+            const cNorm = String(cursoTxt || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+            const dNorm = String(docenteTxt || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+            if (window.PEBAL_DOCENTES && typeof window.PEBAL_DOCENTES.getAllCourses === 'function') {
+              const allCourses = window.PEBAL_DOCENTES.getAllCourses();
+              let mMatch = allCourses.find(c => c.id.toUpperCase() === cNorm);
+              if (mMatch) return mMatch.id;
+              mMatch = allCourses.find(c => {
+                const cTeacher = (c.teacher || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                const cName = (c.name || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                const docOk = !dNorm || cTeacher.includes(dNorm) || dNorm.includes(cTeacher);
+                const nameOk = cName.includes(cNorm) || cNorm.includes(cName);
+                return docOk && nameOk;
+              });
+              if (mMatch) return mMatch.id;
+            }
+            return cursoTxt;
+          }
+
+          window.PEBAL_CONECTOR.getMatriculas('2026-II').then(res => {
+            if (!res || res.status !== 'success' || !Array.isArray(res.students) || res.students.length === 0) return;
+            if (res.modoOffline) return;
+
+            const matriculas = res.students;
+            if (!window.ALUMNOS_CATALOGO || !Array.isArray(window.ALUMNOS_CATALOGO)) return;
+
+            let cambios = 0;
+            const mapaDni = new Map();
+            const mapaId = new Map();
+            window.ALUMNOS_CATALOGO.forEach(a => {
+              if (a.dni) mapaDni.set(String(a.dni).trim(), a);
+              if (a.id) mapaId.set(String(a.id).trim(), a);
+            });
+
+            matriculas.forEach(m => {
+              const dni = String(m.dni || m.DNI_ESTUDIANTE || '').trim();
+              const id = String(m.id || m.ID_MATRICULA || '').trim();
+              const nom = String(m.apellidosNombres || m.APELLIDOS_NOMBRES || `${m.apellidos || ''} ${m.nombres || ''}`).trim();
+              const cNom = String(m.curso || m.CURSO_PROGRAMA || '').trim();
+              const dNom = String(m.docente || m.DOCENTE || '').trim();
+              const cId = resolverCursoId(cNom, dNom);
+
+              const esCorrupto = (str) => !str || typeof str !== 'string' || str.includes('\ufffd') || str.includes('\uFFFD') || str.includes('');
+
+              let alu = null;
+              if (dni && mapaDni.has(dni)) alu = mapaDni.get(dni);
+              else if (id && mapaId.has(id)) alu = mapaId.get(id);
+
+              if (alu) {
+                let huboModif = false;
+                if (nom && !esCorrupto(nom) && alu.apellidosNombres !== nom) { alu.apellidosNombres = nom; huboModif = true; }
+                if (cId && alu.cursoId !== cId) { alu.cursoId = cId; huboModif = true; }
+                if (cNom && !esCorrupto(cNom) && alu.cursoNombre !== cNom) { alu.cursoNombre = cNom; huboModif = true; }
+                if (dNom && !esCorrupto(dNom) && alu.docenteNombre !== dNom) { alu.docenteNombre = dNom; huboModif = true; }
+                if (huboModif) cambios++;
+              } else if (nom && !esCorrupto(nom)) {
+                const nuevo = {
+                  id: id || ('SEC-' + (dni || Math.random().toString(36).substr(2, 6))),
+                  dni: dni,
+                  apellidosNombres: nom,
+                  cursoId: cId || cNom,
+                  cursoNombre: cNom,
+                  docenteKey: '',
+                  docenteNombre: dNom
+                };
+                window.ALUMNOS_CATALOGO.push(nuevo);
+                if (dni) mapaDni.set(dni, nuevo);
+                if (nuevo.id) mapaId.set(nuevo.id, nuevo);
+                cambios++;
+              }
+            });
+
+            if (cambios > 0) {
+              console.log(`✅ Dirección: ${cambios} cambios sincronizados desde Secretaría.`);
+              _procesarMatrizAlumnos(); // Re-renderizar matriz con datos actualizados
+            }
+          }).catch(e => {
+            console.warn('No se pudo actualizar el padrón en Dirección:', e.message);
+          });
+        }
+        // ─────────────────────────────────────────────────────────────────────────────
+      }
+
+      function renderMatrizTable() {
+        const tbody = document.getElementById('matrizTableBody');
+        if (!tbody) return;
+
+        const searchVal = (document.getElementById('searchMatrizInput')?.value || '').trim().toLowerCase();
+
+        const filtered = matrizDataList.filter(item => {
+          if (!searchVal) return true;
+          const nom = item.docente.nombre.toLowerCase();
+          const esp = (item.docente.especialidad || '').toLowerCase();
+          const dni = (item.docente.dni || '').toLowerCase();
+          const courseMatch = item.coursesList.some(c => c.name.toLowerCase().includes(searchVal) || c.schedule.toLowerCase().includes(searchVal));
+          return nom.includes(searchVal) || esp.includes(searchVal) || dni.includes(searchVal) || courseMatch;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5">
+                <div class="empty-state-box">
+                  <div class="empty-state-icon">🔍</div>
+                  <h4>No se encontraron coincidencias en la matriz</h4>
+                  <p>Verifique los términos ingresados en el buscador.</p>
+                </div>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(item => {
+          const d = item.docente;
+
+          // Columna 2: Cursos y Horarios
+          const coursesChipsHtml = item.coursesList.map(c => `
+            <div class="course-mini-chip">
+              <div>
+                <span class="course-mini-title">${c.name}</span>
+                <span class="course-mini-sched">📅 ${c.schedule}</span>
+              </div>
+              <span class="course-mini-count" title="Alumnos en este curso">
+                ${c.numAlumnos} alu.
+              </span>
+            </div>
+          `).join('');
+
+          // Columna 3: Cantidad desglose
+          const countBreakdownHtml = item.coursesList.map(c => `
+            <div style="padding: 0.35rem 0; font-weight: 700; color: #0284c7; text-align: center;">
+              ${c.numAlumnos}
+            </div>
+          `).join('');
+
+          return `
+            <tr>
+              <td style="font-weight: 700; color: var(--pebal-gray-500); text-align: center;">${item.index}</td>
+              <td>
+                <div style="font-weight: 800; color: var(--dir-navy); font-size: 0.94rem;">${d.nombre}</div>
+                <div style="font-size: 0.78rem; color: var(--pebal-text-muted);">
+                  <span>DNI: ${d.dni}</span> • <span style="color: var(--pebal-primary-700); font-weight: 600;">${d.especialidad}</span>
+                </div>
+              </td>
+              <td>
+                <div class="course-chip-grid">
+                  ${coursesChipsHtml}
+                </div>
+              </td>
+              <td>
+                ${countBreakdownHtml}
+              </td>
+              <td style="text-align: center;">
+                <span class="badge-pebal" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd; font-size: 0.95rem; padding: 0.35rem 0.85rem;">
+                  ${item.totalAlumnos} alumnos
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window.filtrarMatriz = function () {
+        renderMatrizTable();
+      };
+
+      // -------------------------------------------------------------------
+      // 6. PILAR 3: CENTRO DE AUDITORÍA Y SUPERVISIÓN DE ASISTENCIAS
+      // -------------------------------------------------------------------
+      let currentAuditedDocente = null;
+      let currentAuditedCourse = null;
+      let currentAttendanceData = {}; // { [courseId]: { [dateStr]: { [studentId]: boolean } | 'FERIADO' } }
+      let currentCourseStudents = [];
+      let currentSelectedDate = '';
+
+      function inicializarSelectoresAuditoria() {
+        const docSelect = document.getElementById('auditDocenteSelect');
+        if (!docSelect) return;
+
+        docSelect.innerHTML = DOCENTES_AZ.map(d => `
+          <option value="${d.key}">${d.nombre} (${d.especialidad})</option>
+        `).join('');
+
+        onDocenteSelected();
+      }
+
+      window.onDocenteSelected = function () {
+        const docSelect = document.getElementById('auditDocenteSelect');
+        const courseSelect = document.getElementById('auditCourseSelect');
+        if (!docSelect || !courseSelect) return;
+
+        const docKey = docSelect.value;
+        const docente = DOCENTES_AZ.find(d => d.key === docKey);
+        if (!docente) return;
+
+        const courses = docente.courses || [];
+        courseSelect.innerHTML = courses.map(c => `
+          <option value="${c.id}">${c.name} - ${c.schedule}</option>
+        `).join('');
+      };
+
+      // Atajo para saltar directo desde la tarjeta del Anexo 1 a la auditoría
+      window.supervisarDocenteDirecto = function (docKey) {
+        navegarVista('asistencias');
+        const docSelect = document.getElementById('auditDocenteSelect');
+        if (docSelect) {
+          docSelect.value = docKey;
+          onDocenteSelected();
+          ejecutarSupervision();
+        }
+      };
+
+      function getDocenteStorageKeys(docKey) {
+        if (!docKey || docKey === 'GERSON') {
+          return {
+            attendanceKey: 'pebal_attendance_v1',
+            coursesKey: 'pebal_courses_v1'
+          };
+        }
+        const cleanKey = String(docKey).trim().toUpperCase().replace(/\s+/g, '_');
+        return {
+          attendanceKey: `pebal_attendance_${cleanKey}`,
+          coursesKey: `pebal_courses_${cleanKey}`
+        };
+      }
+
+      let activeSupervisionToken = 0;
+
+      function normalizarTexto(txt) {
+        if (!txt) return '';
+        return String(txt)
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toUpperCase()
+          .replace(/[^A-Z0-9]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function actualizarBadgeFuente(tipo, cantidad) {
+        const badge = document.getElementById('auditSourceBadge');
+        if (!badge) return;
+
+        if (tipo === 'syncing') {
+          badge.className = 'audit-source-pill syncing';
+          badge.innerHTML = '🔄 Consultando con la nube...';
+        } else if (tipo === 'cloud') {
+          badge.className = 'audit-source-pill cloud';
+          badge.innerHTML = `☁️ Nube en vivo (${cantidad} sesiones sinc.)`;
+        } else if (tipo === 'local') {
+          badge.className = 'audit-source-pill local';
+          badge.innerHTML = '💾 Respaldo Local (Sin nuevas sesiones nube)';
+        } else if (tipo === 'offline') {
+          badge.className = 'audit-source-pill local';
+          badge.innerHTML = '📴 Modo Offline (Sin conexión con la nube)';
+        }
+      }
+
+      async function obtenerAsistenciasRemotas(docente, course, courseStudents) {
+        if (!navigator.onLine || !window.PEBAL_CONECTOR) {
+          return null;
+        }
+
+        try {
+          let res = null;
+          if (typeof window.PEBAL_CONECTOR.getAsistencias === 'function') {
+            res = await window.PEBAL_CONECTOR.getAsistencias();
+          } else if (typeof window.PEBAL_CONECTOR._get === 'function') {
+            res = await window.PEBAL_CONECTOR._get('getAsistencias', { periodo: '2026-II' });
+          } else if (typeof window.PEBAL_CONECTOR.getUrl === 'function') {
+            const url = window.PEBAL_CONECTOR.getUrl();
+            const fetchRes = await fetch(`${url}?action=getAsistencias&_t=${Date.now()}`);
+            if (fetchRes.ok) {
+              res = await fetchRes.json();
+            }
+          }
+
+          if (!res || res.status !== 'success' || !Array.isArray(res.asistencias)) {
+            return null;
+          }
+
+          const rawList = res.asistencias;
+          const remoteRecords = {};
+          remoteRecords[course.id] = {};
+
+          const dniDocenteLim = String(docente.dni || '').replace(/\D/g, '');
+          const normNombreDocente = normalizarTexto(docente.nombre);
+          const studentDniMap = new Map();
+          const studentNormNameMap = new Map();
+
+          courseStudents.forEach(st => {
+            if (st.dni) {
+              studentDniMap.set(String(st.dni).trim().replace(/^0+/, ''), st);
+            }
+            if (st.apellidosNombres) {
+              studentNormNameMap.set(normalizarTexto(st.apellidosNombres), st);
+            }
+          });
+
+          let coincidenciasEncontradas = 0;
+
+          rawList.forEach(item => {
+            // 1. Filtrar por docente (por DNI o por coincidencia de nombre)
+            const itemDocDni = String(item.docenteDni || '').replace(/\D/g, '');
+            const itemDocNom = normalizarTexto(item.docenteNombre || '');
+            const docenteCoincide = (dniDocenteLim && itemDocDni && itemDocDni === dniDocenteLim) ||
+                                    (normNombreDocente && itemDocNom && (normNombreDocente.includes(itemDocNom) || itemDocNom.includes(normNombreDocente) || (itemDocNom.includes('GERSON') && normNombreDocente.includes('GERSON'))));
+
+            if (!docenteCoincide) return;
+
+            // 2. Extraer fecha (formato YYYY-MM-DD)
+            const dRaw = String(item.fecha || '').trim();
+            const dStr = dRaw.includes('T') ? dRaw.split('T')[0] : dRaw.substring(0, 10);
+            if (!dStr || dStr.length < 8) return;
+
+            // 3. Identificar si el alumno pertenece al curso auditado
+            let studentEnCurso = null;
+            const itemEstDni = String(item.estudianteDni || '').trim().replace(/^0+/, '');
+            const itemEstNom = normalizarTexto(item.estudianteNombre || '');
+
+            if (itemEstDni && studentDniMap.has(itemEstDni)) {
+              studentEnCurso = studentDniMap.get(itemEstDni);
+            } else if (itemEstNom) {
+              if (studentNormNameMap.has(itemEstNom)) {
+                studentEnCurso = studentNormNameMap.get(itemEstNom);
+              } else {
+                for (const [sNorm, stObj] of studentNormNameMap.entries()) {
+                  if (sNorm.includes(itemEstNom) || itemEstNom.includes(sNorm)) {
+                    studentEnCurso = stObj;
+                    break;
+                  }
+                }
+              }
+            }
+
+            const itemCursoNorm = normalizarTexto(item.curso || '');
+            const cursoAuditadoNorm = normalizarTexto(course.name);
+            const cursoCoincideExplicito = itemCursoNorm && (itemCursoNorm === cursoAuditadoNorm || itemCursoNorm === normalizarTexto(course.id));
+
+            if (!studentEnCurso && !cursoCoincideExplicito) return;
+
+            // 4. Inicializar contenedor de la sesión
+            if (!remoteRecords[course.id][dStr]) {
+              remoteRecords[course.id][dStr] = {};
+            }
+
+            const estadoNorm = String(item.estado || '').toUpperCase().trim();
+            if (estadoNorm === 'FERIADO') {
+              remoteRecords[course.id][dStr] = 'FERIADO';
+              coincidenciasEncontradas++;
+              return;
+            }
+
+            if (remoteRecords[course.id][dStr] !== 'FERIADO') {
+              const esPresente = (estadoNorm === 'PRESENTE' || estadoNorm === 'P' || estadoNorm === 'ASISTIO' || estadoNorm === 'ASISTIÓ');
+              if (studentEnCurso) {
+                remoteRecords[course.id][dStr][studentEnCurso.id] = esPresente;
+                if (studentEnCurso.dni) remoteRecords[course.id][dStr][studentEnCurso.dni] = esPresente;
+                if (studentEnCurso.apellidosNombres) remoteRecords[course.id][dStr][studentEnCurso.apellidosNombres] = esPresente;
+              }
+              if (item.estudianteNombre) {
+                remoteRecords[course.id][dStr][item.estudianteNombre] = esPresente;
+              }
+              coincidenciasEncontradas++;
+            }
+          });
+
+          return {
+            remoteData: remoteRecords,
+            totalSesiones: Object.keys(remoteRecords[course.id] || {}).length,
+            totalMarcas: coincidenciasEncontradas
+          };
+        } catch (err) {
+          console.warn('Error al consultar asistencias remotas de Google Sheets:', err);
+          return null;
+        }
+      }
+
+      window.recargarDesdeNube = function () {
+        ejecutarSupervision();
+      };
+
+      window.ejecutarSupervision = async function () {
+        const currentToken = ++activeSupervisionToken;
+        const docSelect = document.getElementById('auditDocenteSelect');
+        const courseSelect = document.getElementById('auditCourseSelect');
+        if (!docSelect || !courseSelect) return;
+
+        const docKey = docSelect.value;
+        const courseId = courseSelect.value;
+
+        const docente = DOCENTES_AZ.find(d => d.key === docKey);
+        if (!docente) return;
+
+        const course = (docente.courses || []).find(c => c.id === courseId);
+        if (!course) return;
+
+        currentAuditedDocente = docente;
+        currentAuditedCourse = course;
+
+        // Cargar alumnos oficiales del curso
+        if (window.PEBAL_ALUMNOS && typeof window.PEBAL_ALUMNOS.getAlumnosPorCurso === 'function') {
+          currentCourseStudents = window.PEBAL_ALUMNOS.getAlumnosPorCurso(course.id);
+        } else {
+          currentCourseStudents = [];
+        }
+
+        // Cargar registro de asistencias del docente desde LocalStorage (0ms respuesta inicial)
+        const storageKeys = getDocenteStorageKeys(docKey);
+        let attendanceRecord = {};
+
+        try {
+          const raw = localStorage.getItem(storageKeys.attendanceKey);
+          if (raw) {
+            attendanceRecord = JSON.parse(raw);
+          }
+        } catch (e) {
+          console.warn('Error leyendo asistencia de localStorage:', e);
+        }
+
+        // Respaldo para Gerson si localStorage está vacío
+        if (docKey === 'GERSON' && (!attendanceRecord || Object.keys(attendanceRecord).length === 0)) {
+          attendanceRecord = JSON.parse(JSON.stringify(INITIAL_ATTENDANCE_BACKUP));
+        }
+
+        currentAttendanceData = attendanceRecord;
+
+        // Mostrar contenedor de resultados y ocultar placeholder inicial
+        const placeholder = document.getElementById('auditInitialPlaceholder');
+        const resultBox = document.getElementById('auditResultContainer');
+        if (placeholder) placeholder.style.display = 'none';
+        if (resultBox) resultBox.style.display = 'block';
+
+        // Actualizar Banner Resumen
+        document.getElementById('auditCourseTitle').textContent = `${course.name} (${docente.nombre})`;
+        document.getElementById('auditCourseDetails').textContent = `Especialidad: ${docente.especialidad} | Horario: ${course.schedule} | Módulo: ${course.module || course.program || 'Oficial'}`;
+        document.getElementById('auditMetricMatriculados').textContent = currentCourseStudents.length;
+
+        // Renderizado inmediato con datos locales (Offline-First)
+        renderSubtabReporteAlumnos();
+        renderSubtabHistorialFechas();
+
+        // Si no hay red, notificar estado local
+        if (!navigator.onLine) {
+          actualizarBadgeFuente('offline');
+          return;
+        }
+
+        // Si hay conexión, sincronizar con Google Sheets en segundo plano
+        actualizarBadgeFuente('syncing');
+
+        const remoteRes = await obtenerAsistenciasRemotas(docente, course, currentCourseStudents);
+
+        // Si el usuario cambió de curso mientras consultaba la nube, ignorar respuesta obsoleta
+        if (currentToken !== activeSupervisionToken) return;
+
+        if (remoteRes && remoteRes.remoteData && remoteRes.remoteData[course.id]) {
+          const remoteCourseMap = remoteRes.remoteData[course.id];
+          const remoteDates = Object.keys(remoteCourseMap);
+
+          if (remoteDates.length > 0) {
+            if (!currentAttendanceData[course.id]) {
+              currentAttendanceData[course.id] = {};
+            }
+
+            remoteDates.forEach(dStr => {
+              const rVal = remoteCourseMap[dStr];
+              if (rVal === 'FERIADO') {
+                currentAttendanceData[course.id][dStr] = 'FERIADO';
+              } else if (typeof rVal === 'object') {
+                currentAttendanceData[course.id][dStr] = {
+                  ...(currentAttendanceData[course.id][dStr] || {}),
+                  ...rVal
+                };
+              }
+            });
+
+            actualizarBadgeFuente('cloud', remoteDates.length);
+            // Re-renderizar con los datos fusionados de la nube
+            renderSubtabReporteAlumnos();
+            renderSubtabHistorialFechas();
+          } else {
+            actualizarBadgeFuente('local', 0);
+          }
+        } else {
+          actualizarBadgeFuente(navigator.onLine ? 'local' : 'offline', 0);
+        }
+      };
+
+      // Resuelve el estado de asistencia de un estudiante en una sesión
+      function resolverMarcaAlumno(session, student, studentIndex) {
+        if (!session) return false;
+        if (session === 'FERIADO') return 'FERIADO';
+
+        if (typeof session === 'object') {
+          // 1. Coincidencia por student.id (ej: 'ALU-001')
+          if (student.id && session[student.id] !== undefined) {
+            return session[student.id] === true;
+          }
+          // 2. Coincidencia por DNI
+          if (student.dni && session[student.dni] !== undefined) {
+            return session[student.dni] === true;
+          }
+          // 3. Coincidencia por índice 1-based (utilizado en INITIAL_ATTENDANCE de Gerson)
+          const oneBasedIdx = String(studentIndex + 1);
+          if (session[oneBasedIdx] !== undefined) {
+            return session[oneBasedIdx] === true;
+          }
+          // 4. Coincidencia por Nombre Completo
+          if (student.apellidosNombres && session[student.apellidosNombres] !== undefined) {
+            return session[student.apellidosNombres] === true;
+          }
+          // 5. Coincidencia por Nombre Completo Normalizado (sin acentos, mayúsculas)
+          if (student.apellidosNombres) {
+            const stdNorm = normalizarTexto(student.apellidosNombres);
+            for (const key in session) {
+              if (normalizarTexto(key) === stdNorm) {
+                return session[key] === true;
+              }
+            }
+          }
+        }
+        return false;
+      }
+
+      // --- SUB-PESTAÑA A: REPORTE DE ALUMNOS ---
+      function renderSubtabReporteAlumnos() {
+        const tbody = document.getElementById('auditStudentsTbody');
+        if (!tbody) return;
+
+        const courseSessions = (currentAttendanceData && currentAttendanceData[currentAuditedCourse.id]) ? currentAttendanceData[currentAuditedCourse.id] : {};
+        const sessionDates = Object.keys(courseSessions);
+        const totalSesiones = sessionDates.length;
+
+        document.getElementById('auditMetricSesiones').textContent = totalSesiones;
+
+        const searchVal = (document.getElementById('searchAuditStudentInput')?.value || '').trim().toLowerCase();
+
+        if (currentCourseStudents.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5">
+                <div class="empty-state-box">
+                  <div class="empty-state-icon">👥</div>
+                  <h4>No hay estudiantes registrados en este curso</h4>
+                  <p>Consulte con Secretaría sobre la asignación del padrón oficial.</p>
+                </div>
+              </td>
+            </tr>
+          `;
+          document.getElementById('auditMetricPromedio').textContent = '0%';
+          document.getElementById('auditMetricRiesgo').textContent = '0';
+          return;
+        }
+
+        let sumaPorcentajes = 0;
+        let alumnosEnRiesgo = 0;
+
+        // Calcular estadísticas para cada alumno
+        const rowsData = currentCourseStudents.map((st, idx) => {
+          let asistencias = 0;
+          let faltas = 0;
+
+          sessionDates.forEach(dStr => {
+            const sess = courseSessions[dStr];
+            if (sess === 'FERIADO') return; // Los feriados no suman falta ni asistencia punitiva
+
+            const marca = resolverMarcaAlumno(sess, st, idx);
+            if (marca === true) {
+              asistencias++;
+            } else {
+              faltas++;
+            }
+          });
+
+          const totalClasesValidas = asistencias + faltas;
+          const pct = totalClasesValidas > 0 ? Math.round((asistencias / totalClasesValidas) * 100) : (totalSesiones === 0 ? 100 : 0);
+
+          sumaPorcentajes += pct;
+          if (pct < 70 && totalSesiones > 0) {
+            alumnosEnRiesgo++;
+          }
+
+          return {
+            index: idx + 1,
+            student: st,
+            asistencias: asistencias,
+            faltas: faltas,
+            porcentaje: pct
+          };
+        });
+
+        const promGlobal = rowsData.length > 0 ? Math.round(sumaPorcentajes / rowsData.length) : 0;
+        document.getElementById('auditMetricPromedio').textContent = `${promGlobal}%`;
+        document.getElementById('auditMetricRiesgo').textContent = alumnosEnRiesgo;
+
+        // Filtrar por texto
+        const filtered = rowsData.filter(item => {
+          if (!searchVal) return true;
+          const nom = (item.student.apellidosNombres || '').toLowerCase();
+          const dni = (item.student.dni || '').toLowerCase();
+          return nom.includes(searchVal) || dni.includes(searchVal);
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5">
+                <div class="empty-state-box">
+                  <div class="empty-state-icon">🔍</div>
+                  <h4>No se encontraron alumnos con ese criterio de búsqueda</h4>
+                </div>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(item => {
+          const st = item.student;
+
+          return `
+            <tr>
+              <td style="font-weight: 700; color: var(--pebal-gray-500); text-align: center;">${item.index}</td>
+              <td style="font-weight: 600; color: var(--pebal-gray-600);">${st.dni || 'Sin DNI'}</td>
+              <td style="font-weight: 800; color: var(--pebal-text-title);">${st.apellidosNombres}</td>
+              <td style="text-align: center;">
+                <span class="badge-pebal badge-presente" style="font-size: 0.82rem; padding: 0.25rem 0.65rem;">
+                  ✓ ${item.asistencias}
+                </span>
+              </td>
+              <td style="text-align: center;">
+                <span class="badge-pebal badge-falta" style="font-size: 0.82rem; padding: 0.25rem 0.65rem;">
+                  ✕ ${item.faltas}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window.filtrarAlumnosAuditados = function () {
+        renderSubtabReporteAlumnos();
+      };
+
+      // --- SUB-PESTAÑA B: HISTORIAL POR FECHAS ---
+      function renderSubtabHistorialFechas() {
+        const pillsContainer = document.getElementById('datePillsContainer');
+        const holidayBox = document.getElementById('holidayBannerBox');
+        const sessionTbody = document.getElementById('sessionAttendanceTbody');
+        if (!pillsContainer || !sessionTbody) return;
+
+        const courseSessions = (currentAttendanceData && currentAttendanceData[currentAuditedCourse.id]) ? currentAttendanceData[currentAuditedCourse.id] : {};
+        const sessionDates = Object.keys(courseSessions).sort();
+
+        if (sessionDates.length === 0) {
+          pillsContainer.innerHTML = '';
+          if (holidayBox) holidayBox.style.display = 'none';
+          document.getElementById('selectedDateTitle').textContent = 'Sin sesiones';
+          document.getElementById('selectedDateStatsBadges').innerHTML = '';
+          sessionTbody.innerHTML = `
+            <tr>
+              <td colspan="4">
+                <div class="empty-state-box">
+                  <div class="empty-state-icon">📅</div>
+                  <h4>El docente aún no ha registrado sesiones de asistencia para este curso</h4>
+                  <p>Cuando el profesor pase lista desde el módulo CETPRO Asistencia, las fechas y marcas aparecerán aquí en vivo.</p>
+                </div>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        // Si no hay fecha seleccionada o no existe en la lista, tomar la última registrada
+        if (!currentSelectedDate || !sessionDates.includes(currentSelectedDate)) {
+          currentSelectedDate = sessionDates[sessionDates.length - 1];
+        }
+
+        // Renderizar píldoras de fecha
+        pillsContainer.innerHTML = sessionDates.map(dStr => {
+          const isHoliday = (courseSessions[dStr] === 'FERIADO') || (OFFICIAL_HOLIDAYS_2026[dStr] !== undefined);
+          const holidayTag = isHoliday ? ' 🚩' : '';
+          const activeClass = dStr === currentSelectedDate ? 'active' : '';
+          const holidayClass = isHoliday ? 'is-holiday' : '';
+
+          return `
+            <button class="date-pill-btn ${activeClass} ${holidayClass}" onclick="seleccionarFechaAuditoria('${dStr}')">
+              ${dStr}${holidayTag}
+            </button>
+          `;
+        }).join('');
+
+        renderNominaFecha(currentSelectedDate, courseSessions[currentSelectedDate]);
+      }
+
+      window.seleccionarFechaAuditoria = function (dStr) {
+        currentSelectedDate = dStr;
+        renderSubtabHistorialFechas();
+      };
+
+      function renderNominaFecha(dateStr, sessionData) {
+        const sessionTbody = document.getElementById('sessionAttendanceTbody');
+        const holidayBox = document.getElementById('holidayBannerBox');
+        const badgesContainer = document.getElementById('selectedDateStatsBadges');
+
+        const isMarkedHoliday = (sessionData === 'FERIADO');
+        const officialHolidayName = OFFICIAL_HOLIDAYS_2026[dateStr];
+        const isHoliday = isMarkedHoliday || (officialHolidayName !== undefined);
+
+        // Actualizar encabezado de fecha
+        document.getElementById('selectedDateTitle').textContent = `📅 Nómina de la Sesión: ${dateStr}`;
+
+        if (isHoliday) {
+          if (holidayBox) {
+            holidayBox.style.display = 'flex';
+            document.getElementById('holidayBannerTitle').textContent = `🚩 SESIÓN REGISTRADA COMO FERIADO INSTITUCIONAL (${dateStr})`;
+            document.getElementById('holidayBannerDesc').textContent = officialHolidayName 
+              ? `Conmemoración: ${officialHolidayName}. Según la Calendarización Oficial 2026 del CETPRO PEBAL.`
+              : 'Esta sesión fue catalogada como Feriado Oficial por el docente.';
+          }
+        } else {
+          if (holidayBox) holidayBox.style.display = 'none';
+        }
+
+        let presentes = 0;
+        let faltas = 0;
+
+        sessionTbody.innerHTML = currentCourseStudents.map((st, idx) => {
+          const marca = resolverMarcaAlumno(sessionData, st, idx);
+
+          let badgeHtml = '';
+          if (isHoliday || marca === 'FERIADO') {
+            badgeHtml = `<span class="badge-pebal badge-warning">🚩 FERIADO</span>`;
+          } else if (marca === true) {
+            presentes++;
+            badgeHtml = `<span class="badge-pebal badge-presente">✓ Presente</span>`;
+          } else {
+            faltas++;
+            badgeHtml = `<span class="badge-pebal badge-falta">✕ Falta</span>`;
+          }
+
+          return `
+            <tr>
+              <td style="font-weight: 700; color: var(--pebal-gray-500); text-align: center;">${idx + 1}</td>
+              <td style="font-weight: 600; color: var(--pebal-gray-600);">${st.dni || 'Sin DNI'}</td>
+              <td style="font-weight: 800; color: var(--pebal-text-title);">${st.apellidosNombres}</td>
+              <td style="text-align: center;">
+                ${badgeHtml}
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Actualizar badges de conteo del día
+        if (badgesContainer) {
+          if (isHoliday) {
+            badgesContainer.innerHTML = `<span class="badge-pebal badge-warning" style="font-size: 0.82rem; padding: 0.3rem 0.8rem;">Día No Lectivo / Feriado</span>`;
+          } else {
+            const totalDia = presentes + faltas;
+            const pctDia = totalDia > 0 ? Math.round((presentes / totalDia) * 100) : 0;
+            badgesContainer.innerHTML = `
+              <span class="badge-pebal badge-presente" style="font-size: 0.8rem; padding: 0.25rem 0.6rem;">Presentes: ${presentes}</span>
+              <span class="badge-pebal badge-falta" style="font-size: 0.8rem; padding: 0.25rem 0.6rem;">Faltas: ${faltas}</span>
+              <span class="badge-pebal" style="background: #e0f2fe; color: #0369a1; font-size: 0.8rem; padding: 0.25rem 0.6rem;">${pctDia}% Asistencia</span>
+            `;
+          }
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // 7. SISTEMA DE NAVEGACIÓN MODULAR (PORTAL DE TARJETAS / HUB)
+      // -------------------------------------------------------------------
+      window.navegarVista = function (vistaId) {
+        const vistas = ['hubPrincipal', 'hubAnexos', 'anexo1', 'matriz', 'asistencias'];
+        vistas.forEach(v => {
+          const el = document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1));
+          if (el) {
+            el.classList.toggle('active', v === vistaId);
+          }
+        });
+
+        // Desplazar suavemente a la parte superior para una lectura limpia
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Cargas diferidas y refresco según vista seleccionada
+        if (vistaId === 'anexo1') {
+          renderAnexo1Grid();
+        } else if (vistaId === 'matriz') {
+          renderMatrizTable();
+        } else if (vistaId === 'asistencias') {
+          if (!currentAuditedCourse) {
+            inicializarSelectoresAuditoria();
+          }
+        }
+      };
+
+      // Compatibilidad con invocaciones previas
+      window.cambiarPilar = function (pilarId) {
+        if (pilarId === 'pilar1') window.navegarVista('anexo1');
+        else if (pilarId === 'pilar2') window.navegarVista('matriz');
+        else if (pilarId === 'pilar3') window.navegarVista('asistencias');
+      };
+
+      window.cambiarSubtab = function (subtab) {
+        const btnAlu = document.getElementById('btnSubtabAlumnos');
+        const btnFec = document.getElementById('btnSubtabFechas');
+        const paneAlu = document.getElementById('paneSubtabAlumnos');
+        const paneFec = document.getElementById('paneSubtabFechas');
+
+        const isAlu = subtab === 'alumnos';
+        if (btnAlu) btnAlu.classList.toggle('active', isAlu);
+        if (btnFec) btnFec.classList.toggle('active', !isAlu);
+        if (paneAlu) paneAlu.classList.toggle('active', isAlu);
+        if (paneFec) paneFec.classList.toggle('active', !isAlu);
+      };
+
+      // ── PUENTE 3: Auto-refresh periódico de asistencias en Dirección ──────────
+      let auditAutoRefreshTimer = null;
+      function iniciarAutoRefreshAuditoria() {
+        if (auditAutoRefreshTimer) clearInterval(auditAutoRefreshTimer);
+        auditAutoRefreshTimer = setInterval(() => {
+          const viewAsist = document.getElementById('viewAsistencias');
+          if (viewAsist && viewAsist.classList.contains('active') && currentAuditedDocente && currentAuditedCourse && navigator.onLine) {
+            console.log('🔄 Auto-refresco de auditoría de asistencias en vivo...');
+            ejecutarSupervision();
+          }
+        }, 180000); // Refresco automático cada 3 minutos
+      }
+      // ─────────────────────────────────────────────────────────────────────────────
+
+      // -------------------------------------------------------------------
+      // 8. INICIALIZACIÓN GENERAL DEL CENTRO DE MANDO
+      // -------------------------------------------------------------------
+      function init() {
+        cargarDatosAnexo1();
+        cargarMatrizDocentesAlumnos();
+        inicializarSelectoresAuditoria();
+        iniciarAutoRefreshAuditoria();
+        navegarVista('hubPrincipal'); // Iniciar por defecto en el menú de tarjetas grandes
+      }
+
+      // Arrancar inmediatamente
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+  </script>
+</body>
+</html>

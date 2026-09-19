@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEBA La Inmaculada - Sistema de Matrículas PEBAL</title>
+  <link rel="icon" type="image/jpeg" href="../COMPARTIDO/mini logo.jpg">
+  <link rel="shortcut icon" type="image/jpeg" href="../COMPARTIDO/mini logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ✅ PEBAL: Verificación de sesión -->
+  <script src="../COMPARTIDO/js/auth.js"></script>
+  <script>
+    (function() {
+      window.PEBAL_AUTH.verificarSesion(
+        ['DOCENTE_CEBA', 'SECRETARIA', 'SUPERADMIN', 'DIRECCION'],
+        '../index.html'
+      );
+    })();
+  </script>
+
+  <!-- ✅ PEBAL: Conector maestro con Google Sheets -->
+  <script src="../COMPARTIDO/GOOGLE_APPS_SCRIPT_CONECTOR.js"></script>
+
+  <script src="../COMPARTIDO/libs/xlsx.full.min.js"></script>
+  <script>
+    if (typeof XLSX === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"><\/script>');
+    }
+  </script>
+
+  <style>
+    :root {
+      --navy: #0b3b60;
+      --blue: #0f5699;
+      --accent: #1a73e8;
+      --bg: #f0f5fc;
+      --border: #c7dcfa;
+      --dark: #1e293b;
+      --muted: #64748b;
+      --white: #ffffff;
+      --green: #0d8a4c;
+      --red: #d32f2f;
+      --shadow: 0 4px 6px -1px rgba(11,59,96,.1), 0 2px 4px -1px rgba(11,59,96,.06);
+      --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--dark); min-height: 100vh; display: flex; flex-direction: column; line-height: 1.5; }
+
+    /* HEADER */
+    header {
+      background: #07253d;
+      color: #ffffff; padding: 1.1rem 2rem;
+      box-shadow: 0 4px 12px rgba(7,37,61,.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .header-container { max-width: 1350px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .header-left { display: flex; align-items: center; gap: 1.1rem; }
+    .logo-badge {
+      background: #fff; padding: 4px 10px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,.2); border: 2px solid #93c5fd; height: 56px;
+    }
+    .logo-badge img { height: 48px; width: auto; max-width: 150px; object-fit: contain; display: block; }
+    .header-text h1 { font-size: 1.28rem; font-weight: 800; color: #fff; margin-bottom: .1rem; }
+    .header-text p { font-size: .82rem; color: #bfdbfe; font-weight: 500; }
+    .header-right { display: flex; align-items: center; gap: .75rem; }
+    .badge-pill {
+      background: #eff6ff; color: #1e40af; font-weight: 700; font-size: .8rem;
+      padding: .35rem .8rem; border-radius: 9999px; border: 1px solid #bfdbfe;
+    }
+    .btn-return {
+      background: #dc2626; color: #ffffff; border: 1px solid #b91c1c;
+      padding: 0.45rem 0.95rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn-return:hover { background: #b91c1c; }
+
+    /* MAIN */
+    .main-container { max-width: 1300px; width: 100%; margin: 1.5rem auto; padding: 0 1.5rem; flex: 1; }
+
+    /* CARD */
+    .card { background: #fff; border-radius: var(--r-lg); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 1.5rem; }
+    .card-header {
+      background: linear-gradient(90deg, #f0f6ff 0%, #fff 100%);
+      padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem;
+    }
+    .card-header h2 { font-size: 1.2rem; font-weight: 700; color: var(--navy); }
+    .card-body { padding: 1.5rem; }
+
+    /* CONTROLES DE CABECERA */
+    .header-quick-fields {
+      display: flex; align-items: center; gap: 1rem;
+      background: #f8fafc; border: 1.5px solid var(--border);
+      padding: .4rem .85rem; border-radius: var(--r-sm);
+    }
+    .field-item { display: flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 700; color: var(--navy); }
+    .field-item select {
+      padding: .25rem .5rem; font-size: .88rem; font-weight: 700; color: var(--blue);
+      border: 1.5px solid #cbd5e1; border-radius: 4px; background: #fff; outline: none;
+    }
+
+    /* SECCIONES */
+    .section-block { background: #fff; border: 1px solid #e2e8f0; border-radius: var(--r-md); padding: 1.25rem; margin-bottom: 1.35rem; }
+    .section-block:last-of-type { margin-bottom: 0; }
+    .section-title {
+      font-size: .97rem; font-weight: 700; color: var(--navy);
+      display: flex; align-items: center; gap: .5rem;
+      margin-bottom: 1rem; padding-bottom: .5rem; border-bottom: 2px solid #e0e7ff;
+      text-transform: uppercase; letter-spacing: .02em;
+    }
+
+    /* GRID */
+    .grid-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: .85rem; }
+    .grid-row:last-child { margin-bottom: 0; }
+    .span-2 { grid-column: span 2; }
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    @media (max-width: 768px) { .span-2, .span-3, .span-4 { grid-column: span 1; } }
+
+    /* CAMPOS */
+    .form-field { display: flex; flex-direction: column; gap: .35rem; }
+    .form-field label { font-size: .82rem; font-weight: 600; color: #334155; }
+    .form-field input, .form-field select {
+      padding: .55rem .75rem; font-size: .9rem;
+      border: 1.5px solid #cbd5e1; border-radius: var(--r-sm);
+      outline: none; background: #fff; color: var(--dark); transition: all .2s ease;
+    }
+    .form-field input:focus, .form-field select:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,115,232,.15);
+    }
+    .form-field input[readonly], .form-field input:disabled, .form-field select:disabled {
+      background: #f1f5f9; color: #94a3b8; cursor: not-allowed;
+    }
+
+    /* DNI SELECTOR */
+    .dni-wrapper { display: flex; flex-direction: column; gap: .35rem; }
+    .dni-wrapper label { font-size: .82rem; font-weight: 600; color: #334155; }
+    .dni-row { display: flex; gap: .5rem; }
+    .dni-row select {
+      padding: .55rem .6rem; font-size: .82rem; font-weight: 700;
+      border: 1.5px solid #cbd5e1; border-radius: var(--r-sm);
+      color: var(--navy); background: #f8fafc; outline: none; min-width: 175px; flex-shrink: 0;
+    }
+    .dni-row select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,115,232,.15); }
+    .dni-row input {
+      flex: 1; padding: .55rem .75rem; font-size: .9rem; font-weight: 600;
+      border: 1.5px solid #cbd5e1; border-radius: var(--r-sm);
+      outline: none; background: #fff; color: var(--dark); transition: all .2s;
+      font-family: inherit; letter-spacing: normal;
+    }
+    .dni-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,115,232,.15); }
+
+    /* TABLA GRADOS (1 SOLA FILA) */
+    .grado-selector-row { display: flex; align-items: center; gap: .75rem; margin-bottom: .85rem; flex-wrap: wrap; }
+    .grado-selector-row label { font-size: .85rem; font-weight: 700; color: var(--navy); white-space: nowrap; }
+    .grado-selector-row select {
+      padding: .5rem .75rem; font-size: .92rem; font-weight: 700;
+      color: var(--blue); border: 1.5px solid #cbd5e1; border-radius: var(--r-sm);
+      background: #f0f6ff; outline: none; min-width: 180px;
+    }
+    .grado-selector-row select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,115,232,.15); }
+
+    .table-wrapper { overflow-x: auto; border: 1px solid #cbd5e1; border-radius: var(--r-sm); }
+    .tray-table { width: 100%; border-collapse: collapse; font-size: .84rem; text-align: center; }
+    .tray-table th { padding: .5rem .6rem; border: 1px solid #cbd5e1; font-weight: 700; font-size: .77rem; }
+    .tray-table th.th-ebr { background: #e0f2fe; color: #0369a1; }
+    .tray-table th.th-eba { background: #e0e7ff; color: #3730a3; }
+    .tray-table td { padding: .4rem .45rem; border: 1px solid #e2e8f0; vertical-align: middle; }
+    .tray-table td.eba-equiv { font-weight: 700; color: var(--navy); background: #f0f6ff; font-size: .82rem; }
+    .tray-table td input, .tray-table td select {
+      width: 100%; padding: .35rem .45rem; font-size: .82rem;
+      border: 1px solid #cbd5e1; border-radius: 4px; outline: none; background: #fff;
+    }
+    .tray-table td input:focus, .tray-table td select:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 2px rgba(26,115,232,.12);
+    }
+
+    /* CHECKLIST */
+    .checklist-container { background: #f8fafc; padding: 1.1rem; border-radius: var(--r-md); border: 1.5px dashed #bfdbfe; display: flex; flex-direction: column; gap: .6rem; }
+    .check-row {
+      display: flex; align-items: center; gap: .75rem;
+      background: #fff; padding: .6rem .85rem; border-radius: var(--r-sm);
+      border: 1px solid #e2e8f0; cursor: pointer; user-select: none; transition: all .15s;
+    }
+    .check-row:hover { background: #f0f7ff; border-color: #93c5fd; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--navy); cursor: pointer; }
+    .check-row span { font-size: .9rem; font-weight: 600; color: var(--dark); }
+
+    /* BOTONES */
+    .actions-bar { display: flex; flex-wrap: wrap; gap: .75rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; margin-top: 1.25rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      padding: .65rem 1.25rem; font-size: .88rem; font-weight: 600; border-radius: var(--r-sm);
+      border: 1px solid transparent; cursor: pointer; transition: all .2s ease; text-decoration: none;
+    }
+    .btn-save { background: var(--navy); color: #fff; box-shadow: 0 2px 6px rgba(11,59,96,.25); }
+    .btn-save:hover { background: #07253d; transform: translateY(-1px); }
+    .btn-clear { background: #fff; color: #475569; border-color: #cbd5e1; }
+    .btn-clear:hover { background: #f1f5f9; color: #1e293b; }
+    .btn-list { background: #0284c7; color: #fff; box-shadow: 0 2px 6px rgba(2,132,199,.25); }
+    .btn-list:hover { background: #0369a1; transform: translateY(-1px); }
+    .btn-excel { background: var(--green); color: #fff; box-shadow: 0 2px 6px rgba(13,138,76,.25); }
+    .btn-excel:hover { background: #096838; transform: translateY(-1px); }
+
+    /* ÚLTIMO REGISTRO */
+    .last-record-card {
+      background: linear-gradient(135deg, #fff 0%, #f4f8fe 100%);
+      border: 2px solid #bfdbfe; border-radius: var(--r-lg);
+      padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08); position: relative;
+    }
+    .last-record-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+      background: linear-gradient(180deg, #1a73e8 0%, #0b3b60 100%);
+      border-top-left-radius: var(--r-lg); border-bottom-left-radius: var(--r-lg);
+    }
+    .last-record-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .85rem; flex-wrap: wrap; gap: .5rem; }
+    .last-record-title { font-size: 1rem; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .03em; }
+    .last-record-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem 1.25rem;
+      background: #fff; border: 1px solid #e2e8f0; border-radius: var(--r-md); padding: 1.1rem;
+    }
+    .record-item { display: flex; flex-direction: column; }
+    .record-item .key { font-size: .72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+    .record-item .val { font-size: .92rem; font-weight: 600; color: var(--dark); word-break: break-word; }
+    .record-item .val-hi { color: var(--blue); font-weight: 700; font-size: 1rem; }
+    .last-record-empty { text-align: center; padding: 1.5rem; color: var(--muted); font-size: .92rem; font-style: italic; }
+    .last-record-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-act {
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px;
+      padding: 5px 10px; font-size: .82rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; color: #334155; transition: all .15s;
+    }
+    .btn-act:hover { background: #e2e8f0; color: #0b3b60; }
+    .btn-act-del { color: #dc2626; border-color: #fca5a5; }
+    .btn-act-del:hover { background: #fee2e2; color: #b91c1c; }
+
+    /* MODAL */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.65); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 1rem; }
+    .modal-backdrop.active { display: flex; }
+    .modal-box { background: #fff; border-radius: var(--r-lg); max-width: 1200px; width: 100%; overflow: hidden; max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 20px 25px rgba(11,59,96,.18); }
+    .modal-header { background: linear-gradient(135deg, #07253d, #0b3b60); color: #fff; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h3 { font-size: 1.1rem; font-weight: 700; }
+    .modal-close { background: transparent; border: none; color: #93c5fd; font-size: 1.6rem; cursor: pointer; line-height: 1; }
+    .modal-close:hover { color: #fff; }
+    .modal-body { padding: 1.25rem; overflow-y: auto; flex: 1; }
+    .modal-footer { padding: .85rem 1.25rem; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+    .table-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: .75rem; flex-wrap: wrap; }
+    .search-box input { padding: .55rem .75rem; font-size: .88rem; border: 1.5px solid #cbd5e1; border-radius: var(--r-sm); outline: none; min-width: 280px; }
+    .filter-select { padding: .55rem .75rem; font-size: .88rem; border: 1.5px solid #cbd5e1; border-radius: var(--r-sm); outline: none; }
+    .table-responsive { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: var(--r-md); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .88rem; }
+    thead th { background: #f1f5f9; color: #1e293b; font-weight: 700; padding: .75rem .85rem; border-bottom: 2px solid #cbd5e1; white-space: nowrap; }
+    tbody td { padding: .7rem .85rem; border-bottom: 1px solid #f1f5f9; color: #334155; }
+    tbody tr:hover { background: #f8fafc; }
+
+    /* IMPRESIÓN */
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 8mm; }
+    }
+    #print-area { display: none; background: #fff; color: #000; font-family: 'Segoe UI', Arial, sans-serif; }
+    .print-sheet { width: 100%; border: 1.5px solid #0b3b60; padding: 14px; font-size: 11px; line-height: 1.35; }
+    .print-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0b3b60; padding-bottom: 8px; margin-bottom: 10px; }
+    .print-header-left h2 { font-size: 13px; font-weight: bold; color: #0b3b60; text-transform: uppercase; margin: 0; }
+    .print-header-left p { font-size: 10px; margin: 2px 0 0 0; }
+    .print-header-right { text-align: right; font-size: 10px; font-weight: bold; }
+    .print-sec-title { background: #0b3b60; color: #fff; font-weight: bold; font-size: 10.5px; padding: 3px 8px; margin: 9px 0 5px 0; text-transform: uppercase; }
+    .print-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 8px; margin-bottom: 6px; }
+    .print-field { display: flex; flex-direction: column; }
+    .print-field-label { font-size: 8.5px; color: #555; font-weight: bold; }
+    .print-field-val { font-size: 10.5px; font-weight: 600; border-bottom: 1px dotted #666; min-height: 16px; }
+    .print-table { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-top: 4px; text-align: center; }
+    .print-table th, .print-table td { border: 1px solid #444; padding: 3px 4px; }
+    .print-table th { background: #f1f5f9; font-weight: bold; font-size: 8.5px; }
+    .print-checklist { display: flex; flex-direction: column; gap: 3px; font-size: 10px; margin-top: 4px; }
+    .print-signatures { display: flex; justify-content: space-around; margin-top: 35px; text-align: center; }
+    .print-sig-line { width: 190px; border-top: 1px solid #000; padding-top: 4px; font-size: 9.5px; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-container">
+      <div class="header-left">
+        <div class="logo-badge">
+          <img src="../COMPARTIDO/mini logo.jpg" alt="Logo PEBAL" onerror="this.src='../COMPARTIDO/logo pebal.jpg'">
+        </div>
+        <div class="header-text">
+          <h1>CEBA LA INMACULADA - PEBAL</h1>
+          <p>Codigo Modular: <span id="ceba-cod-modular"></span> Ciclo Avanzado &nbsp;|&nbsp; UGEL 01-SJM</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="badge-pill">Módulo CEBA Activo</div>
+        <button class="btn-return" onclick="window.PEBAL_AUTH.cerrarSesion('../index.html')">Cerrar Sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-container">
+
+    <section class="card">
+      <div class="card-header">
+        <h2>FICHA MATRICULA 2026</h2>
+        <div class="header-quick-fields">
+          <div class="field-item">
+            <label for="siagie">SIAGIE:</label>
+            <select id="siagie">
+              <option value="SI" selected>SI</option>
+              <option value="NO">NO</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <label for="grado">GRADO:</label>
+            <select id="grado">
+              <option value="">-- Seleccione --</option>
+              <option value="1° AVANZADO">1° Avanzado</option>
+              <option value="2° AVANZADO">2° Avanzado</option>
+              <option value="3° AVANZADO">3° Avanzado</option>
+              <option value="4° AVANZADO">4° Avanzado</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <form id="form-ceba" onsubmit="App.saveStudent(event)">
+          <input type="hidden" id="student-id" value="">
+
+          <!-- ===== 1. DATOS PERSONALES ===== -->
+          <div class="section-block">
+            <div class="section-title">I. DATOS PERSONALES DEL ESTUDIANTE</div>
+
+            <div class="grid-row">
+              <div class="form-field">
+                <label for="apellido-paterno">APELLIDO PATERNO</label>
+                <input type="text" id="apellido-paterno" required placeholder="APELLIDO PATERNO" autocomplete="off" style="text-transform:uppercase">
+              </div>
+              <div class="form-field">
+                <label for="apellido-materno">APELLIDO MATERNO</label>
+                <input type="text" id="apellido-materno" required placeholder="APELLIDO MATERNO" autocomplete="off" style="text-transform:uppercase">
+              </div>
+              <div class="form-field span-2">
+                <label for="nombres">NOMBRES</label>
+                <input type="text" id="nombres" required placeholder="NOMBRES DEL ESTUDIANTE" autocomplete="off" style="text-transform:uppercase">
+              </div>
+            </div>
+
+            <div class="grid-row">
+              <div class="form-field">
+                <label for="fecha-nac">FECHA DE NACIMIENTO</label>
+                <input type="date" id="fecha-nac" required onchange="App.calcAge()">
+              </div>
+              <div class="form-field">
+                <label for="edad">EDAD</label>
+                <input type="number" id="edad" readonly placeholder="Auto" style="font-weight:700;color:#0b3b60">
+              </div>
+
+              <!-- DNI / CARNET -->
+              <div class="dni-wrapper span-2">
+                <label>DNI N° O CARNET DE EXTRANJERIA</label>
+                <div class="dni-row">
+                  <select id="tipo-doc" onchange="App.onTipoDocChange()">
+                    <option value="DNI" selected>DNI</option>
+                    <option value="CARNET">Carnet de Extranjería</option>
+                  </select>
+                  <input type="text" id="num-doc" required placeholder="NÚMERO DE DOCUMENTO"
+                         maxlength="8" inputmode="numeric" autocomplete="off"
+                         oninput="App.filterDoc(this)">
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-row">
+              <div class="form-field">
+                <label for="celular">N° CELULAR O WHATSAPP</label>
+                <input type="tel" id="celular" placeholder="N° CELULAR O WHATSAPP" maxlength="15" autocomplete="off">
+              </div>
+              <div class="form-field span-2">
+                <label for="correo">CORREO ELECTRÓNICO</label>
+                <input type="email" id="correo" placeholder="CORREO ELECTRÓNICO" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 2. GRADOS QUE CURSO ===== -->
+          <div class="section-block">
+            <div class="section-title">2. GRADOS QUE CURSO</div>
+
+            <div class="table-wrapper">
+              <table class="tray-table">
+                <thead>
+                  <tr>
+                    <th colspan="5" class="th-ebr">Educacion Basica Regular EBR - EDA</th>
+                    <th colspan="4" class="th-eba">Educacion Basica Alternativa EBA</th>
+                  </tr>
+                  <tr>
+                    <th style="width:110px">Grado</th>
+                    <th style="width:75px">Año</th>
+                    <th>I.E. Origen</th>
+                    <th style="width:115px">Codigo Modular IE Origen</th>
+                    <th style="width:100px">Aprobado</th>
+                    <th style="width:100px">Grado</th>
+                    <th style="width:110px">Periodo Promocional</th>
+                    <th>CEBA o I.E. de Origen</th>
+                    <th style="width:115px">Codigo Modular de IE Origen</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr id="tray-row">
+                    <td>
+                      <select id="grado-ebr" onchange="App.onGradoEbrChange()" style="width:100%;font-weight:700;color:#0b3b60">
+                        <option value="">-</option>
+                        <option value="1">1°</option>
+                        <option value="2">2°</option>
+                        <option value="3">3°</option>
+                        <option value="4">4°</option>
+                        <option value="5">5°</option>
+                      </select>
+                    </td>
+                    <td><input type="text" id="ebr-ano" placeholder="AÑO" maxlength="4"></td>
+                    <td><input type="text" id="ebr-ie" placeholder="I.E. ORIGEN" style="text-transform:uppercase"></td>
+                    <td><input type="text" id="ebr-cod" placeholder="CÓD. MODULAR"></td>
+                    <td>
+                      <select id="ebr-aprob">
+                        <option value="">-</option>
+                        <option value="si">si</option>
+                        <option value="no">no</option>
+                      </select>
+                    </td>
+                    <td class="eba-equiv" id="tray-grado-eba">-</td>
+                    <td><input type="text" id="eba-per" placeholder="PERIODO"></td>
+                    <td><input type="text" id="eba-ceba" placeholder="CEBA / I.E." style="text-transform:uppercase"></td>
+                    <td><input type="text" id="eba-cod" placeholder="CÓD. MODULAR"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ===== 3. DATOS DEL APODERADO ===== -->
+          <div class="section-block">
+            <div class="section-title">3. DATOS DEL APODERADO</div>
+
+            <div class="grid-row">
+              <div class="form-field">
+                <label for="apod-apellido-paterno">APELLIDO PATERNO</label>
+                <input type="text" id="apod-apellido-paterno" placeholder="APELLIDO PATERNO" autocomplete="off" style="text-transform:uppercase">
+              </div>
+              <div class="form-field">
+                <label for="apod-apellido-materno">APELLIDO MATERNO</label>
+                <input type="text" id="apod-apellido-materno" placeholder="APELLIDO MATERNO" autocomplete="off" style="text-transform:uppercase">
+              </div>
+              <div class="form-field span-2">
+                <label for="apod-nombres">NOMBRES</label>
+                <input type="text" id="apod-nombres" placeholder="NOMBRES DEL APODERADO" autocomplete="off" style="text-transform:uppercase">
+              </div>
+            </div>
+
+            <div class="grid-row">
+              <div class="form-field">
+                <label for="apod-celular">CELULAR / WHATSAPP</label>
+                <input type="tel" id="apod-celular" placeholder="N° CELULAR O WHATSAPP" maxlength="15" autocomplete="off">
+              </div>
+
+              <div class="form-field">
+                <label for="apod-parentesco">PARENTESCO</label>
+                <select id="apod-parentesco" onchange="App.onParentescoChange()">
+                  <option value="">-- Seleccione --</option>
+                  <option value="MAMÁ">MAMÁ</option>
+                  <option value="PAPÁ">PAPÁ</option>
+                  <option value="TÍA">TÍA</option>
+                  <option value="TÍO">TÍO</option>
+                  <option value="ABUELA">ABUELA</option>
+                  <option value="ABUELO">ABUELO</option>
+                  <option value="OTROS">OTROS</option>
+                </select>
+              </div>
+
+              <div class="form-field" id="parentesco-otros-wrapper" style="display:none">
+                <label for="apod-parentesco-otros">ESPECIFIQUE EL PARENTESCO</label>
+                <input type="text" id="apod-parentesco-otros" placeholder="ESCRIBA EL PARENTESCO" autocomplete="off" style="text-transform:uppercase">
+              </div>
+
+              <div class="form-field">
+                <label for="apod-origen">LUGAR DE ORIGEN</label>
+                <input type="text" id="apod-origen" placeholder="LUGAR DE ORIGEN" autocomplete="off" style="text-transform:uppercase">
+              </div>
+
+              <div class="form-field">
+                <label for="apod-contacto">CONTACTO</label>
+                <input type="text" id="apod-contacto" placeholder="CONTACTO ADICIONAL" autocomplete="off" style="text-transform:uppercase">
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 4. INFORMACIÓN SOCIOECONÓMICA ===== -->
+          <div class="section-block">
+            <div class="section-title">4. INFORMACIÓN SOCIOECONÓMICA</div>
+
+            <div class="grid-row">
+              <div class="form-field">
+                <label for="trabaja">TRABAJA</label>
+                <select id="trabaja">
+                  <option value="NO" selected>NO</option>
+                  <option value="SI">SI</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="trabajo-modalidad">MODALIDAD LABORAL</label>
+                <select id="trabajo-modalidad">
+                  <option value="">-</option>
+                  <option value="EMPRESA">EMPRESA</option>
+                  <option value="INDEPENDIENTE">INDEPENDIENTE</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="trabajo-cargo">CARGO</label>
+                <input type="text" id="trabajo-cargo" placeholder="CARGO U OCUPACIÓN" autocomplete="off" style="text-transform:uppercase">
+              </div>
+              <div class="form-field">
+                <label for="trabajo-horas">N° HORAS QUE TRABAJA AL DÍA</label>
+                <input type="number" id="trabajo-horas" min="0" max="99" maxlength="2"
+                       placeholder="HORAS" oninput="if(this.value.length>2)this.value=this.value.slice(0,2)">
+              </div>
+            </div>
+
+            <div class="grid-row">
+              <div class="form-field">
+                <label for="jefe-familia">ES JEFE DE FAMILIA</label>
+                <select id="jefe-familia">
+                  <option value="NO" selected>NO</option>
+                  <option value="SI">SI</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="tiene-hijos">TIENE HIJOS</label>
+                <select id="tiene-hijos" onchange="App.onTieneHijosChange()">
+                  <option value="NO" selected>NO</option>
+                  <option value="SI">SI</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="num-hijos">N° hijos</label>
+                <input type="number" id="num-hijos" min="0" max="20" placeholder="0" disabled value="">
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== MATRICULA (CHECK LIST) ===== -->
+          <div class="section-block" style="border-color:#93c5fd;background:#fafcff">
+            <div class="section-title">MATRICULA</div>
+            <p style="font-size:.82rem;color:#475569;margin-bottom:.75rem">
+              Lista de verificación de matrícula (Marque las casillas que correspondan):
+            </p>
+            <div class="checklist-container">
+              <label class="check-row">
+                <input type="checkbox" id="chk-dni">
+                <span>Copia de DNI</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="chk-certificado">
+                <span>Certificado de Estudios del Colegio de Procedencia</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="chk-ficha">
+                <span>Ficha de matricula con Codigo Modular de IE de origen.</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="chk-promovido">
+                <span>Estudiante promovido que continua en el CEBA</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="chk-permanece">
+                <span>Estudiante permanece en el grado CEBA PEBAL</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="chk-copae">
+                <span>Pertenece al COPAE PEBAL</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="chk-nuevo">
+                <span>Estudiante nuevo.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- ACCIONES -->
+          <div class="actions-bar">
+            <button type="submit" class="btn btn-save" id="btn-save">Guardar Matrícula</button>
+            <button type="button" class="btn btn-clear" onclick="App.resetForm()">Limpiar</button>
+            <button type="button" class="btn btn-list" onclick="App.openList()">Lista General de Alumnos CEBA</button>
+            <button type="button" class="btn btn-excel" onclick="App.exportExcel()">Exportar a Excel (.xlsx)</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ÚLTIMO REGISTRO -->
+    <section class="last-record-card">
+      <div class="last-record-header">
+        <div class="last-record-title">Último Alumno Registrado</div>
+      </div>
+      <div id="last-record-body">
+        <div class="last-record-empty">Aún no se ha registrado ningún alumno en esta sesión.</div>
+      </div>
+      <div class="last-record-actions" id="last-record-actions" style="display:none">
+        <button type="button" class="btn-act" onclick="App.printLast()">🖨️ Imprimir Ficha (A4)</button>
+        <button type="button" class="btn-act" onclick="App.editLast()">✏️ Editar</button>
+        <button type="button" class="btn-act btn-act-del" onclick="App.deleteLast()">🗑️ Eliminar</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL LISTA -->
+  <div class="modal-backdrop" id="modal-list">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Padrón General de Matrículas CEBA 2026</h3>
+        <button class="modal-close" onclick="App.closeList()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-controls">
+          <div class="search-box">
+            <input type="text" id="modal-search" placeholder="Buscar por Apellidos, Nombres, DNI/CE..." oninput="App.renderTable()">
+          </div>
+          <div style="display:flex;gap:.5rem">
+            <select id="modal-filter-grado" class="filter-select" onchange="App.renderTable()">
+              <option value="">-- Todos los Grados --</option>
+              <option value="1° AVANZADO">1° Avanzado</option>
+              <option value="2° AVANZADO">2° Avanzado</option>
+              <option value="3° AVANZADO">3° Avanzado</option>
+              <option value="4° AVANZADO">4° Avanzado</option>
+            </select>
+            <select id="modal-filter-siagie" class="filter-select" onchange="App.renderTable()">
+              <option value="">-- SIAGIE --</option>
+              <option value="SI">SI</option>
+              <option value="NO">NO</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:40px;text-align:center">N°</th>
+                <th>Apellidos y Nombres</th>
+                <th>Tipo Doc.</th>
+                <th>N° Documento</th>
+                <th>Grado</th>
+                <th>SIAGIE</th>
+                <th>Celular</th>
+                <th style="text-align:center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div style="font-size:.85rem;font-weight:600" id="modal-count">Total: 0</div>
+        <button type="button" class="btn btn-clear" onclick="App.closeList()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÁREA DE IMPRESIÓN -->
+  <div id="print-area"></div>
+
+  <script>
+  // ✅ Configuración institucional CEBA
+  const CODIGO_MODULAR_CEBA = '0643452';
+
+  const App = {
+    KEY: "pebal_ceba_2026_v2",
+    students: [],
+    lastStudent: null,
+
+    // EQUIVALENCIAS EBR -> EBA (según el Excel original)
+    EBA_EQUIV: {
+      "1": "-",
+      "2": "1°",
+      "3": "2°",
+      "4": "3°",
+      "5": "4°"
+    },
+
+    init() {
+      // Inyectar Código Modular en el encabezado
+      const codModEl = document.getElementById("ceba-cod-modular");
+      if (codModEl) codModEl.textContent = CODIGO_MODULAR_CEBA;
+
+      try {
+        const d = localStorage.getItem(this.KEY);
+        this.students = d ? JSON.parse(d) : [];
+        if (this.students.length) this.lastStudent = this.students[this.students.length - 1];
+      } catch(e) { this.students = []; }
+      this.renderLastRecord();
+    },
+
+    save() {
+      localStorage.setItem(this.KEY, JSON.stringify(this.students));
+    },
+
+    // ---- DNI/CARNET ----
+    onTipoDocChange() {
+      const tipo  = document.getElementById("tipo-doc").value;
+      const input = document.getElementById("num-doc");
+      // Solo ajusta la longitud máxima; el placeholder se mantiene siempre igual
+      input.maxLength = (tipo === "DNI") ? 8 : 9;
+      input.value = "";
+    },
+
+    filterDoc(input) {
+      // Solo dígitos
+      input.value = input.value.replace(/\D/g, "");
+    },
+
+    // ---- EDAD AUTOMÁTICA ----
+    calcAge() {
+      const f = document.getElementById("fecha-nac").value;
+      if (!f) return;
+      const birth = new Date(f);
+      const today = new Date();
+      let age = today.getFullYear() - birth.getFullYear();
+      const m = today.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+      document.getElementById("edad").value = (isNaN(age) || age < 0) ? "" : age;
+    },
+
+    // ---- GRADO EBR ----
+    onGradoEbrChange() {
+      const val      = document.getElementById("grado-ebr").value;
+      const ebaLabel = document.getElementById("tray-grado-eba");
+      ebaLabel.textContent = val ? (this.EBA_EQUIV[val] || "-") : "-";
+    },
+
+    // ---- PARENTESCO ----
+    onParentescoChange() {
+      const val = document.getElementById("apod-parentesco").value;
+      const wrap = document.getElementById("parentesco-otros-wrapper");
+      if (val === "OTROS") {
+        wrap.style.display = "";
+        document.getElementById("apod-parentesco-otros").required = true;
+      } else {
+        wrap.style.display = "none";
+        document.getElementById("apod-parentesco-otros").required = false;
+        document.getElementById("apod-parentesco-otros").value = "";
+      }
+    },
+
+    // ---- HIJOS ----
+    onTieneHijosChange() {
+      const val = document.getElementById("tiene-hijos").value;
+      const numHijosInput = document.getElementById("num-hijos");
+      if (val === "SI") {
+        numHijosInput.disabled = false;
+        numHijosInput.value = "";
+      } else {
+        numHijosInput.disabled = true;
+        numHijosInput.value = "";
+      }
+    },
+
+    // ---- OBTENER PARENTESCO FINAL ----
+    getParentesco() {
+      const sel = document.getElementById("apod-parentesco").value;
+      if (sel === "OTROS") {
+        const otro = document.getElementById("apod-parentesco-otros").value.trim().toUpperCase();
+        return otro ? `OTROS: ${otro}` : "OTROS";
+      }
+      return sel;
+    },
+
+    // ---- OBTENER DATOS DEL FORMULARIO ----
+    getData() {
+      const id = document.getElementById("student-id").value || ("CEBA-" + Date.now());
+      const siagie = document.getElementById("siagie").value;
+      const grado = document.getElementById("grado").value;
+
+      // 1. Datos personales
+      const apellidoPaterno = document.getElementById("apellido-paterno").value.trim().toUpperCase();
+      const apellidoMaterno = document.getElementById("apellido-materno").value.trim().toUpperCase();
+      const nombres         = document.getElementById("nombres").value.trim().toUpperCase();
+      const apellidosNombres = `${apellidoPaterno} ${apellidoMaterno}, ${nombres}`.trim();
+      const fechaNac        = document.getElementById("fecha-nac").value;
+      const edad            = document.getElementById("edad").value;
+      const tipoDoc         = document.getElementById("tipo-doc").value;
+      // Preservar ceros a la izquierda: obtener como string
+      const numDoc          = document.getElementById("num-doc").value.trim();
+      const celular         = document.getElementById("celular").value.trim();
+      const correo          = document.getElementById("correo").value.trim();
+
+      // 2. Grados
+      const gradoEbrVal = document.getElementById("grado-ebr").value;
+      const trayectoria = {
+        ebrGrado:   gradoEbrVal ? `${gradoEbrVal}°` : "",
+        ebrAno:     document.getElementById("ebr-ano").value.trim(),
+        ebrIe:      document.getElementById("ebr-ie").value.trim().toUpperCase(),
+        ebrCod:     document.getElementById("ebr-cod").value.trim(),
+        ebrAprob:   document.getElementById("ebr-aprob").value,
+        ebaGrado:   gradoEbrVal ? this.EBA_EQUIV[gradoEbrVal] : "",
+        ebaPer:     document.getElementById("eba-per").value.trim(),
+        ebaCeba:    document.getElementById("eba-ceba").value.trim().toUpperCase(),
+        ebaCod:     document.getElementById("eba-cod").value.trim()
+      };
+
+      // 3. Apoderado
+      const apodApellidoPaterno = document.getElementById("apod-apellido-paterno").value.trim().toUpperCase();
+      const apodApellidoMaterno = document.getElementById("apod-apellido-materno").value.trim().toUpperCase();
+      const apodNombres         = document.getElementById("apod-nombres").value.trim().toUpperCase();
+      const apodNombresCompleto = `${apodApellidoPaterno} ${apodApellidoMaterno}, ${apodNombres}`.trim();
+      const apodCelular         = document.getElementById("apod-celular").value.trim();
+      const apodParentesco      = this.getParentesco();
+      const apodOrigen          = document.getElementById("apod-origen").value.trim();
+      const apodContacto        = document.getElementById("apod-contacto").value.trim();
+
+      // 4. Socioeconómica
+      const trabaja         = document.getElementById("trabaja").value;
+      const trabajoMod      = document.getElementById("trabajo-modalidad").value;
+      const trabajoCargo    = document.getElementById("trabajo-cargo").value.trim();
+      const trabajoHoras    = document.getElementById("trabajo-horas").value.trim();
+      const jefeFamilia     = document.getElementById("jefe-familia").value;
+      const tieneHijos      = document.getElementById("tiene-hijos").value;
+      // Si TIENE HIJOS = NO, forzar 0 en el reporte
+      const numHijosRaw     = document.getElementById("num-hijos").value.trim();
+      const numHijos        = tieneHijos === "NO" ? "0" : (numHijosRaw || "0");
+
+      // Checklist
+      const checklist = {
+        copiaDni:           document.getElementById("chk-dni").checked,
+        certificadoEstudios:document.getElementById("chk-certificado").checked,
+        fichaCodModular:    document.getElementById("chk-ficha").checked,
+        promovidoContinua:  document.getElementById("chk-promovido").checked,
+        permaneceGrado:     document.getElementById("chk-permanece").checked,
+        copae:              document.getElementById("chk-copae").checked,
+        estudianteNuevo:    document.getElementById("chk-nuevo").checked
+      };
+
+      const now = new Date();
+      const userSesion = (window.PEBAL_AUTH && typeof window.PEBAL_AUTH.getUsuarioActual === 'function')
+        ? window.PEBAL_AUTH.getUsuarioActual()
+        : (window.PEBAL_CONECTOR ? window.PEBAL_CONECTOR.getSesionActiva() : null);
+
+      return {
+        id,
+        periodo: "2026",
+        nivel: "CEBA",
+        curso: grado, // Para compatibilidad con CURSO/PROGRAMA en Google Sheets
+        grado,
+        siagie,
+        codigoModular: CODIGO_MODULAR_CEBA,
+        apellidoPaterno, apellidoMaterno, nombres, apellidosNombres,
+        fechaNac,
+        fnac: fechaNac, // Para compatibilidad con F_NAC en Google Sheets
+        edad,
+        tipoDoc,
+        numDoc,
+        dni: numDoc, // Para compatibilidad con DNI en Google Sheets
+        celular, correo,
+        trayectoria,
+        apodApellidoPaterno, apodApellidoMaterno, apodNombres, apodNombresCompleto,
+        apodCelular, apodParentesco, apodOrigen, apodContacto,
+        trabaja, trabajoMod, trabajoCargo, trabajoHoras,
+        jefeFamilia, tieneHijos, numHijos,
+        checklist,
+        estado: "MATRICULADO",
+        registradoPor: userSesion ? (userSesion.nombre_completo || userSesion.nombre || userSesion.dni) : "SECRETARIA",
+        fechaRegistro: now.toLocaleDateString("es-PE"),
+        horaRegistro:  now.toLocaleTimeString("es-PE")
+      };
+    },
+
+    // ---- GUARDAR ----
+    saveStudent(e) {
+      e.preventDefault();
+      const data = this.getData();
+      if (!data.grado) { alert("Por favor seleccione el GRADO."); return; }
+
+      const idx = this.students.findIndex(s => s.id === data.id);
+      if (idx >= 0) this.students[idx] = data;
+      else this.students.push(data);
+
+      this.lastStudent = data;
+      this.save();
+
+      // ✅ PEBAL: Sincronización con Google Sheets (sin alterar el guardado local)
+      if (window.PEBAL_CONECTOR && typeof window.PEBAL_CONECTOR.guardarMatricula === 'function') {
+        window.PEBAL_CONECTOR.guardarMatricula(data)
+          .then(function(res) {
+            if (res && res.offline) {
+              console.log('📴 Sin internet: matrícula CEBA en cola para sincronización.');
+            } else {
+              console.log('☁️ Matrícula CEBA sincronizada con Google Sheets.');
+            }
+          })
+          .catch(function(err) {
+            console.warn('Error al sincronizar matrícula CEBA con la nube (datos guardados localmente):', err);
+          });
+      }
+
+      this.renderLastRecord();
+      alert(`Ficha guardada:\n${data.apellidosNombres}\nGRADO: ${data.grado}`);
+      this.resetForm();
+    },
+
+    // ---- LIMPIAR FORMULARIO ----
+    resetForm() {
+      document.getElementById("form-ceba").reset();
+      document.getElementById("student-id").value = "";
+      document.getElementById("edad").value = "";
+      document.getElementById("siagie").value = "SI";
+      document.getElementById("tipo-doc").value = "DNI";
+      document.getElementById("num-doc").maxLength = 8;
+      document.getElementById("parentesco-otros-wrapper").style.display = "none";
+      document.getElementById("apod-parentesco-otros").required = false;
+      document.getElementById("num-hijos").disabled = true;
+      document.getElementById("num-hijos").value = "";
+      document.getElementById("tray-grado-eba").textContent = "-";
+    },
+
+    // ---- RENDERIZAR ÚLTIMO REGISTRO ----
+    renderLastRecord() {
+      const body    = document.getElementById("last-record-body");
+      const actions = document.getElementById("last-record-actions");
+      if (!this.lastStudent) {
+        body.innerHTML = `<div class="last-record-empty">Aún no se ha registrado ningún alumno en esta sesión.</div>`;
+        actions.style.display = "none";
+        return;
+      }
+      const s = this.lastStudent;
+      body.innerHTML = `
+        <div class="last-record-grid">
+          <div class="record-item"><span class="key">Estudiante</span><span class="val val-hi">${s.apellidosNombres}</span></div>
+          <div class="record-item"><span class="key">Tipo Doc.</span><span class="val">${s.tipoDoc}</span></div>
+          <div class="record-item"><span class="key">N° Documento</span><span class="val">${s.numDoc}</span></div>
+          <div class="record-item"><span class="key">Grado</span><span class="val">${s.grado}</span></div>
+          <div class="record-item"><span class="key">SIAGIE</span><span class="val">${s.siagie}</span></div>
+          <div class="record-item"><span class="key">Celular / WhatsApp</span><span class="val">${s.celular || '-'}</span></div>
+        </div>`;
+      actions.style.display = "flex";
+    },
+
+    editLast() {
+      if (!this.lastStudent) return;
+      this.loadIntoForm(this.lastStudent);
+    },
+
+    deleteLast() {
+      if (!this.lastStudent) return;
+      if (confirm(`¿Eliminar registro de ${this.lastStudent.apellidosNombres}?`)) {
+        this.students = this.students.filter(s => s.id !== this.lastStudent.id);
+        this.lastStudent = this.students.length ? this.students[this.students.length - 1] : null;
+        this.save();
+        this.renderLastRecord();
+        alert("Registro eliminado.");
+      }
+    },
+
+    // ---- CARGAR EN FORMULARIO ----
+    loadIntoForm(s) {
+      document.getElementById("student-id").value       = s.id;
+      document.getElementById("siagie").value           = s.siagie || "SI";
+      document.getElementById("grado").value            = s.grado || "";
+      document.getElementById("apellido-paterno").value = s.apellidoPaterno || "";
+      document.getElementById("apellido-materno").value = s.apellidoMaterno || "";
+      document.getElementById("nombres").value          = s.nombres || "";
+      document.getElementById("fecha-nac").value        = s.fechaNac || "";
+      document.getElementById("edad").value             = s.edad || "";
+
+      // DNI
+      document.getElementById("tipo-doc").value  = s.tipoDoc || "DNI";
+      this.onTipoDocChange();
+      document.getElementById("num-doc").value   = s.numDoc || "";
+
+      document.getElementById("celular").value   = s.celular || "";
+      document.getElementById("correo").value    = s.correo || "";
+
+      // Trayectoria
+      const t = s.trayectoria || {};
+      const gradoNum = t.ebrGrado ? t.ebrGrado.replace("°","") : "";
+      document.getElementById("grado-ebr").value = gradoNum;
+      this.onGradoEbrChange();
+      document.getElementById("ebr-ano").value   = t.ebrAno || "";
+      document.getElementById("ebr-ie").value    = t.ebrIe || "";
+      document.getElementById("ebr-cod").value   = t.ebrCod || "";
+      document.getElementById("ebr-aprob").value = t.ebrAprob || "";
+      document.getElementById("eba-per").value   = t.ebaPer || "";
+      document.getElementById("eba-ceba").value  = t.ebaCeba || "";
+      document.getElementById("eba-cod").value   = t.ebaCod || "";
+
+      // Apoderado
+      document.getElementById("apod-apellido-paterno").value = s.apodApellidoPaterno || "";
+      document.getElementById("apod-apellido-materno").value = s.apodApellidoMaterno || "";
+      document.getElementById("apod-nombres").value          = s.apodNombres || "";
+      document.getElementById("apod-celular").value          = s.apodCelular || "";
+      document.getElementById("apod-origen").value           = s.apodOrigen || "";
+      document.getElementById("apod-contacto").value         = s.apodContacto || "";
+
+      // Parentesco
+      const parentesco = s.apodParentesco || "";
+      if (parentesco.startsWith("OTROS:") || parentesco === "OTROS") {
+        document.getElementById("apod-parentesco").value = "OTROS";
+        document.getElementById("parentesco-otros-wrapper").style.display = "";
+        document.getElementById("apod-parentesco-otros").value = parentesco.replace("OTROS:", "").trim();
+      } else {
+        document.getElementById("apod-parentesco").value = parentesco;
+        document.getElementById("parentesco-otros-wrapper").style.display = "none";
+      }
+
+      // Socioeconómica
+      document.getElementById("trabaja").value          = s.trabaja || "NO";
+      document.getElementById("trabajo-modalidad").value= s.trabajoMod || "";
+      document.getElementById("trabajo-cargo").value    = s.trabajoCargo || "";
+      document.getElementById("trabajo-horas").value    = s.trabajoHoras || "";
+      document.getElementById("jefe-familia").value     = s.jefeFamilia || "NO";
+      document.getElementById("tiene-hijos").value      = s.tieneHijos || "NO";
+
+      const numHijosInput = document.getElementById("num-hijos");
+      if (s.tieneHijos === "SI") {
+        numHijosInput.disabled = false;
+        numHijosInput.value = s.numHijos || "";
+      } else {
+        numHijosInput.disabled = true;
+        numHijosInput.value = "";
+      }
+
+      // Checklist
+      const chk = s.checklist || {};
+      document.getElementById("chk-dni").checked        = !!chk.copiaDni;
+      document.getElementById("chk-certificado").checked= !!chk.certificadoEstudios;
+      document.getElementById("chk-ficha").checked      = !!chk.fichaCodModular;
+      document.getElementById("chk-promovido").checked  = !!chk.promovidoContinua;
+      document.getElementById("chk-permanece").checked  = !!chk.permaneceGrado;
+      document.getElementById("chk-copae").checked      = !!chk.copae;
+      document.getElementById("chk-nuevo").checked      = !!chk.estudianteNuevo;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+
+    // ---- LISTA MODAL ----
+    openList() {
+      document.getElementById("modal-list").classList.add("active");
+      this.renderTable();
+    },
+    closeList() {
+      document.getElementById("modal-list").classList.remove("active");
+    },
+    renderTable() {
+      const q     = (document.getElementById("modal-search").value || "").toLowerCase().trim();
+      const fGr   = document.getElementById("modal-filter-grado").value;
+      const fSi   = document.getElementById("modal-filter-siagie").value;
+
+      const filtered = this.students.filter(s => {
+        const text = !q ||
+          (s.apellidosNombres && s.apellidosNombres.toLowerCase().includes(q)) ||
+          (s.numDoc && s.numDoc.includes(q)) ||
+          (s.celular && s.celular.includes(q));
+        return text && (!fGr || s.grado === fGr) && (!fSi || s.siagie === fSi);
+      });
+
+      document.getElementById("modal-count").textContent = `Total: ${filtered.length} de ${this.students.length}`;
+      const tbody = document.getElementById("table-body");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:1.5rem;color:#64748b">No hay registros.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map((s, i) => `
+        <tr>
+          <td style="text-align:center;font-weight:700">${i+1}</td>
+          <td style="font-weight:600;color:#0b3b60">${s.apellidosNombres}</td>
+          <td>${s.tipoDoc || '-'}</td>
+          <td><code>${s.numDoc || '-'}</code></td>
+          <td><strong>${s.grado}</strong></td>
+          <td>${s.siagie}</td>
+          <td>${s.celular || '-'}</td>
+          <td style="text-align:center;white-space:nowrap">
+            <button class="btn-act" onclick="App.printById('${s.id}')">🖨️ Ficha</button>
+            <button class="btn-act" onclick="App.editById('${s.id}')">✏️</button>
+            <button class="btn-act btn-act-del" onclick="App.deleteById('${s.id}')">🗑️</button>
+          </td>
+        </tr>`).join("");
+    },
+
+    editById(id) {
+      const s = this.students.find(x => x.id === id);
+      if (s) { this.closeList(); this.loadIntoForm(s); }
+    },
+    deleteById(id) {
+      const s = this.students.find(x => x.id === id);
+      if (!s) return;
+      if (confirm(`¿Eliminar matrícula de ${s.apellidosNombres}?`)) {
+        this.students = this.students.filter(x => x.id !== id);
+        if (this.lastStudent && this.lastStudent.id === id) {
+          this.lastStudent = this.students.length ? this.students[this.students.length-1] : null;
+          this.renderLastRecord();
+        }
+        this.save();
+        this.renderTable();
+      }
+    },
+
+    // ---- EXPORTAR EXCEL ----
+    exportExcel() {
+      if (typeof XLSX === 'undefined') { alert("Librería XLSX no disponible."); return; }
+      if (!this.students.length) { alert("No hay registros para exportar."); return; }
+
+      const rows = this.students.map((s, i) => {
+        const t = s.trayectoria || {};
+        const chk = s.checklist || {};
+        return {
+          "N°": i+1,
+          "SIAGIE": s.siagie,
+          "GRADO": s.grado,
+          "APELLIDO PATERNO": s.apellidoPaterno,
+          "APELLIDO MATERNO": s.apellidoMaterno,
+          "NOMBRES": s.nombres,
+          "FECHA DE NACIMIENTO": s.fechaNac,
+          "EDAD": s.edad,
+          "TIPO DOCUMENTO": s.tipoDoc,
+          // Preservar ceros a la izquierda como texto
+          "N° DOCUMENTO": s.numDoc ? String(s.numDoc).padStart(s.tipoDoc === "DNI" ? 8 : 9, '0') : "",
+          "N° CELULAR O WHATSAPP": s.celular,
+          "CORREO ELECTRÓNICO": s.correo,
+          "EBR GRADO": t.ebrGrado,
+          "EBR AÑO": t.ebrAno,
+          "EBR I.E. ORIGEN": t.ebrIe,
+          "EBR CODIGO MODULAR": t.ebrCod,
+          "EBR APROBADO": t.ebrAprob,
+          "EBA GRADO (EQUIVALENCIA)": t.ebaGrado,
+          "EBA PERIODO PROMOCIONAL": t.ebaPer,
+          "EBA CEBA o I.E. ORIGEN": t.ebaCeba,
+          "EBA CODIGO MODULAR": t.ebaCod,
+          "APODERADO APELLIDO PATERNO": s.apodApellidoPaterno,
+          "APODERADO APELLIDO MATERNO": s.apodApellidoMaterno,
+          "APODERADO NOMBRES": s.apodNombres,
+          "APODERADO CELULAR / WHATSAPP": s.apodCelular,
+          "APODERADO PARENTESCO": s.apodParentesco,
+          "APODERADO LUGAR DE ORIGEN": s.apodOrigen,
+          "APODERADO CONTACTO": s.apodContacto,
+          "TRABAJA": s.trabaja,
+          "MODALIDAD LABORAL": s.trabajoMod,
+          "CARGO": s.trabajoCargo,
+          "N° HORAS AL DÍA": s.trabajoHoras,
+          "ES JEFE DE FAMILIA": s.jefeFamilia,
+          "TIENE HIJOS": s.tieneHijos,
+          "N° HIJOS": s.numHijos,
+          "CHK Copia de DNI": chk.copiaDni ? "SI" : "NO",
+          "CHK Certificado de Estudios": chk.certificadoEstudios ? "SI" : "NO",
+          "CHK Ficha con Código Modular": chk.fichaCodModular ? "SI" : "NO",
+          "CHK Promovido continúa": chk.promovidoContinua ? "SI" : "NO",
+          "CHK Permanece en el grado": chk.permaneceGrado ? "SI" : "NO",
+          "CHK Pertenece al COPAE": chk.copae ? "SI" : "NO",
+          "CHK Estudiante nuevo": chk.estudianteNuevo ? "SI" : "NO",
+          "FECHA REGISTRO": s.fechaRegistro,
+          "HORA REGISTRO": s.horaRegistro
+        };
+      });
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(rows);
+
+      // Forzar la columna "N° DOCUMENTO" como texto para preservar ceros
+      const range = XLSX.utils.decode_range(ws['!ref']);
+      // Encontrar columna N° DOCUMENTO
+      let docCol = -1;
+      for (let c = range.s.c; c <= range.e.c; c++) {
+        const cell = ws[XLSX.utils.encode_cell({r:0, c})];
+        if (cell && cell.v === "N° DOCUMENTO") { docCol = c; break; }
+      }
+      if (docCol >= 0) {
+        for (let r = 1; r <= range.e.r; r++) {
+          const addr = XLSX.utils.encode_cell({r, c: docCol});
+          if (ws[addr]) {
+            ws[addr].t = 's'; // forzar tipo string
+            ws[addr].z = '@'; // formato de texto
+          }
+        }
+      }
+
+      XLSX.utils.book_append_sheet(wb, ws, "BD_MATRICULAS_CEBA");
+      XLSX.writeFile(wb, `BD_MATRICULAS_CEBA_${new Date().toISOString().slice(0,10)}.xlsx`);
+    },
+
+    // ---- IMPRIMIR ----
+    printLast() {
+      if (this.lastStudent) this.printById(this.lastStudent.id);
+    },
+    printById(id) {
+      const s = this.students.find(x => x.id === id);
+      if (!s) return;
+      const t = s.trayectoria || {};
+      const chk = s.checklist || {};
+      const docDisplay = s.numDoc
+        ? String(s.numDoc).padStart(s.tipoDoc === "DNI" ? 8 : 9, '0')
+        : '-';
+
+      const printArea = document.getElementById("print-area");
+      printArea.style.display = "block";
+      printArea.innerHTML = `
+        <div class="print-sheet">
+          <div class="print-header">
+            <div class="print-header-left">
+              <h2>FICHA MATRICULA 2026</h2>
+              <div style="font-weight:bold;font-size:11px;margin-top:2px">CEBA LA INMACULADA - PEBAL</div>
+              <p>Codigo Modular: ${CODIGO_MODULAR_CEBA} Ciclo Avanzado &nbsp;|&nbsp; UGEL 01-SJM</p>
+            </div>
+            <div class="print-header-right">
+              <div>SIAGIE: [${s.siagie === 'SI' ? 'X' : ' '}] SI &nbsp;[${s.siagie !== 'SI' ? 'X' : ' '}] NO</div>
+              <div style="margin-top:4px;color:#0b3b60">GRADO: <u>${s.grado}</u></div>
+            </div>
+          </div>
+
+          <div class="print-sec-title">I. DATOS PERSONALES DEL ESTUDIANTE</div>
+          <div class="print-grid">
+            <div class="print-field"><span class="print-field-label">APELLIDO PATERNO:</span><span class="print-field-val">${s.apellidoPaterno}</span></div>
+            <div class="print-field"><span class="print-field-label">APELLIDO MATERNO:</span><span class="print-field-val">${s.apellidoMaterno}</span></div>
+            <div class="print-field" style="grid-column:span 2"><span class="print-field-label">NOMBRES:</span><span class="print-field-val">${s.nombres}</span></div>
+            <div class="print-field"><span class="print-field-label">FECHA DE NACIMIENTO:</span><span class="print-field-val">${s.fechaNac}</span></div>
+            <div class="print-field"><span class="print-field-label">EDAD:</span><span class="print-field-val">${s.edad}</span></div>
+            <div class="print-field"><span class="print-field-label">${s.tipoDoc === 'DNI' ? 'DNI N°:' : 'CARNET DE EXTRANJERÍA N°:'}</span><span class="print-field-val" style="font-family:monospace">${docDisplay}</span></div>
+            <div class="print-field"><span class="print-field-label">N° CELULAR O WHATSAPP:</span><span class="print-field-val">${s.celular || '-'}</span></div>
+            <div class="print-field" style="grid-column:span 4"><span class="print-field-label">CORREO ELECTRÓNICO:</span><span class="print-field-val">${s.correo || '-'}</span></div>
+          </div>
+
+          <div class="print-sec-title">2. GRADOS QUE CURSO</div>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th colspan="5">Educacion Basica Regular EBR - EDA</th>
+                <th colspan="4">Educacion Basica Alternativa EBA</th>
+              </tr>
+              <tr>
+                <th>Grado</th><th>Año</th><th>I.E. Origen</th>
+                <th>Codigo Modular IE Origen</th><th>Aprobado</th>
+                <th>Grado</th><th>Periodo Promocional</th>
+                <th>CEBA o I.E. de Origen</th><th>Codigo Modular de IE Origen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>${t.ebrGrado || '-'}</strong></td>
+                <td>${t.ebrAno || ''}</td>
+                <td>${t.ebrIe || ''}</td>
+                <td>${t.ebrCod || ''}</td>
+                <td>${t.ebrAprob || ''}</td>
+                <td><strong>${t.ebaGrado || '-'}</strong></td>
+                <td>${t.ebaPer || ''}</td>
+                <td>${t.ebaCeba || ''}</td>
+                <td>${t.ebaCod || ''}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="print-sec-title">3. DATOS DEL APODERADO</div>
+          <div class="print-grid">
+            <div class="print-field"><span class="print-field-label">APELLIDO PATERNO:</span><span class="print-field-val">${s.apodApellidoPaterno || '-'}</span></div>
+            <div class="print-field"><span class="print-field-label">APELLIDO MATERNO:</span><span class="print-field-val">${s.apodApellidoMaterno || '-'}</span></div>
+            <div class="print-field" style="grid-column:span 2"><span class="print-field-label">NOMBRES:</span><span class="print-field-val">${s.apodNombres || '-'}</span></div>
+            <div class="print-field"><span class="print-field-label">Celular / Whatsapp:</span><span class="print-field-val">${s.apodCelular || '-'}</span></div>
+            <div class="print-field"><span class="print-field-label">Parentesco:</span><span class="print-field-val">${s.apodParentesco || '-'}</span></div>
+            <div class="print-field"><span class="print-field-label">LUGAR DE ORIGEN:</span><span class="print-field-val">${s.apodOrigen || '-'}</span></div>
+            <div class="print-field"><span class="print-field-label">CONTACTO:</span><span class="print-field-val">${s.apodContacto || '-'}</span></div>
+          </div>
+
+          <div class="print-sec-title">4. INFORMACIÓN SOCIOECONÓMICA</div>
+          <div class="print-grid">
+            <div class="print-field"><span class="print-field-label">TRABAJA:</span><span class="print-field-val">${s.trabaja}${s.trabajoMod ? ' | ' + s.trabajoMod : ''}</span></div>
+            <div class="print-field"><span class="print-field-label">CARGO:</span><span class="print-field-val">${s.trabajoCargo || '-'}</span></div>
+            <div class="print-field" style="grid-column:span 2"><span class="print-field-label">N° HORAS QUE TRABAJA AL DÍA:</span><span class="print-field-val">${s.trabajoHoras ? s.trabajoHoras + ' horas' : '-'}</span></div>
+            <div class="print-field"><span class="print-field-label">ES JEFE DE FAMILIA:</span><span class="print-field-val">${s.jefeFamilia}</span></div>
+            <div class="print-field"><span class="print-field-label">TIENE HIJOS:</span><span class="print-field-val">${s.tieneHijos}</span></div>
+            <div class="print-field" style="grid-column:span 2"><span class="print-field-label">N° HIJOS:</span><span class="print-field-val">${s.numHijos}</span></div>
+          </div>
+
+          <div class="print-sec-title">MATRICULA</div>
+          <div class="print-checklist">
+            <div>[${chk.copiaDni ? 'X' : ' '}] Copia de DNI</div>
+            <div>[${chk.certificadoEstudios ? 'X' : ' '}] Certificado de Estudios del Colegio de Procedencia</div>
+            <div>[${chk.fichaCodModular ? 'X' : ' '}] Ficha de matricula con Codigo Modular de IE de origen.</div>
+            <div>[${chk.promovidoContinua ? 'X' : ' '}] Estudiante promovido que continua en el CEBA</div>
+            <div>[${chk.permaneceGrado ? 'X' : ' '}] Estudiante permanece en el grado CEBA PEBAL</div>
+            <div>[${chk.copae ? 'X' : ' '}] Pertenece al COPAE PEBAL</div>
+            <div>[${chk.estudianteNuevo ? 'X' : ' '}] Estudiante nuevo.</div>
+          </div>
+
+          <div class="print-signatures">
+            <div class="print-sig-line">FIRMA DEL ESTUDIANTE</div>
+            <div class="print-sig-line">FIRMA DEL APODERADO</div>
+            <div class="print-sig-line">SECRETARÍA / DIRECCIÓN<br>CEBA PEBAL</div>
+          </div>
+        </div>`;
+
+      window.print();
+      setTimeout(() => { printArea.style.display = "none"; }, 1000);
+    }
+  };
+
+  document.addEventListener("DOMContentLoaded", () => App.init());
+  </script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Matrícula - ANEXO N° 01 (CETPRO)</title>
+    <!-- Favicon Oficial CETPRO PEBAL -->
+    <link rel="icon" type="image/jpeg" href="mini logo.jpg">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- SheetJS (xlsx) for reading student excel files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- JSZip for cloning official Excel template without style loss -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- html2canvas & jsPDF for high-precision A4 landscape export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Gestor de Autenticación Central PEBAL -->
+    <script src="../../../COMPARTIDO/js/auth.js" onerror="console.info('Auth central en modo local.')"></script>
+    <!-- Live Secretary Records (real enrolled students) -->
+    <script src="secretary_data.js"></script>
+    <!-- Padrón Institucional Oficial de Alumnos y Catálogo de Docentes (Centralizado) -->
+    <script src="../../../COMPARTIDO/js/docentes_data.js"></script>
+    <script src="../../../COMPARTIDO/js/alumnos_data.js"></script>
+    <!-- Conector de Datos Central / Nube PEBAL -->
+    <script src="../../../COMPARTIDO/GOOGLE_APPS_SCRIPT_CONECTOR.js" onerror="console.info('Conector central no disponible en ruta relativa.')"></script>
+    <!-- Base template data (base64) for offline zero-CORS operation -->
+    <script src="template_base.js"></script>
+    <!-- Logos oficiales en Base64 (Previene taint en canvas / PDF) -->
+    <script src="logo_base64.js"></script>
+    <!-- Estándares Globales Institucionales PEBAL Core -->
+    <link rel="stylesheet" href="../../../COMPARTIDO/css/pebal-core.css">
+    <!-- Stylesheet Local -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ====================================================================
+         VISTA 1: GESTOR PREVIO DE CURSOS (HUB DE MATRÍCULA)
+         ==================================================================== -->
+    <div id="view-course-hub" class="hub-container no-print">
+        <!-- Hub Top Header -->
+        <header class="hub-header pebal-header-institucional" style="background: #07253d; color: #ffffff; border-bottom: 1px solid rgba(255, 255, 255, 0.12);">
+            <div class="hub-brand">
+                <a href="../index.html" class="btn-back-nav" style="margin-right: 8px;" title="Volver a Selección de Anexos">
+                    <i data-lucide="arrow-left"></i> <span>Volver a Selección de Anexos</span>
+                </a>
+                <div class="brand-logo-wrap" title="CETPRO PEBAL La Inmaculada">
+                    <img src="mini logo.jpg" alt="Logo CETPRO PEBAL" class="brand-logo-img" onerror="this.src='logo pebal.jpg';">
+                </div>
+                <div>
+                    <div class="hub-badge-top" style="color: #ffffff;">CETPRO PEBAL LA INMACULADA · UGEL 01</div>
+                    <h1 style="color: #ffffff;">Gestor de Matrícula - ANEXO N° 01</h1>
+                    <p style="color: rgba(255, 255, 255, 0.88);">Selección y habilitación de cursos para la emisión de Fichas Oficiales</p>
+                </div>
+            </div>
+            <div class="hub-top-controls">
+                <div id="user-session-bar" class="control-pill" style="display: none; background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.3); color: #ffffff; font-weight: 600;">
+                    <i data-lucide="user-check"></i>
+                    <span id="user-session-name" style="color: #ffffff;">Docente Activo</span>
+                </div>
+                <div class="control-pill" id="wrap-select-docente">
+                    <i data-lucide="user"></i>
+                    <label>Docente:</label>
+                    <select id="hub-select-docente">
+                        <option value="GERSON" selected>GERSON (Computación e Informática)</option>
+                        <option value="CECILIA">CECILIA (Panadería)</option>
+                        <option value="MARIBEL">MARIBEL (Pastelería)</option>
+                        <option value="JENNY">JENNY (Peluquería y Barbería)</option>
+                        <option value="AXELL">AXELL (Cocina y Cuidado)</option>
+                        <option value="OLGA">OLGA (Costura y Acabados)</option>
+                        <option value="JAVIER">JAVIER (Mecánica Automotriz y Motos)</option>
+                        <option value="ANA MARIA">ANA MARIA (Confección y Eventos)</option>
+                        <option value="IRINA">IRINA (Corte y Ensamblaje)</option>
+                        <option value="MARLENE">MARLENE (Estética y Barbería)</option>
+                        <option value="RUDY">RUDY (Ofimática y Computación)</option>
+                        <option value="BENJAMIN">BENJAMIN (Producción Audiovisual)</option>
+                        <option value="MICHAELA">MICHAELA (Cosmetología y Manicure)</option>
+                        <option value="ANGELO">ANGELO (Cajero y Administración)</option>
+                        <option value="WALTER">WALTER (Electricidad)</option>
+                        <option value="FLOR">FLOR (Contabilidad)</option>
+                        <option value="TODOS">TODOS LOS DOCENTES (Administración)</option>
+                    </select>
+                </div>
+                <div class="control-pill">
+                    <i data-lucide="calendar"></i>
+                    <label>Periodo:</label>
+                    <select id="hub-select-periodo">
+                        <option value="2026 - II" selected>2026 - II</option>
+                        <option value="2026 - I">2026 - I</option>
+                    </select>
+                </div>
+                <button id="btn-sync-sec-file" class="btn btn-secondary btn-sm" title="Subir registro actualizado de secretaría (.xlsx)">
+                    <i data-lucide="refresh-cw"></i> Sincronizar Excel
+                </button>
+                <button id="btn-reload-official" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 6px;" title="Cargar/Restablecer a datos oficiales actualizados de Secretaría">
+                    <i data-lucide="database"></i> Datos Oficiales
+                </button>
+                <button id="btnCerrarSesion" class="btn-logout pebal-btn-logout" style="background: #dc2626; border: 1px solid #b91c1c; color: #ffffff; border-radius: 6px; padding: 0.45rem 0.95rem; font-size: 0.82rem; font-weight: 600;" onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'" title="Cerrar la sesión de usuario y volver al login institucional">
+                    <i data-lucide="log-out"></i> Cerrar Sesión
+                </button>
+                <input type="file" id="input-sync-sec" accept=".xlsx, .xls" style="display: none;">
+            </div>
+        </header>
+
+        <!-- Hub Main Grid: Two columns -->
+        <main class="hub-grid">
+            <!-- Columna Izquierda: Cursos Habilitados / Por Configurar -->
+            <section class="hub-column col-pending">
+                <div class="column-header">
+                    <div class="col-title-wrap">
+                        <span class="status-indicator pending-dot"></span>
+                        <h2>Cursos Habilitados (Por Configurar)</h2>
+                    </div>
+                    <button id="btn-add-custom-course" class="btn btn-outline btn-sm">
+                        <i data-lucide="plus"></i> + Nuevo Curso
+                    </button>
+                </div>
+                <p class="col-description">
+                    Cursos asignados que requieren configurar o editar sus Unidades Didácticas y fechas:
+                </p>
+
+                <!-- List of pending courses -->
+                <div id="hub-pending-list" class="courses-cards-list">
+                    <!-- Dynamic rendering -->
+                </div>
+
+                <!-- Course Configuration Form Drawer (opens when editing a course) -->
+                <div id="course-editor-panel" class="course-editor-box" style="display: none;">
+                    <div class="editor-box-header">
+                        <h3 id="editor-box-title">Configurar Curso</h3>
+                        <button type="button" class="btn-close-box" id="btn-close-course-editor">&times;</button>
+                    </div>
+
+                    <form id="form-course-config">
+                        <input type="hidden" id="edit-course-id">
+
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label for="edit-course-name">Nombre del Curso / Grupo</label>
+                                <input type="text" id="edit-course-name" placeholder="Ej. Ofimática Sábados" required>
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="edit-course-modulo">Módulo Oficial (Ficha)</label>
+                                <input type="text" id="edit-course-modulo" placeholder="Ej. Ofimática" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label for="edit-course-periodo">Periodo Lectivo</label>
+                                <input type="text" id="edit-course-periodo" value="2026 - II" required>
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="edit-course-fechas">Periodo de Clases</label>
+                                <input type="text" id="edit-course-fechas" value="15/08/2026 - 12/12/2026" required>
+                            </div>
+                        </div>
+
+                        <!-- Unidades Didácticas Table with strict conditional validation -->
+                        <div class="uds-table-section">
+                            <div class="uds-section-header">
+                                <h4>Unidades Didácticas (Filas 1 a 9)</h4>
+                                <span class="rule-hint">
+                                    <i data-lucide="info"></i> Si colocas la Unidad Didáctica, Créditos y Horas son obligatorios.
+                                </span>
+                            </div>
+
+                            <table class="uds-editor-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 8%;">N°</th>
+                                        <th style="width: 52%;">Unidad Didáctica</th>
+                                        <th style="width: 14%;">Créditos *</th>
+                                        <th style="width: 14%;">Horas *</th>
+                                        <th style="width: 12%;">Obs.</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="uds-editor-tbody">
+                                    <!-- 9 rows generated by JS -->
+                                </tbody>
+                            </table>
+                            <div class="uds-validation-summary" id="uds-validation-msg" style="display: none;"></div>
+                        </div>
+
+                        <div class="editor-box-actions">
+                            <button type="button" class="btn btn-secondary" id="btn-cancel-edit-course">Cancelar</button>
+                            <button type="submit" class="btn btn-success" id="btn-save-course-ready">
+                                <i data-lucide="check-circle-2"></i> Guardar y Pasar a "Listos para Generación"
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Columna Derecha: Cursos Listos para Generación -->
+            <section class="hub-column col-ready">
+                <div class="column-header">
+                    <div class="col-title-wrap">
+                        <span class="status-indicator ready-dot"></span>
+                        <h2>Cursos Listos para Generación</h2>
+                    </div>
+                    <span class="badge-count-success" id="ready-courses-count">3 listos</span>
+                </div>
+                <p class="col-description">
+                    Cursos con datos completos y alumnos sincronizados con secretaría, listos para emitir:
+                </p>
+
+                <!-- List of ready courses -->
+                <div id="hub-ready-list" class="courses-cards-list">
+                    <!-- Dynamic rendering -->
+                </div>
+            </section>
+        </main>
+        
+        <!-- Hub Footer Institucional -->
+        <footer class="hub-footer">
+            <div class="hub-footer-inner">
+                <img src="mini logo.jpg" alt="CETPRO PEBAL" class="footer-mini-logo" onerror="this.src='logo pebal.jpg';">
+                <span>CETPRO PEBAL LA INMACULADA · R.M. N° 0078-1978 · UGEL 01 San Juan de Miraflores · Generador Oficial de Matrícula (ANEXO N° 01)</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ====================================================================
+         VISTA 2: GENERADOR DE FICHAS (ANEXO N° 01)
+         ==================================================================== -->
+    <div id="view-generator" class="editor-section-generator no-print" style="display: none;">
+        <!-- =========================================================================
+             NIVEL 1: ENCABEZADO INSTITUCIONAL OFICIAL (#07253d)
+             ========================================================================= -->
+        <header class="pebal-header-institucional official-top-bar no-print">
+            <div class="top-bar-inner">
+                <div class="brand-group">
+                    <a href="../index.html" class="btn-back-nav" title="Volver a Selección de Anexos">
+                        <i data-lucide="arrow-left"></i>
+                        <span>Volver a Selección de Anexos</span>
+                    </a>
+                    <div class="brand-logo-box">
+                        <img src="mini logo.jpg" alt="Logo CETPRO PEBAL" onerror="this.src='logo pebal.jpg';">
+                    </div>
+                    <div class="brand-headings">
+                        <div class="brand-badge-mini">CETPRO PEBAL LA INMACULADA · UGEL 01</div>
+                        <h1 class="brand-title">ANEXO N° 01: FICHA DE REGISTRO DE MATRÍCULA</h1>
+                        <p class="brand-subtitle" id="generator-course-subtitle">Ficha Oficial de Registro de Matrícula del Programa de Formación Continua</p>
+                    </div>
+                </div>
+
+                <div class="top-controls-group">
+                    <div class="docente-pill" id="active-docente-pill" title="Docente en sesión activa">
+                        <i data-lucide="user-check"></i>
+                        <span id="txt-active-docente-name">Docente: Gerson Vilca</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- =========================================================================
+             NIVEL 2: BARRA DE HERRAMIENTAS SUPERIOR DEL EDITOR (HOMOLOGADA ANEXO 4)
+             ========================================================================= -->
+        <div class="editor-toolbar no-print">
+            <div class="toolbar-left">
+                <button type="button" id="btn-back-to-hub" class="btn-tool-secondary" title="Volver a la selección de cursos">
+                    <i data-lucide="arrow-left"></i>
+                    <span>Volver a Mis Cursos</span>
+                </button>
+
+                <button type="button" id="btn-toggle-preview" class="btn-tool-secondary active" title="Ocultar o mostrar vista previa en vivo">
+                    <i data-lucide="eye"></i>
+                    <span>Vista Previa</span>
+                </button>
+
+                <div class="course-active-badge">
+                    <span class="dot-live"></span>
+                    <span id="current-course-badge">Ofimática Sábados</span>
+                </div>
+
+                <span class="badge-count" id="badge-selection-summary">0 seleccionados</span>
+            </div>
+
+            <div class="toolbar-actions">
+                <button type="button" id="btn-reset-defaults" class="btn-tool-ghost" title="Restablecer a valores iniciales del curso">
+                    <i data-lucide="rotate-ccw"></i>
+                    <span>Restablecer Valores</span>
+                </button>
+
+                <button type="button" id="btn-save-master" class="btn-tool-save" title="Guardar cambios del curso y estudiantes (Ctrl + S)">
+                    <i data-lucide="save"></i>
+                    <span>Guardar Cambios</span>
+                </button>
+
+                <button type="button" id="btn-download-excel" class="btn-tool-excel" title="Descargar libro Excel oficial (.xlsx)">
+                    <i data-lucide="sheet"></i>
+                    <span>Descargar Excel (.xlsx)</span>
+                </button>
+
+                <button type="button" id="btn-download-pdf" class="btn-tool-download" title="Descargar fichas en PDF consolidado A4">
+                    <i data-lucide="file-down"></i>
+                    <span>Descargar PDF</span>
+                </button>
+
+                <button type="button" id="btn-print" class="btn-tool-print" title="Imprimir formato oficial A4">
+                    <i data-lucide="printer"></i>
+                    <span>Imprimir</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- =========================================================================
+             SPLIT-SCREEN: EDITOR A DOS COLUMNAS (HOMOLOGADO ANEXO 4)
+             ========================================================================= -->
+        <div class="split-container" id="split-container">
+            <!-- COLUMNA IZQUIERDA: FORMULARIO Y SELECCIÓN DE ALUMNOS -->
+            <aside class="editor-pane no-print" id="editor-pane">
+                
+                <!-- Tarjeta 1: Nómina y Selección de Alumnos -->
+                <div class="form-card">
+                    <div class="card-section-header-row">
+                        <div class="card-section-title">
+                            <i data-lucide="users"></i>
+                            <span>1. Nómina y Selección de Estudiantes</span>
+                        </div>
+                        <span class="badge-counter" id="students-counter">0 alumnos</span>
+                    </div>
+
+                    <div class="sec-sync-info-box">
+                        <i data-lucide="database"></i>
+                        <span>Datos vinculados con el registro oficial de Secretaría</span>
+                    </div>
+
+                    <!-- Toolbar de Alumnos -->
+                    <div class="students-toolbar">
+                        <label class="select-all-label">
+                            <input type="checkbox" id="chk-select-all" checked>
+                            <span class="custom-chk"></span>
+                            <span class="lbl-text">Marcar todos</span>
+                        </label>
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="search-student" placeholder="Buscar alumno o DNI...">
+                        </div>
+                    </div>
+
+                    <!-- Lista con scroll de alumnos -->
+                    <div class="students-list-container" id="students-list">
+                        <!-- Generado dinámicamente por script.js -->
+                    </div>
+
+                    <!-- Botón para añadir alumno extra -->
+                    <div class="add-student-bar">
+                        <button type="button" id="btn-add-student" class="btn btn-sm btn-outline-dashed">
+                            <i data-lucide="user-plus"></i> + Añadir alumno adicional
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Datos del Estudiante Seleccionado -->
+                <div class="form-card">
+                    <div class="card-section-title">
+                        <i data-lucide="user-check"></i>
+                        <span>2. Datos del Estudiante Seleccionado</span>
+                    </div>
+                    <p class="section-desc">Haga clic sobre cualquier alumno de la lista para editar sus datos personales o visualizar su ficha en tiempo real.</p>
+                    
+                    <div class="form-group" style="margin-bottom: 0.85rem;">
+                        <label for="input-active-student-name">Apellidos y Nombres:</label>
+                        <input type="text" id="input-active-student-name" class="pebal-input" placeholder="Nombre completo del estudiante">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="input-active-student-tipodoc">Tipo de Documento:</label>
+                            <select id="input-active-student-tipodoc" class="pebal-input">
+                                <option value="DNI">D.N.I. (Documento Nacional)</option>
+                                <option value="C.E.">C.E. (Carné de Extranjería)</option>
+                                <option value="Pasaporte">Pasaporte</option>
+                                <option value="Otro">Otro documento</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="input-active-student-dni">N° de Documento:</label>
+                            <input type="text" id="input-active-student-dni" class="pebal-input" placeholder="Ej. 72481923">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Parámetros del Curso y Datos Institucionales (Acordeón) -->
+                <div class="form-card form-accordion">
+                    <div class="accordion-header toggle-btn" id="toggle-course-info-btn">
+                        <div class="acc-title">
+                            <i data-lucide="settings"></i>
+                            <span>3. Parámetros del Curso e Institución</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="acc-chevron"></i>
+                    </div>
+
+                    <div class="accordion-body collapsible-content">
+                        <div class="form-group">
+                            <label for="input-modulo">Módulo Oficial:</label>
+                            <input type="text" id="input-modulo" name="modulo" class="pebal-input" value="Ofimática" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label for="input-periodo">Periodo Lectivo:</label>
+                                <input type="text" id="input-periodo" name="periodo" class="pebal-input" value="2026 - II" required>
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="input-fechas">Periodo de Clases:</label>
+                                <input type="text" id="input-fechas" name="fechas" class="pebal-input" value="15/08/2026 - 12/12/2026" required>
+                            </div>
+                        </div>
+
+                        <div class="accordion-divider"></div>
+                        <div class="acc-subtitle">
+                            <i data-lucide="landmark"></i>
+                            <span>Datos Institucionales del CETPRO</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-cetpro-nombre">Nombre del CETPRO:</label>
+                            <input type="text" id="input-cetpro-nombre" name="cetpro_nombre" class="pebal-input" value="PEBAL LA INMACULADA">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label for="input-cetpro-codigo">Código Modular:</label>
+                                <input type="text" id="input-cetpro-codigo" name="cetpro_codigo" class="pebal-input" value="643452">
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="input-cetpro-resolucion">Resolución:</label>
+                                <input type="text" id="input-cetpro-resolucion" name="cetpro_resolucion" class="pebal-input" value="R.M N° 0078-1978">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label for="input-dre">DRE / GRE:</label>
+                                <input type="text" id="input-dre" name="dre" class="pebal-input" value="Lima">
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="input-ugel">UGEL:</label>
+                                <input type="text" id="input-ugel" name="ugel" class="pebal-input" value="1">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label for="input-gestion">Tipo de Gestión:</label>
+                                <input type="text" id="input-gestion" name="gestion" class="pebal-input" value="Privado convenio">
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="input-programa">Programa de Formación:</label>
+                                <input type="text" id="input-programa" name="programa" class="pebal-input" value="Programa de Capacitación">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-4">
+                                <label for="input-dpto">Departamento:</label>
+                                <input type="text" id="input-dpto" name="dpto" class="pebal-input" value="Lima">
+                            </div>
+                            <div class="form-group col-4">
+                                <label for="input-prov">Provincia:</label>
+                                <input type="text" id="input-prov" name="prov" class="pebal-input" value="Lima">
+                            </div>
+                            <div class="form-group col-4">
+                                <label for="input-dist">Distrito:</label>
+                                <input type="text" id="input-dist" name="dist" class="pebal-input" value="San Juan de Miraflores">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-modalidad">Modalidad:</label>
+                            <input type="text" id="input-modalidad" name="modalidad" class="pebal-input" value="Presencial">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Unidades Didácticas Asignadas -->
+                <div class="form-card">
+                    <div class="card-section-title">
+                        <i data-lucide="layers"></i>
+                        <span>4. Unidades Didácticas Asignadas al Curso</span>
+                    </div>
+                    <p class="section-desc">Estructura curricular reflejada automáticamente en la Ficha de Registro de Matrícula (Tabla 2).</p>
+                    <div id="uds-summary-container" class="uds-summary-table-wrap">
+                        <!-- Generado dinámicamente por script.js -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- COLUMNA DERECHA: VISUALIZADOR A4 (FONDO OSCURO #334155) -->
+            <section class="preview-pane" id="preview-pane">
+                <div class="preview-top-controls no-print">
+                    <div class="preview-left-nav">
+                        <div class="student-nav-group">
+                            <button type="button" id="btn-prev-student" class="btn-zoom" title="Alumno anterior">
+                                <i data-lucide="chevron-left"></i>
+                            </button>
+                            <span id="preview-index-label" class="preview-index-tag">0 / 0</span>
+                            <button type="button" id="btn-next-student" class="btn-zoom" title="Alumno siguiente">
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="preview-student-chip">
+                            <i data-lucide="user-check"></i>
+                            <span>Ficha: <strong id="preview-active-name">-</strong> (<span id="preview-active-dni">-</span>)</span>
+                        </div>
+                        <span class="preview-badge-status">
+                            <i data-lucide="check-check"></i> Vista Previa en Vivo
+                        </span>
+                    </div>
+
+                    <div class="preview-zoom-group">
+                        <button type="button" id="btn-zoom-out" class="btn-zoom" title="Reducir zoom">
+                            <i data-lucide="minus"></i>
+                        </button>
+                        <span id="zoom-label" class="zoom-level-text">80%</span>
+                        <button type="button" id="btn-zoom-in" class="btn-zoom" title="Aumentar zoom">
+                            <i data-lucide="plus"></i>
+                        </button>
+                        <button type="button" id="btn-zoom-fit" class="btn-zoom" title="Ajustar a la pantalla">
+                            <i data-lucide="maximize-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="preview-scroll-viewport" id="preview-viewport">
+                    <!-- Inside here we have the A4 Landscape sheet -->
+                    <div class="a4-wrapper" id="a4-wrapper">
+                        <div class="document-sheet a4-sheet a4-landscape" id="document-sheet">
+                    <!-- Logo and Title Header -->
+                    <div class="doc-header">
+                        <div class="doc-logo-box">
+                            <img src="logo.png" id="doc-logo-minedu" alt="Ministerio de Educación" class="doc-logo-img">
+                        </div>
+
+                        <div class="doc-title-area">
+                            <div class="title-anexo">ANEXO N° 01</div>
+                            <div class="title-main">FICHA DE REGISTRO DE MATRÍCULA DEL PROGRAMA DE FORMACIÓN CONTINUA</div>
+                        </div>
+
+                        <div class="doc-cetpro-logo-box" title="CETPRO PEBAL La Inmaculada">
+                            <img src="logo pebal.jpg" id="doc-logo-cetpro" alt="CETPRO PEBAL La Inmaculada" class="doc-cetpro-logo-img" onerror="this.src='mini logo.jpg';">
+                        </div>
+                    </div>
+
+                    <!-- Metadata Table (Table 1) -->
+                    <table class="metadata-table">
+                        <tbody>
+                            <tr>
+                                <td class="lbl">Nombre del CETPRO</td>
+                                <td class="val" id="val-cetpro-nombre">PEBAL LA INMACULADA</td>
+                                <td class="lbl">DRE / GRE:</td>
+                                <td class="val" id="val-dre">Lima</td>
+                            </tr>
+                            <tr>
+                                <td class="lbl">Código Modular:</td>
+                                <td class="val" id="val-cetpro-codigo">643452</td>
+                                <td class="lbl">UGEL:</td>
+                                <td class="val" id="val-ugel">1</td>
+                            </tr>
+                            <tr>
+                                <td class="lbl">Resolución de autorización o licenciamiento del CETPRO:</td>
+                                <td class="val" id="val-cetpro-resolucion">R.M N° 0078-1978</td>
+                                <td class="lbl">Tipo de Gestión:</td>
+                                <td class="val" id="val-gestion">Privado convenio</td>
+                            </tr>
+                            <tr>
+                                <td class="lbl">Departamento:</td>
+                                <td class="val" id="val-dpto">Lima</td>
+                                <td class="lbl">Programa de Formación Continua:</td>
+                                <td class="val" id="val-programa">Programa de Capacitación</td>
+                            </tr>
+                            <tr>
+                                <td class="lbl">Provincia:</td>
+                                <td class="val" id="val-prov">Lima</td>
+                                <td class="lbl">Modalidad del Servicio:</td>
+                                <td class="val" id="val-modalidad">Presencial</td>
+                            </tr>
+                            <tr>
+                                <td class="lbl">Distrito:</td>
+                                <td class="val" id="val-dist">San Juan de Miraflores</td>
+                                <td class="lbl">Módulo o Unidad Didáctica:</td>
+                                <td class="val" id="val-modulo">Ofimática</td>
+                            </tr>
+                            <tr>
+                                <td class="lbl">Apellidos y Nombres del Estudiante:</td>
+                                <td class="val val-student" id="val-estudiante" class="highlight-empty">-</td>
+                                <td class="lbl">Periodo lectivo:</td>
+                                <td class="val" id="val-periodo">2026 - II</td>
+                            </tr>
+                            <tr>
+                                <td class="lbl">DNI / CE/ P u otro documento</td>
+                                <td class="val val-dni" id="val-dni" class="highlight-empty">-</td>
+                                <td class="lbl">Periodo de clases:</td>
+                                <td class="val" id="val-fechas">15/08/2026 - 12/12/2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Didactic Units Table (Table 2) -->
+                    <table class="units-table">
+                        <colgroup>
+                            <col style="width: 6.5%;">
+                            <col style="width: 63%;">
+                            <col style="width: 7.5%;">
+                            <col style="width: 7.5%;">
+                            <col style="width: 15.5%;">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th colspan="5" class="table-section-title">UNIDADES DIDACTICAS</th>
+                            </tr>
+                            <tr class="header-columns">
+                                <th>N°</th>
+                                <th>UNIDAD DIDACTICA</th>
+                                <th>CREDITOS</th>
+                                <th>HORAS</th>
+                                <th>OBSERVACIONES</th>
+                            </tr>
+                        </thead>
+                        <tbody id="preview-units-tbody">
+                            <!-- Inyectado dinámicamente con filas 1 a 9 -->
+                        </tbody>
+                    </table>
+
+                    <!-- Signatures Section (Table / Row 37-39) -->
+                    <div class="doc-signatures">
+                        <div class="sig-col">
+                            <div class="sig-line">____________________________________</div>
+                            <div class="sig-role">Director</div>
+                            <div class="sig-sub">Sello, Firma, Post Firma</div>
+                        </div>
+                        <div class="sig-col">
+                            <div class="sig-line">____________________________________</div>
+                            <div class="sig-role">Coordinador Académico</div>
+                            <div class="sig-sub">Sello, Firma, Post Firma</div>
+                        </div>
+                        <div class="sig-col">
+                            <div class="sig-line">____________________________________</div>
+                            <div class="sig-role">Estudiante</div>
+                            <div class="sig-sub">Sello, Firma, Post Firma</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </section>
+        </div>
+    </div>
+
+    <!-- Hidden Multi-Page Print Container -->
+    <div id="print-container" class="print-only"></div>
+
+    <!-- Modal de Progreso de Generación -->
+    <div class="modal-backdrop" id="progress-modal" style="display:none;">
+        <div class="modal-card">
+            <div class="modal-brand-logo">
+                <img src="mini logo.jpg" alt="CETPRO PEBAL" class="modal-logo-img" onerror="this.src='logo pebal.jpg';">
+            </div>
+            <div class="modal-spinner">
+                <i data-lucide="loader" class="spin-icon"></i>
+            </div>
+            <h3 id="progress-title">Generando archivo...</h3>
+            <p id="progress-status">Procesando alumnos seleccionados...</p>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" id="progress-bar" style="width: 0%;"></div>
+            </div>
+            <span class="progress-percentage" id="progress-percent">0%</span>
+        </div>
+    </div>
+
+    <!-- Modal para Añadir Alumno Adicional -->
+    <div class="modal-backdrop" id="student-modal" style="display:none;">
+        <div class="modal-card modal-card-sm">
+            <div class="modal-header">
+                <h3 id="student-modal-title">Añadir Estudiante</h3>
+                <button type="button" class="btn-close-modal" id="btn-close-student-modal">&times;</button>
+            </div>
+            <form id="form-student-modal">
+                <input type="hidden" id="modal-student-id">
+                <div class="form-group">
+                    <label for="modal-input-name">Apellidos y Nombres</label>
+                    <input type="text" id="modal-input-name" placeholder="Ej. PÉREZ GÓMEZ, Juan Carlos" required>
+                </div>
+                <div class="form-group">
+                    <label for="modal-input-tipodoc">Tipo de Documento</label>
+                    <select id="modal-input-tipodoc" class="form-control" style="width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary); font-size: 13px;">
+                        <option value="DNI" selected>D.N.I. (Documento Nacional de Identidad)</option>
+                        <option value="C.E.">C.E. (Carné de Extranjería)</option>
+                        <option value="Pasaporte">Pasaporte</option>
+                        <option value="Otro">Otro documento</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="modal-input-dni">N° de Documento</label>
+                    <input type="text" id="modal-input-dni" placeholder="Ej. 72481923" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-student">Cancelar</button>
+                    <button type="submit" class="btn btn-primary btn-sm" id="btn-save-student">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

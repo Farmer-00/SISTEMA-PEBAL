@@ -1,0 +1,1711 @@
+/**
+ * =========================================================================================
+ * SISTEMA PEBAL 2026 - MÓDULO ANEXO N° 02: PROGRAMA DE FORMACIÓN CONTINUA
+ * Archivo: style.css
+ * Ubicación: CETPRO/ANEXOS/ANEXO 2/style.css
+ * =========================================================================================
+ * Estilos del Hub de Cursos, Editor Split-Screen y Hoja A4 Oficial Reglamentaria (MINEDU)
+ * =========================================================================================
+ */
+
+/* --- RESET Y VARIABLES LOCALES --- */
+:root {
+  --cetpro-navy: #07253d;
+  --cetpro-blue: #0b3b60;
+  --cetpro-interactive: #155d99;
+  --cetpro-accent: #2563eb;
+  --cetpro-gold: #d97706;
+  --pane-border: #e2e8f0;
+  --card-bg: #ffffff;
+  --viewer-bg: #4a5056;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f8fafc;
+  font-family: var(--pebal-font, 'Inter', sans-serif);
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Utilidades */
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================================
+   1. ENCABEZADO INSTITUCIONAL OFICIAL
+   ========================================================================= */
+.official-top-bar {
+  background: #07253d !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 4px 16px rgba(5, 25, 41, 0.25) !important;
+  padding: 0.75rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.top-bar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.btn-back-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-back-nav:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateX(-2px);
+}
+
+.btn-back-nav i {
+  width: 15px;
+  height: 15px;
+}
+
+.brand-logo-box {
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.brand-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-headings .brand-badge-mini {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: #93c5fd !important;
+  margin-bottom: 2px;
+}
+
+.brand-headings .brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+  line-height: 1.2;
+  color: #ffffff !important;
+}
+
+.brand-headings .brand-subtitle {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.82) !important;
+  margin: 2px 0 0 0;
+  font-weight: 500;
+}
+
+.top-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.docente-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff !important;
+}
+
+.docente-pill i {
+  width: 16px;
+  height: 16px;
+  color: #6ee7b7;
+}
+
+.select-docente-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lbl-docente-switch {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-weight: 600;
+}
+
+.docente-dropdown {
+  background: #0b3b60;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.docente-dropdown:hover, .docente-dropdown:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
+}
+
+/* =========================================================================
+   2. HUB DE SELECCIÓN DE CURSOS
+   ========================================================================= */
+.hub-container {
+  max-width: 1200px;
+  margin: 1.75rem auto;
+  padding: 0 1.25rem 3rem 1.25rem;
+  width: 100%;
+  flex: 1;
+}
+
+.hub-hero {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hub-hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #0b3b60, #2563eb);
+}
+
+.hub-hero-content {
+  max-width: 640px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  border-radius: 9999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.hero-tag i {
+  width: 14px;
+  height: 14px;
+}
+
+.hub-hero-content h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.4rem 0;
+  letter-spacing: -0.02em;
+}
+
+.hub-hero-content p {
+  font-size: 0.92rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hub-meta-box {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meta-value {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-top: 1px;
+}
+
+/* Grilla de Tarjetas */
+.courses-grid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.courses-grid-header h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.courses-grid-header h3 i {
+  width: 20px;
+  height: 20px;
+  color: #2563eb;
+}
+
+.legend-note {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+.course-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 14px 28px -6px rgba(11, 59, 96, 0.12), 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.course-icon-badge {
+  width: 42px;
+  height: 42px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0284c7;
+}
+
+.course-icon-badge i {
+  width: 22px;
+  height: 22px;
+}
+
+.status-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status-badge.completado {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.status-badge.pendiente {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.course-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.35rem 0;
+  line-height: 1.3;
+}
+
+.course-schedule-tag {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.course-stats-table {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-box .stat-num {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.stat-box .stat-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 1px;
+}
+
+.card-bottom-actions {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.last-saved-hint {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.btn-card-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #0b3b60;
+  border: 1px solid #07253d;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(11, 59, 96, 0.2);
+}
+
+.btn-card-edit:hover {
+  background: #155d99;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(11, 59, 96, 0.3);
+}
+
+.btn-card-edit i {
+  width: 16px;
+  height: 16px;
+}
+
+/* =========================================================================
+   3. PANTALLA SPLIT-SCREEN (EDITOR + VISTA PREVIA)
+   ========================================================================= */
+.editor-section {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 72px);
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+/* Toolbar Superior del Editor (Estática / Fija en la ventana) */
+.editor-toolbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 0.65rem 1.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 0.75rem !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  flex-shrink: 0 !important;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-tool-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-tool-secondary:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.btn-tool-secondary.active {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+.btn-tool-secondary.active:hover {
+  background: #bae6fd;
+  color: #0284c7;
+}
+
+.course-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.dot-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0284c7;
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.btn-tool-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-tool-ghost:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.btn-tool-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #059669;
+  border: 1px solid #047857;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.2);
+}
+
+.btn-tool-save:hover {
+  background: #047857;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+}
+
+.btn-tool-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #1e40af;
+  border: 1px solid #1d4ed8;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.5rem 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(30, 64, 175, 0.25);
+}
+
+.btn-tool-download:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.35);
+}
+
+.btn-tool-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #0b3b60;
+  border: 1px solid #07253d;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(11, 59, 96, 0.2);
+}
+
+.btn-tool-print:hover {
+  background: #155d99;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(11, 59, 96, 0.3);
+}
+
+.btn-tool-print i, .btn-tool-download i, .btn-tool-save i, .btn-tool-ghost i, .btn-tool-secondary i {
+  width: 16px;
+  height: 16px;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 1. Proporción 50% / 50% en modo dividido */
+.split-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  overflow: hidden;
+  height: 100%;
+  transition: grid-template-columns 0.25s ease;
+}
+
+/* 2. Aprovechamiento total del espacio cuando la vista previa está oculta */
+.split-container.preview-collapsed {
+  grid-template-columns: 1fr !important;
+}
+
+.split-container.preview-collapsed .preview-pane {
+  display: none !important;
+}
+
+.split-container.preview-collapsed .editor-pane {
+  border-right: none;
+  width: 100% !important;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 3.5rem;
+}
+
+.split-container.preview-collapsed .form-card {
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.split-container.preview-collapsed .form-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.split-container.preview-collapsed .form-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+/* 3. Modo móvil / pantallas menores a 1024px */
+@media (max-width: 1024px) {
+  .split-container {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+}
+
+/* Panel Izquierdo: Formulario */
+.editor-pane {
+  background: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.pane-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.pane-header h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.25rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pane-header h3 i {
+  width: 18px;
+  height: 18px;
+  color: #0284c7;
+}
+
+.pane-header p {
+  font-size: 0.80rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.form-body {
+  padding: 1.25rem 1.5rem 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+/* Bloque 1: Acordeón Resumen */
+.form-card.form-accordion {
+  transition: all 0.2s ease;
+}
+
+.form-accordion .accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  padding: 0.25rem 0;
+}
+
+.acc-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.90rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.acc-title i {
+  width: 18px;
+  height: 18px;
+  color: #0284c7;
+}
+
+.acc-badge {
+  font-size: 0.72rem;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  margin-left: auto;
+  margin-right: 0.75rem;
+}
+
+.acc-chevron {
+  width: 18px;
+  height: 18px;
+  color: #64748b;
+  transition: transform 0.2s ease;
+}
+
+.form-accordion.collapsed .acc-chevron {
+  transform: rotate(-90deg);
+}
+
+.form-accordion.collapsed .accordion-body {
+  display: none;
+}
+
+.accordion-body {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* Cabeceras con iconos temáticos y fondo suave */
+.card-section-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.85rem;
+  background: #f0f7ff;
+  border-left: 4px solid #0284c7;
+  border-radius: 6px;
+}
+
+.card-section-title i {
+  width: 18px;
+  height: 18px;
+  color: #0284c7;
+}
+
+.card-section-title.title-tech {
+  background: #f0fdfa;
+  border-left-color: #0d9488;
+  color: #115e59;
+}
+
+.card-section-title.title-tech i {
+  color: #0d9488;
+}
+
+.card-section-title.title-emp {
+  background: #faf5ff;
+  border-left-color: #7c3aed;
+  color: #5b21b6;
+}
+
+.card-section-title.title-emp i {
+  color: #7c3aed;
+}
+
+.form-group {
+  margin-bottom: 0.85rem;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+/* 1. Estandarizar las etiquetas de formulario */
+.form-group label {
+  display: block;
+  font-size: 0.80rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+
+.form-group label small {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* 2. Estandarizar inputs, selects y textareas */
+.pebal-input,
+.pebal-textarea,
+select.pebal-input {
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.84rem;
+  color: #1e293b;
+  line-height: 1.45;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.pebal-input:focus,
+.pebal-textarea:focus,
+select.pebal-input:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* 3. Destacar el campo principal editable */
+#inp-denominacion-prog {
+  font-weight: 600;
+  border-color: #93c5fd;
+  background-color: #f8fafc;
+}
+
+#inp-denominacion-prog:focus {
+  border-color: #0284c7;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* 4. Calibrar campos de solo lectura */
+.pebal-input.readonly-input,
+.pebal-input[readonly] {
+  background-color: #f1f5f9 !important;
+  color: #64748b !important;
+  border-color: #cbd5e1 !important;
+  cursor: default;
+}
+
+.pebal-textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.45;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .form-grid-2, .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sub-bloque dinámico de indicadores */
+.dynamic-subblock {
+  margin-top: 1rem;
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 0.85rem;
+}
+
+.dynamic-subblock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.dynamic-subblock-header label {
+  font-size: 0.80rem;
+  font-weight: 700;
+  color: #334155;
+  margin: 0;
+}
+
+.btn-add-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-add-item:hover {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.btn-add-item i {
+  width: 14px;
+  height: 14px;
+}
+
+.dynamic-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dynamic-item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.5rem;
+  transition: border-color 0.2s;
+}
+
+.dynamic-item-row:focus-within {
+  border-color: #93c5fd;
+  background: #ffffff;
+}
+
+.item-index-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0284c7;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.item-textarea {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.50rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #1e293b;
+  background: #ffffff;
+  resize: vertical;
+  min-height: 54px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.item-textarea:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.btn-del-item {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.btn-del-item:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.btn-del-item i {
+  width: 16px;
+  height: 16px;
+}
+
+.form-footer-action {
+  margin-top: 0.5rem;
+}
+
+.btn-block {
+  width: 100%;
+  justify-content: center;
+  padding: 0.75rem;
+  font-size: 0.92rem;
+}
+
+/* =========================================================================
+   4. PANEL DERECHO: VISTA PREVIA HOJA A4 OFICIAL (MINEDU WYSIWYG)
+   ========================================================================= */
+.preview-pane {
+  background: #334155 !important;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.preview-top-controls {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 0.55rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.preview-zoom-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-zoom {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-zoom:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.btn-zoom i {
+  width: 15px;
+  height: 15px;
+}
+
+#lbl-zoom-level {
+  font-size: 0.8rem;
+  font-weight: 700;
+  min-width: 48px;
+  text-align: center;
+  color: #f1f5f9;
+}
+
+.preview-meta-info {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.preview-scope-tag {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.preview-scope-tag i {
+  width: 15px;
+  height: 15px;
+  color: #38bdf8;
+}
+
+.preview-badge-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #34d399;
+  font-weight: 600;
+}
+
+.preview-badge-status i {
+  width: 15px;
+  height: 15px;
+}
+
+.preview-scroll-viewport {
+  flex: 1;
+  overflow: auto;
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.a4-wrapper {
+  transform-origin: top center;
+  transition: transform 0.15s ease-out;
+}
+
+/* =========================================================================
+   5. HOJA A4 OFICIAL: ANEXO 2 (REPLICACIÓN EXACTA DE EXCEL)
+   ========================================================================= */
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  padding: 16mm 14mm 16mm 14mm;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Estado durante la exportación a PDF para asegurar proporción A4 perfecta */
+.a4-sheet.exporting-pdf {
+  width: 210mm !important;
+  min-height: 297mm !important;
+  height: 297mm !important;
+  padding: 16mm 14mm 16mm 14mm !important;
+  box-shadow: none !important;
+  border: none !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Encabezado del Formato Oficial */
+.sheet-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.sheet-title-main {
+  font-size: 13.5pt;
+  font-weight: bold;
+  margin: 0;
+  color: #000000;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.sheet-title-sub {
+  font-size: 11pt;
+  font-weight: bold;
+  margin: 3px 0 0 0;
+  color: #000000;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+/* =========================================================================
+   TABLA 1: DATOS INSTITUCIONALES Y CURRICULARES (FORMATO OFICIAL MINEDU)
+   ========================================================================= */
+.tbl-general {
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: none !important;
+  margin-bottom: 12px;
+  table-layout: fixed;
+  background: transparent;
+}
+
+.tbl-general td {
+  border: none !important;
+  padding: 0;
+  vertical-align: middle;
+}
+
+/* Celdas de Etiquetas: Fondo blanco/transparente y CERO BORDES */
+.tbl-general td.cell-label {
+  border: none !important;
+  background: transparent !important;
+  font-size: 7.2pt;
+  font-weight: bold;
+  color: #000000;
+  text-transform: uppercase;
+  padding: 2px 4px;
+  line-height: 1.15;
+  vertical-align: middle;
+  letter-spacing: -0.01em;
+}
+
+.tbl-general td.cell-label.cell-center {
+  text-align: center;
+}
+
+/* Casilleros de valor/respuesta: Recuadro cerrado con borde 1.8px sólido negro */
+.tbl-general td.cell-box {
+  border: 1.8px solid #000000 !important;
+  background-color: #ffffff !important;
+  text-align: center !important;
+  font-weight: 500 !important;
+  font-size: 8.5pt !important;
+  color: #000000 !important;
+  padding: 3px 5px !important;
+  vertical-align: middle !important;
+  box-sizing: border-box;
+}
+
+/* Celdas espaciadoras */
+.tbl-general td.cell-spacer {
+  border: none !important;
+  background: transparent !important;
+  padding: 0;
+}
+
+/* Fila separadora entre filas de datos */
+.tbl-general tr.row-spacer {
+  height: 6px;
+}
+
+.tbl-general tr.row-spacer td {
+  border: none !important;
+  background: transparent !important;
+  padding: 0;
+  height: 6px;
+}
+
+/* Tablas Oficiales Reglamentarias (Competencias Específicas y de Empleabilidad) */
+.official-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #000000;
+  margin-bottom: 9px;
+  table-layout: fixed;
+}
+
+.official-table td,
+.official-table th {
+  border: 1px solid #000000;
+  padding: 3.5px 5px;
+  font-size: 8.5pt;
+  line-height: 1.25;
+  color: #000000;
+}
+
+/* Celdas de Cabeceras Principales */
+.row-header-dark th.th-main-header {
+  background-color: #d8d8d8 !important;
+  font-weight: bold;
+  text-align: center;
+  font-size: 9pt;
+  padding: 4px;
+  letter-spacing: 0.02em;
+}
+
+.row-sub-header th.th-sub-col {
+  background-color: #d8d8d8 !important;
+  font-weight: bold;
+  text-align: center;
+  font-size: 8.5pt;
+  padding: 3.5px;
+}
+
+.sub-split-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.pv-badge-num {
+  font-weight: bold;
+  font-size: 9pt;
+}
+
+/* Contenido de Competencias e Indicadores */
+.cell-competencia-content {
+  vertical-align: middle;
+  text-align: justify;
+  padding: 8px 10px;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  background-color: #ffffff;
+}
+
+.cell-indicador-content {
+  vertical-align: top;
+  text-align: left;
+  padding: 4px 6px;
+  font-size: 8.5pt;
+  line-height: 1.25;
+  background-color: #ffffff;
+}
+
+/* Pie de Página Oficial: Pautas Generales */
+.sheet-pautas-box {
+  border: 1px solid #000000;
+  padding: 6px 9px;
+  font-size: 7.5pt;
+  line-height: 1.35;
+  margin-top: 4px;
+  background: #ffffff;
+}
+
+.pautas-title {
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.pautas-list {
+  margin: 0;
+  padding-left: 14px;
+}
+
+.pautas-list li {
+  margin-bottom: 1px;
+}
+
+.pautas-note {
+  margin-top: 4px;
+  font-style: italic;
+  font-size: 7.2pt;
+  color: #1a1a1a;
+}
+
+/* =========================================================================
+   6. TOAST DE NOTIFICACIÓN
+   ========================================================================= */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  animation: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.toast-card {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.85rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.toast-icon {
+  width: 22px;
+  height: 22px;
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+.toast-body strong {
+  display: block;
+  font-size: 0.84rem;
+  color: #ffffff;
+}
+
+.toast-body span {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+/* =========================================================================
+   7. REGLAS PARA IMPRESIÓN Y EXPORTACIÓN OFICIAL A4 (@media print)
+   ========================================================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 6mm 8mm 6mm 8mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    font-size: 8pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Ocultar todos los controles web no imprimibles */
+  .no-print,
+  .official-top-bar,
+  .editor-toolbar,
+  .editor-pane,
+  .preview-top-controls,
+  .toast-container {
+    display: none !important;
+  }
+
+  .editor-section,
+  .split-container,
+  .preview-pane,
+  .preview-scroll-viewport,
+  .a4-wrapper {
+    display: block !important;
+    height: auto !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .a4-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    page-break-inside: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .sheet-header {
+    margin-bottom: 5px !important;
+  }
+
+  .sheet-title-main {
+    font-size: 11.5pt !important;
+    margin: 0 !important;
+    line-height: 1.15 !important;
+  }
+
+  .sheet-title-sub {
+    font-size: 9.5pt !important;
+    margin: 2px 0 0 0 !important;
+    line-height: 1.15 !important;
+  }
+
+  /* Tabla 1 */
+  .tbl-general {
+    border: none !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    margin-bottom: 5px !important;
+  }
+
+  .tbl-general td {
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .tbl-general td.cell-label {
+    border: none !important;
+    background: transparent !important;
+    font-size: 6.8pt !important;
+    padding: 1.5px 3px !important;
+    line-height: 1.1 !important;
+  }
+
+  .tbl-general td.cell-box {
+    border: 1.6px solid #000000 !important;
+    background-color: #ffffff !important;
+    text-align: center !important;
+    font-weight: 500 !important;
+    font-size: 7.6pt !important;
+    padding: 2px 4px !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .tbl-general td.cell-spacer {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  .tbl-general tr.row-spacer {
+    height: 3.5px !important;
+  }
+
+  .tbl-general tr.row-spacer td {
+    height: 3.5px !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  /* Tablas 2 y 3: Competencias */
+  .official-table {
+    border: 1px solid #000000 !important;
+    margin-bottom: 5px !important;
+    page-break-inside: avoid !important;
+  }
+
+  .official-table td,
+  .official-table th {
+    border: 1px solid #000000 !important;
+    padding: 2px 3.5px !important;
+    font-size: 7.2pt !important;
+    line-height: 1.18 !important;
+  }
+
+  .row-header-dark th.th-main-header {
+    background-color: #d8d8d8 !important;
+    font-size: 7.8pt !important;
+    padding: 2.2px 4px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .row-sub-header th.th-sub-col {
+    background-color: #d8d8d8 !important;
+    font-size: 7.2pt !important;
+    padding: 1.8px 3px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .cell-competencia-content {
+    font-size: 7.2pt !important;
+    line-height: 1.2 !important;
+    padding: 3px 5px !important;
+  }
+
+  .cell-indicador-content {
+    font-size: 7.2pt !important;
+    line-height: 1.18 !important;
+    padding: 1.8px 3.5px !important;
+  }
+
+  /* Pautas Generales */
+  .sheet-pautas-box {
+    border: 1px solid #000000 !important;
+    padding: 3.5px 6px !important;
+    font-size: 6.4pt !important;
+    line-height: 1.2 !important;
+    margin-top: 3px !important;
+    page-break-inside: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .pautas-title {
+    font-size: 6.6pt !important;
+    margin-bottom: 1px !important;
+  }
+
+  .pautas-list {
+    margin: 0 !important;
+    padding-left: 11px !important;
+  }
+
+  .pautas-note {
+    font-size: 6.1pt !important;
+    margin-top: 1.5px !important;
+  }
+}

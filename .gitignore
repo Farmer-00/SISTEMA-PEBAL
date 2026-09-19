@@ -1,0 +1,44 @@
+# ==============================================================================
+# SISTEMA PEBAL 2026 - .gitignore Oficial
+# ==============================================================================
+
+# Archivos de bloqueo y temporales de Microsoft Office (Excel, Word, etc.)
+~$*
+~$*.xlsx
+~$*.xls
+~$*.docx
+~$*.doc
+~WRL*.tmp
+
+# Archivos temporales generales y respaldos
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Archivos de sistema de Windows
+desktop.ini
+Thumbs.db
+ehthumbs.db
+
+# Archivos de sistema macOS / Linux
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Configuración de entornos de desarrollo y editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs y volcados de depuración
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Dependencias (si se agregasen herramientas Node/Python en el futuro)
+node_modules/
+__pycache__/
+*.pyc

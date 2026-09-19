@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANEXO N° 02: Programa de Formación Continua | CETPRO PEBAL La Inmaculada</title>
+  <!-- Favicon Oficial CETPRO PEBAL -->
+  <link rel="icon" type="image/jpeg" href="../../../COMPARTIDO/mini logo.jpg">
+  
+  <!-- Tipografía Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Generador Directo de PDF Oficial de Alta Resolución (html2canvas + jsPDF) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+  <!-- Estilos Centrales Institucionales PEBAL Core -->
+  <link rel="stylesheet" href="../../../COMPARTIDO/css/pebal-core.css">
+  
+  <!-- Estilos Propios del Módulo ANEXO 2 -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Scripts Centrales del Sistema PEBAL -->
+  <script src="../../../COMPARTIDO/js/auth.js"></script>
+  <script src="../../../COMPARTIDO/js/docentes_data.js"></script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       ENCABEZADO INSTITUCIONAL OFICIAL (#07253d)
+       ========================================================================= -->
+  <header class="pebal-header-institucional official-top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <a href="../index.html" class="btn-back-nav" title="Volver a Selección de Anexos">
+          <i data-lucide="arrow-left"></i>
+          <span>Volver a Selección de Anexos</span>
+        </a>
+        <div class="brand-logo-box">
+          <img src="../../../COMPARTIDO/mini logo.jpg" alt="Logo CETPRO PEBAL" onerror="this.src='mini logo.jpg';">
+        </div>
+        <div class="brand-headings">
+          <div class="brand-badge-mini">CETPRO PEBAL LA INMACULADA · UGEL 01</div>
+          <h1 class="brand-title">ANEXO N° 02: PROGRAMA DE FORMACIÓN CONTINUA</h1>
+          <p class="brand-subtitle">Diseño Curricular, Unidades de Competencia e Indicadores de Logro Oficiales</p>
+        </div>
+      </div>
+
+      <div class="top-controls-group">
+        <div class="docente-pill" id="active-docente-pill" title="Docente en sesión activa">
+          <i data-lucide="user-check"></i>
+          <span id="txt-active-docente-name">Docente: Gerson Vilca</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       PASO 1: HUB SELECTOR DE CURSOS DEL DOCENTE
+       ========================================================================= -->
+  <main id="view-courses-hub" class="hub-container no-print">
+    <section class="hub-hero">
+      <div class="hub-hero-content">
+        <div class="hero-tag">
+          <i data-lucide="book-open"></i>
+          <span>Gestión Curricular MINEDU</span>
+        </div>
+        <h2 id="hub-welcome-title">Cursos a Cargo del Docente</h2>
+        <p id="hub-welcome-desc">
+          Seleccione el curso o grupo que desea programar. Complete las competencias específicas, competencias para la empleabilidad e indicadores de logro para generar el formato oficial reglamentario del Anexo 2.
+        </p>
+      </div>
+
+      <div class="hub-meta-box">
+        <div class="meta-item">
+          <span class="meta-label">Institución:</span>
+          <strong class="meta-value">PEBAL La Inmaculada</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Código Modular:</span>
+          <strong class="meta-value">643452</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Periodo:</span>
+          <strong class="meta-value">2026-II</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Modalidad:</span>
+          <strong class="meta-value">Presencial</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grilla de Tarjetas de Cursos -->
+    <div class="courses-grid-header">
+      <h3>
+        <i data-lucide="layers"></i>
+        <span>Cursos y Grupos Asignados (<span id="courses-count">0</span>)</span>
+      </h3>
+      <span class="legend-note">Los cambios guardados se conservan localmente y se exportan en formato oficial A4.</span>
+    </div>
+
+    <div id="courses-cards-container" class="courses-grid">
+      <!-- Tarjetas insertadas por script.js -->
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       PASO 2: INTERFAZ DIVIDIDA (SPLIT-SCREEN EDITOR + VISTA PREVIA A4)
+       ========================================================================= -->
+  <section id="view-editor" class="editor-section hidden">
+    <!-- Barra de Herramientas Superior del Editor -->
+    <div class="editor-toolbar no-print">
+      <div class="toolbar-left">
+        <button id="btn-back-hub" class="btn-tool-secondary" title="Volver a la selección de cursos">
+          <i data-lucide="arrow-left"></i>
+          <span>Volver a Mis Cursos</span>
+        </button>
+        <button type="button" id="btn-toggle-preview" class="btn-tool-secondary active" title="Ocultar o mostrar vista previa en vivo">
+          <i data-lucide="eye"></i>
+          <span>Vista Previa</span>
+        </button>
+        <div class="course-active-badge">
+          <span class="dot-live"></span>
+          <span id="lbl-active-course-name">Curso Seleccionado</span>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button id="btn-reset-defaults" class="btn-tool-ghost" title="Restablecer a valores curriculares predeterminados">
+          <i data-lucide="rotate-ccw"></i>
+          <span>Reestablecer Valores</span>
+        </button>
+        <button id="btn-save-master" class="btn-tool-save" title="Guardar cambios en el navegador (Ctrl + S)">
+          <i data-lucide="save"></i>
+          <span>Guardar Cambios</span>
+        </button>
+        <button id="btn-download-pdf" class="btn-tool-download" title="Descargar directamente el archivo PDF oficial A4">
+          <i data-lucide="download"></i>
+          <span>Descargar PDF</span>
+        </button>
+        <button id="btn-print-official" class="btn-tool-print" title="Imprimir formato oficial A4">
+          <i data-lucide="printer"></i>
+          <span>Imprimir</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenedor Dividido: Formulario Izquierdo + Vista Previa Derecha -->
+    <div class="split-container" id="split-container">
+      
+      <!-- =====================================================
+           COLUMNA IZQUIERDA: FORMULARIO INTELIGENTE
+           ===================================================== -->
+      <aside class="editor-pane no-print" id="form-editor-pane">
+        <div class="pane-header">
+          <div>
+            <h3>
+              <i data-lucide="edit-3"></i>
+              <span>Formulario Curricular Inteligente</span>
+            </h3>
+            <p>Escriba aquí los datos maestros. La vista previa oficial se actualizará en tiempo real.</p>
+          </div>
+        </div>
+
+        <form id="form-anexo2" class="form-body" onsubmit="return false;">
+          
+          <!-- Bloque 1: Datos Institucionales y Curriculares Heredados (Acordeón Colapsable) -->
+          <div class="form-card form-accordion">
+            <div class="accordion-header" id="acc-header-herencia" title="Clic para expandir u ocultar información institucional">
+              <div class="acc-title">
+                <i data-lucide="landmark"></i>
+                <span>1. Información Curricular Heredada</span>
+              </div>
+              <span class="acc-badge">Heredado Automáticamente</span>
+              <i data-lucide="chevron-down" class="acc-chevron"></i>
+            </div>
+            
+            <div class="accordion-body" id="acc-body-herencia">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label>Denominación de la Institución:</label>
+                  <input type="text" id="inp-institucion" class="pebal-input readonly-input" value="PEBAL LA INMACULADA" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Código Modular del CETPRO:</label>
+                  <input type="text" id="inp-cod-modular" class="pebal-input readonly-input" value="643452" readonly>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label>Modalidad del Servicio:</label>
+                  <input type="text" id="inp-modalidad" class="pebal-input" value="Presencial">
+                </div>
+                <div class="form-group">
+                  <label>Periodo Académico:</label>
+                  <input type="text" id="inp-periodo" class="pebal-input" value="2026-II">
+                </div>
+                <div class="form-group">
+                  <label>Docente Responsable:</label>
+                  <input type="text" id="inp-docente" class="pebal-input readonly-input" readonly>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque 2: Campos Curriculares Maestros -->
+          <div class="form-card">
+            <div class="card-section-title">
+              <i data-lucide="compass"></i>
+              <span>2. Campos Curriculares Maestros</span>
+            </div>
+
+            <div class="form-group">
+              <label>Denominación del Programa de Formación Continua:</label>
+              <input type="text" id="inp-denominacion-prog" class="pebal-input" placeholder="Ej. Microsoft Excel">
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label>Sector Económico:</label>
+                <input type="text" id="inp-sector-economico" class="pebal-input" placeholder="Ej. Servicios">
+              </div>
+              <div class="form-group">
+                <label>Familia Productiva:</label>
+                <input type="text" id="inp-familia-productiva" class="pebal-input" placeholder="Ej. Computación e Informática">
+              </div>
+              <div class="form-group">
+                <label>Actividad Económica:</label>
+                <input type="text" id="inp-actividad-economica" class="pebal-input" placeholder="Ej. Actividades de servicios de información">
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label>Tipo de Programa:</label>
+                <select id="inp-tipo-programa" class="pebal-input">
+                  <option value="Programa de capacitación">Programa de capacitación</option>
+                  <option value="Programa de actualización">Programa de actualización</option>
+                  <option value="Módulo formativo">Módulo formativo</option>
+                  <option value="Taller de especialización">Taller de especialización</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nº Créditos Totales:</label>
+                <input type="number" id="inp-creditos-totales" class="pebal-input" min="1" max="50">
+              </div>
+              <div class="form-group">
+                <label>Nº Horas Totales:</label>
+                <input type="number" id="inp-horas-totales" class="pebal-input" min="10" max="1000">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Código del Programa de Estudios Vinculado CNOF <small>(Opcional, dejar en blanco si no aplica)</small>:</label>
+              <input type="text" id="inp-codigo-cnof" class="pebal-input" placeholder="Dejar en blanco si el programa no se encuentra en el CNOF">
+            </div>
+          </div>
+
+          <!-- Bloque 3: Competencias Específicas (UC1) -->
+          <div class="form-card">
+            <div class="card-section-title title-tech">
+              <i data-lucide="cpu"></i>
+              <span>3. Competencias Específicas (Unidad de Competencia)</span>
+            </div>
+
+            <div class="form-group">
+              <label>Unidad de Competencia N° 01 (UC1) - Descripción Técnica:</label>
+              <textarea id="inp-uc1" class="pebal-input pebal-textarea" rows="4" placeholder="Describa la Unidad de Competencia 1..."></textarea>
+            </div>
+
+            <div class="dynamic-subblock">
+              <div class="dynamic-subblock-header">
+                <label>Indicadores de Logro de la Competencia Técnica:</label>
+                <button type="button" id="btn-add-indicador-uc1" class="btn-add-item" title="Agregar un nuevo indicador técnico">
+                  <i data-lucide="plus-circle"></i>
+                  <span>Agregar Indicador</span>
+                </button>
+              </div>
+              
+              <div id="list-container-uc1" class="dynamic-items-list">
+                <!-- Rellenado dinámicamente -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque 4: Competencias para la Empleabilidad (UC2) -->
+          <div class="form-card">
+            <div class="card-section-title title-emp">
+              <i data-lucide="award"></i>
+              <span>4. Competencias para la Empleabilidad</span>
+            </div>
+
+            <div class="form-group">
+              <label>Competencia para la Empleabilidad (UC 2) - Descripción:</label>
+              <textarea id="inp-uc2" class="pebal-input pebal-textarea" rows="4" placeholder="Describa la Competencia para la Empleabilidad..."></textarea>
+            </div>
+
+            <div class="dynamic-subblock">
+              <div class="dynamic-subblock-header">
+                <label>Indicadores de Logro de Empleabilidad:</label>
+                <button type="button" id="btn-add-indicador-uc2" class="btn-add-item" title="Agregar un nuevo indicador de empleabilidad">
+                  <i data-lucide="plus-circle"></i>
+                  <span>Agregar Indicador</span>
+                </button>
+              </div>
+              
+              <div id="list-container-uc2" class="dynamic-items-list">
+                <!-- Rellenado dinámicamente -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón de Guardado Inferior -->
+          <div class="form-footer-action">
+            <button type="button" id="btn-save-master-bottom" class="btn-tool-save btn-block">
+              <i data-lucide="save"></i>
+              <span>Guardar Todos los Cambios Curriculares</span>
+            </button>
+          </div>
+
+        </form>
+      </aside>
+
+      <!-- =====================================================
+           COLUMNA DERECHA: VISTA PREVIA EN VIVO (HOJA A4 WYSIWYG)
+           ===================================================== -->
+      <section class="preview-pane" id="preview-panel">
+        <div class="preview-top-controls no-print">
+          <div class="preview-zoom-group">
+            <button type="button" id="btn-zoom-out" class="btn-zoom" title="Reducir zoom"><i data-lucide="minus"></i></button>
+            <span id="lbl-zoom-level">85%</span>
+            <button type="button" id="btn-zoom-in" class="btn-zoom" title="Aumentar zoom"><i data-lucide="plus"></i></button>
+            <button type="button" id="btn-zoom-reset" class="btn-zoom" title="Ajustar al 100%"><i data-lucide="maximize-2"></i></button>
+          </div>
+          <div class="preview-meta-info">
+            <span class="preview-scope-tag" id="preview-scope-badge">
+              <i data-lucide="file-spreadsheet"></i> Formato Oficial Anexo 2
+            </span>
+            <span class="preview-badge-status">
+              <i data-lucide="check-check"></i> Vista Previa en Vivo
+            </span>
+          </div>
+        </div>
+
+        <div class="preview-scroll-viewport">
+          <div class="a4-wrapper" id="a4-wrapper">
+            <!-- HOJA A4 OFICIAL -->
+            <div class="a4-sheet" id="a4-sheet-content">
+              
+              <!-- TÍTULOS OFICIALES -->
+              <div class="sheet-header">
+                <h1 class="sheet-title-main">ANEXO Nº 02</h1>
+                <h2 class="sheet-title-sub">PROGRAMA DE FORMACIÓN CONTINUA</h2>
+              </div>
+
+              <!-- TABLA 1: DATOS INSTITUCIONALES Y CURRICULARES (FORMATO OFICIAL REGLAMENTARIO) -->
+              <table class="tbl-general">
+                <colgroup>
+                  <col style="width: 10%;">
+                  <col style="width: 10%;">
+                  <col style="width: 10%;">
+                  <col style="width: 10%;">
+                  <col style="width: 10%;">
+                  <col style="width: 10%;">
+                  <col style="width: 10%;">
+                  <col style="width: 10%;">
+                  <col style="width: 10%;">
+                  <col style="width: 10%;">
+                </colgroup>
+                <tbody>
+                  <!-- Fila 1: Denominación y Código Modular -->
+                  <tr>
+                    <td colspan="2" class="cell-label">DENOMINACIÓN DE LA INSTITUCIÓN</td>
+                    <td colspan="2" class="cell-box" id="pv-institucion">PEBAL LA INMACULADA</td>
+                    <td colspan="2" class="cell-label cell-center">CÓDIGO MODULAR DEL CETPRO</td>
+                    <td colspan="2" class="cell-box" id="pv-cod-modular">643452</td>
+                    <td colspan="2" class="cell-spacer"></td>
+                  </tr>
+
+                  <!-- Separador -->
+                  <tr class="row-spacer"><td colspan="10"></td></tr>
+
+                  <!-- Fila 2: Sector, Familia Productiva y Actividad Económica -->
+                  <tr>
+                    <td colspan="2" class="cell-label">SECTOR ECONÓMICO</td>
+                    <td colspan="2" class="cell-box" id="pv-sector-economico">Servicios</td>
+                    <td colspan="1" class="cell-label cell-center">FAMILIA PRODUCTIVA</td>
+                    <td colspan="2" class="cell-box" id="pv-familia-productiva">Computación e Informática</td>
+                    <td colspan="1" class="cell-label cell-center">ACTIVIDAD ECONÓMICA</td>
+                    <td colspan="2" class="cell-box" id="pv-actividad-economica">Actividades de servicios de información</td>
+                  </tr>
+
+                  <!-- Separador -->
+                  <tr class="row-spacer"><td colspan="10"></td></tr>
+
+                  <!-- Fila 3: Denominación del Programa y Código CNOF -->
+                  <tr>
+                    <td colspan="2" class="cell-label">DENOMINACIÓN DEL PROGRAMA DE FORMACIÓN CONTINUA</td>
+                    <td colspan="4" class="cell-box" id="pv-denominacion-prog">Microsoft Excel</td>
+                    <td colspan="2" class="cell-label cell-center">CODIGO DEL PROGRAMA DE ESTUDIOS VINCULADO (según corresponda)</td>
+                    <td colspan="2" class="cell-box" id="pv-codigo-cnof"></td>
+                  </tr>
+
+                  <!-- Separador -->
+                  <tr class="row-spacer"><td colspan="10"></td></tr>
+
+                  <!-- Fila 4: Tipo de Programa, Créditos y Horas -->
+                  <tr>
+                    <td colspan="2" class="cell-label">TIPO DE PROGRAMA DE FORMACIÓN CONTINUA</td>
+                    <td colspan="3" class="cell-box" id="pv-tipo-programa">Programa de capacitación</td>
+                    <td colspan="1" class="cell-spacer"></td>
+                    <td colspan="1" class="cell-label cell-center">Nº CRÉDITOS</td>
+                    <td colspan="1" class="cell-box" id="pv-creditos-totales">9</td>
+                    <td colspan="1" class="cell-label cell-center">Nº HORAS</td>
+                    <td colspan="1" class="cell-box" id="pv-horas-totales">210</td>
+                  </tr>
+
+                  <!-- Separador -->
+                  <tr class="row-spacer"><td colspan="10"></td></tr>
+
+                  <!-- Fila 5: Modalidad del Servicio -->
+                  <tr>
+                    <td colspan="2" class="cell-label">MODALIDAD DEL SERVICIO</td>
+                    <td colspan="3" class="cell-box" id="pv-modalidad">Presencial</td>
+                    <td colspan="5" class="cell-spacer"></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- TABLA 2: COMPETENCIAS ESPECÍFICAS (UNIDAD DE COMPETENCIA) -->
+              <table class="official-table tbl-competencias" id="tbl-pv-uc1">
+                <thead>
+                  <tr class="row-header-dark">
+                    <th colspan="2" class="th-main-header">COMPETENCIAS ESPECÍFICAS (UNIDAD DE COMPETENCIA)</th>
+                  </tr>
+                  <tr class="row-sub-header">
+                    <th class="cell-w-35 th-sub-col">UNIDAD DE COMPETENCIA</th>
+                    <th class="cell-w-65 th-sub-col">INDICADORES DE LOGRO DE LA COMPETENCIA</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-pv-uc1">
+                  <!-- Rellenado dinámicamente con UC1 y sus filas de indicadores -->
+                </tbody>
+              </table>
+
+              <!-- TABLA 3: COMPETENCIAS PARA LA EMPLEABILIDAD -->
+              <table class="official-table tbl-competencias" id="tbl-pv-uc2">
+                <thead>
+                  <tr class="row-header-dark">
+                    <th colspan="2" class="th-main-header">COMPETENCIAS PARA LA EMPLEABILIDAD</th>
+                  </tr>
+                  <tr class="row-sub-header">
+                    <th class="cell-w-35 th-sub-col">COMPETENCIA</th>
+                    <th class="cell-w-65 th-sub-col">INDICADORES DE LOGRO DE LA COMPETENCIA</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-pv-uc2">
+                  <!-- Rellenado dinámicamente con UC2 y sus filas de indicadores -->
+                </tbody>
+              </table>
+
+              <!-- PAUTAS GENERALES MINISTERIALES (Pie de Hoja Oficial) -->
+              <div class="sheet-pautas-box">
+                <div class="pautas-title">Pautas Generales:</div>
+                <ol class="pautas-list">
+                  <li>En caso se desarrolle un módulo formativo, se debe describir la o las competencias específicas y de empleabilidad.</li>
+                  <li>Se describe los indicadores de logro de la o las competencia específicas y de la empleabilidad.</li>
+                  <li>En caso se desarrolle una unidad didáctica, se describe ya sea las competencias específicas o las de empleabilidad, según sea el caso.</li>
+                </ol>
+                <div class="pautas-note">
+                  * Se considera el código del programa de estudios del CNOF al cual está vinculado el programa de formación continua. En caso de que el programa no se encuentre en el CNOF dejarlo en blanco.
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- Componente Toast de Notificación -->
+  <div id="toast-notification" class="toast-container no-print hidden">
+    <div class="toast-card">
+      <i data-lucide="check-circle" class="toast-icon"></i>
+      <div class="toast-body">
+        <strong id="toast-title">Notificación</strong>
+        <span id="toast-msg">Mensaje del sistema</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conector Maestro Google Apps Script (Sincronización en la Nube y Offline) -->
+  <script src="../../../COMPARTIDO/GOOGLE_APPS_SCRIPT_CONECTOR.js"></script>
+
+  <!-- Script Principal del Módulo -->
+  <script src="script.js"></script>
+</body>
+</html>

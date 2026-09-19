@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Docente CETPRO | PEBAL La Inmaculada</title>
+  <link rel="icon" type="image/jpeg" href="../COMPARTIDO/mini logo.jpg">
+  
+  <!-- Tipografía Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Estilos Centrales Institucionales -->
+  <link rel="stylesheet" href="../COMPARTIDO/css/pebal-core.css">
+
+  <style>
+    :root {
+      --cetpro-primary: #0b3b60;
+      --cetpro-primary-dark: #07253d;
+      --cetpro-accent: #155d99;
+      --cetpro-blue-light: #e0f2fe;
+      --card-bg: #ffffff;
+      --badge-ready-bg: #ecfdf5;
+      --badge-ready-color: #065f46;
+      --badge-ready-border: #a7f3d0;
+      --badge-soon-bg: #fef3c7;
+      --badge-soon-color: #92400e;
+      --badge-soon-border: #fde68a;
+    }
+
+    body {
+      background: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Encabezado Principal */
+    .top-header, .main-header {
+      background: #07253d;
+      color: #ffffff;
+      padding: 0.9rem 2rem;
+      box-shadow: 0 4px 16px rgba(5, 25, 41, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .top-header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .brand-logo-wrap {
+      width: 52px;
+      height: 52px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.82rem;
+      color: #bae6fd;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .header-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-logout {
+      background: #dc2626;
+      border: 1px solid #b91c1c;
+      color: #ffffff;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-logout:hover {
+      background: #b91c1c;
+    }
+
+    /* Contenedor Principal */
+    .main-container {
+      max-width: 1040px;
+      margin: 1.75rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    /* Hero / Saludo al Docente */
+    .hero-banner {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--cetpro-primary), var(--cetpro-accent));
+    }
+
+    .hero-text h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-text p {
+      color: #64748b;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .hero-badges-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-chip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .badge-chip.online {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .badge-chip.online .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Grilla de Módulos (Cards) */
+    .modules-section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .module-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .module-card.active-module:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -6px rgba(11, 59, 96, 0.15), 0 0 0 2px rgba(15, 76, 125, 0.2);
+      border-color: #93c5fd;
+    }
+
+    .module-card.disabled-module {
+      background: #fafafa;
+      border-color: #e5e7eb;
+      cursor: not-allowed;
+      opacity: 0.88;
+    }
+
+    .card-top {
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+      gap: 0.75rem;
+    }
+
+    .icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .icon-asistencia {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .icon-anexos {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .icon-notas {
+      background: #f3e8ff;
+      color: #7e22ce;
+      border: 1px solid #e9d5ff;
+    }
+
+    .icon-recursos {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .status-badge.ready {
+      background: var(--badge-ready-bg);
+      color: var(--badge-ready-color);
+      border: 1px solid var(--badge-ready-border);
+    }
+
+    .status-badge.soon {
+      background: var(--badge-soon-bg);
+      color: var(--badge-soon-color);
+      border: 1px solid var(--badge-soon-border);
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.35rem;
+      line-height: 1.3;
+    }
+
+    .card-indicator {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #2563eb;
+      margin-bottom: 0.65rem;
+      display: inline-block;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      padding-top: 1.25rem;
+      border-top: 1px solid #f1f5f9;
+      margin-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0b3b60;
+      transition: gap 0.2s ease;
+    }
+
+    .module-card.active-module:hover .btn-action {
+      gap: 0.75rem;
+      color: #2563eb;
+    }
+
+    .btn-action.disabled {
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* Resumen de Talleres Asignados */
+    .summary-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .summary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .summary-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .course-chips-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .course-chip-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .course-chip-item:hover {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    .course-chip-item strong {
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+
+    .course-chip-item span {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    /* Pie de Página */
+    .page-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 1.25rem 2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      .top-header, .main-header {
+        padding: 0.9rem 1rem;
+      }
+      .main-container {
+        padding: 0 1rem;
+        margin: 1.25rem auto;
+      }
+      .hero-banner {
+        padding: 1.25rem;
+      }
+      .hero-text h2 {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado Institucional Superior -->
+  <header class="main-header top-header pebal-header-institucional">
+    <div class="top-header-inner">
+      <div class="brand-section">
+        <div class="brand-logo-wrap">
+          <img src="../COMPARTIDO/mini logo.jpg" alt="Logo PEBAL" onerror="this.src='../COMPARTIDO/logo pebal.jpg';">
+        </div>
+        <div class="brand-text">
+          <h1>CETPRO PEBAL LA INMACULADA</h1>
+          <p>Portal Docente de Educación Técnico-Productiva</p>
+        </div>
+      </div>
+
+      <div class="user-actions">
+        <div class="header-pill">
+          <span>Período:</span>
+          <strong>2026 - II</strong>
+        </div>
+
+        <div class="header-pill" id="userPill">
+          <span>Docente:</span>
+          <strong id="headerDocenteTag">Gerson Vilca Ayllon</strong>
+        </div>
+
+        <button id="btnCerrarSesion" class="btn-logout pebal-btn-logout" title="Cerrar la sesión de usuario y volver al login institucional">
+          Cerrar Sesión
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="main-container">
+
+    <!-- Banner de Bienvenida Personalizado -->
+    <section class="hero-banner">
+      <div class="hero-text">
+        <h2 id="welcomeGreeting">Bienvenido(a), Prof. Gerson Vilca Ayllon</h2>
+        <p>Accede a tus herramientas pedagógicas, control diario de asistencia y generación de anexos oficiales para la UGEL.</p>
+      </div>
+      <div class="hero-badges-group">
+        <div class="badge-chip online">
+          <span class="dot"></span>
+          <span>Sesión Activa</span>
+        </div>
+        <div class="badge-chip">
+          <span>🏛️ Especialidad:</span>
+          <strong id="docenteEspecialidadBadge">Computación e Informática</strong>
+        </div>
+        <div class="badge-chip">
+          <span>🆔 DNI:</span>
+          <strong id="docenteDniBadge">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Título de Sección de Módulos -->
+    <h3 class="modules-section-title">
+      <span>📦</span> Módulos del Portal Docente
+    </h3>
+
+    <!-- Grilla de Tarjetas Interactivas -->
+    <div class="cards-grid">
+
+      <!-- Tarjeta 1: Control de Asistencias (Activo) -->
+      <a href="./ASISTENCIA/index.html" class="module-card active-module" title="Ingresar al Control de Asistencias">
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="icon-box icon-asistencia">📝</div>
+            <span class="status-badge ready">Oficial / Activo</span>
+          </div>
+          <h4 class="card-title">Control de Asistencias</h4>
+          <span class="card-indicator">Toma diaria y reportes oficiales</span>
+          <p class="card-desc">
+            Registro diario de asistencias, tardanzas, faltas y feriados. Exportación de nóminas mensuales en formatos oficiales Excel (ExcelJS) y PDF.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="btn-action">Ingresar al Módulo →</span>
+        </div>
+      </a>
+
+      <!-- Tarjeta 2: Generación de Anexos (Activo) -->
+      <a href="./ANEXOS/index.html" class="module-card active-module" title="Ingresar a la Generación de Anexos">
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="icon-box icon-anexos">📋</div>
+            <span class="status-badge ready">Oficial / Activo</span>
+          </div>
+          <h4 class="card-title">Generación de Anexos</h4>
+          <span class="card-indicator">Programas de Formación Continua (Anexos 1 al 4)</span>
+          <p class="card-desc">
+            Formatos oficiales MINEDU: Ficha de Matrícula (Anexo 1), Programa Formativo (Anexo 2), Organización del Módulo (Anexo 3) y Unidades Didácticas (Anexo 4).
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="btn-action">Ingresar a Anexos →</span>
+        </div>
+      </a>
+
+      <!-- Tarjeta 3: Registro de Calificaciones (Próximamente - Fase 2) -->
+      <div class="module-card disabled-module">
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="icon-box icon-notas">📊</div>
+            <span class="status-badge soon">Próximamente</span>
+          </div>
+          <h4 class="card-title">Registro de Calificaciones</h4>
+          <span class="card-indicator" style="color: #92400e;">Evaluación modular y competencias</span>
+          <p class="card-desc">
+            Registro de notas por capacidades terminales, criterios de evaluación y emisión de actas de evaluación modular técnica (Fase 2).
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="btn-action disabled">En Desarrollo (Fase 2)</span>
+        </div>
+      </div>
+
+      <!-- Tarjeta 4: Documentos y Recursos (Próximamente) -->
+      <div class="module-card disabled-module">
+        <div class="card-top">
+          <div class="card-header-row">
+            <div class="icon-box icon-recursos">📁</div>
+            <span class="status-badge soon">Próximamente</span>
+          </div>
+          <h4 class="card-title">Documentos y Recursos</h4>
+          <span class="card-indicator" style="color: #475569;">Formatos pedagógicos y sílabos</span>
+          <p class="card-desc">
+            Acceso a la calendarización académica 2026-II, programaciones curriculares, formatos de sesión de aprendizaje y normativas técnicas.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="btn-action disabled">Próximamente</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Resumen de Talleres Asignados al Docente -->
+    <section class="summary-box">
+      <div class="summary-header">
+        <h3 id="summaryCoursesTitle">📚 Talleres y Cursos Asignados (Período 2026 - II)</h3>
+        <span style="font-size: 0.82rem; color: #64748b;">CETPRO La Inmaculada • Modalidad Presencial</span>
+      </div>
+      <div class="course-chips-container" id="courseChipsContainer">
+        <!-- Renderizado dinámico según el docente autenticado -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de Página Institucional -->
+  <footer class="page-footer">
+    <p>© 2026 CETPRO PEBAL LA INMACULADA — Sistema de Gestión y Portal Docente</p>
+  </footer>
+
+  <!-- Scripts de Conector Maestro, Autenticación, Catálogo de Docentes, Alumnos y Control de Sesión -->
+  <script src="../COMPARTIDO/GOOGLE_APPS_SCRIPT_CONECTOR.js"></script>
+  <script src="../COMPARTIDO/js/docentes_data.js"></script>
+  <script src="../COMPARTIDO/js/alumnos_data.js"></script>
+  <script src="../COMPARTIDO/js/auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Verificar y obtener la sesión del usuario logueado
+      let usuario = null;
+      try {
+        if (window.PEBAL_AUTH) {
+          usuario = window.PEBAL_AUTH.verificarSesion(
+            ['DOCENTE_CETPRO', 'SUPERADMIN', 'SECRETARIA', 'DIRECCION'],
+            '../index.html'
+          );
+          if (!usuario) return; // Redirige automáticamente al login
+        } else {
+          const raw = sessionStorage.getItem('pebal_usuario') || localStorage.getItem('pebal_usuario');
+          usuario = raw ? JSON.parse(raw) : null;
+        }
+      } catch (e) {
+        console.warn('Lectura alternativa de sesión:', e);
+        const rawStr = sessionStorage.getItem('pebal_usuario');
+        if (rawStr) usuario = { nombre: rawStr, dni: '' };
+      }
+
+      // 2. Localizar al docente en el catálogo oficial
+      let docente = null;
+      if (window.PEBAL_DOCENTES && usuario) {
+        docente = window.PEBAL_DOCENTES.findDocente(usuario.docenteKey || usuario.dni || usuario.nombre);
+      }
+      // Si es docente pero no tiene asignación específica, intentar por su especialidad o GERSON
+      if (!docente && window.PEBAL_DOCENTES && (!usuario || (usuario.rol !== 'SUPERADMIN' && usuario.rol !== 'SECRETARIA'))) {
+        docente = window.PEBAL_DOCENTES.findDocente(usuario ? (usuario.programa_curso || 'GERSON') : 'GERSON');
+      }
+
+      const fnTitle = (typeof window.toTitleCase === 'function') ? window.toTitleCase : (s => s);
+      const esSupervisor = usuario && (usuario.rol === 'SUPERADMIN' || usuario.rol === 'SECRETARIA');
+      const nombreDocente = fnTitle(docente ? docente.nombre : ((usuario && usuario.nombre) ? usuario.nombre : 'Gerson Vilca Ayllon'));
+      const dniDocente = docente ? docente.dni : ((usuario && usuario.dni) ? usuario.dni : '70000001');
+      const especialidadDocente = docente ? docente.especialidad : (esSupervisor ? 'Supervisión Institucional' : 'Computación e Informática');
+
+      // 3. Pintar en la interfaz
+      const welcomeElem = document.getElementById('welcomeGreeting');
+      if (welcomeElem) {
+        if (esSupervisor) {
+          welcomeElem.textContent = `Bienvenido(a), ${nombreDocente} (Supervisión General)`;
+        } else {
+          welcomeElem.textContent = `Bienvenido(a), Prof. ${nombreDocente}`;
+        }
+      }
+
+      const headerDocenteTag = document.getElementById('headerDocenteTag');
+      if (headerDocenteTag) {
+        headerDocenteTag.textContent = nombreDocente;
+      }
+
+      const dniBadge = document.getElementById('docenteDniBadge');
+      if (dniBadge) {
+        dniBadge.textContent = dniDocente;
+      }
+
+      const espBadge = document.getElementById('docenteEspecialidadBadge');
+      if (espBadge) {
+        espBadge.textContent = especialidadDocente;
+      }
+
+      // 4. Renderizar chips de cursos asignados
+      const container = document.getElementById('courseChipsContainer');
+      const titleElem = document.getElementById('summaryCoursesTitle');
+
+      function getCourseIcon(courseName, moduleName) {
+        const txt = `${courseName || ''} ${moduleName || ''}`.toLowerCase();
+        if (/excel|comput|ofimatica|software|web/.test(txt)) return '💻';
+        if (/panader|pastel|panet|torta|dulce/.test(txt)) return '🥐';
+        if (/peluquer|barber|cabello|corte y peinado|coloracion/.test(txt)) return '✂️';
+        if (/cocin|gastronom|culinari/.test(txt)) return '👨‍🍳';
+        if (/adulto mayor|enfermer|cuidado/.test(txt)) return '🩺';
+        if (/costur|acabados|prenda|confecc|vestido|textil/.test(txt)) return '🧵';
+        if (/mecanic|auto|moto/.test(txt)) return '🔧';
+        if (/electric|instalacion/.test(txt)) return '⚡';
+        if (/cajer|banc|mercantil|contab|finanz/.test(txt)) return '💼';
+        if (/audiovisual|video|foto/.test(txt)) return '🎬';
+        if (/manicur|pedicur|cejas|pestañ/.test(txt)) return '💅';
+        return '📚';
+      }
+
+      function renderChipsCursos() {
+        if (!container) return;
+        container.innerHTML = '';
+
+        if (docente && Array.isArray(docente.courses) && docente.courses.length > 0) {
+          docente.courses.forEach(c => {
+            let numAlumnos = 0;
+            if (window.PEBAL_ALUMNOS && typeof window.PEBAL_ALUMNOS.getAlumnosPorCurso === 'function') {
+              const alus = window.PEBAL_ALUMNOS.getAlumnosPorCurso(c.id);
+              numAlumnos = alus ? alus.length : 0;
+            } else if (Array.isArray(c.students)) {
+              numAlumnos = c.students.length;
+            }
+            const icon = getCourseIcon(c.name, c.module);
+            const chip = document.createElement('div');
+            chip.className = 'course-chip-item';
+            chip.innerHTML = `
+              <strong>${icon} ${c.name}</strong>
+              <span>📅 ${c.schedule}</span>
+              <span style="font-size: 0.78rem; color: #0284c7; font-weight: 600;">Módulo: ${c.module || c.program} • ${numAlumnos} alumnos matriculados</span>
+            `;
+            container.appendChild(chip);
+          });
+        } else if (esSupervisor && window.PEBAL_DOCENTES) {
+          const todosDocentes = window.PEBAL_DOCENTES.getAllDocentes();
+          const todosCursos = window.PEBAL_DOCENTES.getAllCourses();
+          const totalAlumnos = (window.PEBAL_ALUMNOS && typeof window.PEBAL_ALUMNOS.getAllAlumnos === 'function') 
+            ? window.PEBAL_ALUMNOS.getAllAlumnos().length 
+            : 366;
+          if (titleElem) {
+            titleElem.textContent = '📚 Resumen Institucional CETPRO (Período 2026 - II)';
+          }
+          const chip = document.createElement('div');
+          chip.className = 'course-chip-item';
+          chip.style.borderColor = '#93c5fd';
+          chip.style.background = '#f0f9ff';
+          chip.innerHTML = `
+            <strong>🏛️ Acceso Total Administrativo</strong>
+            <span>👥 ${todosDocentes.length} Docentes Activos • ${todosCursos.length} Cursos Oficiales</span>
+            <span style="font-size: 0.78rem; color: #0369a1; font-weight: 600;">Padrón: ${totalAlumnos} estudiantes distribuidos en todas las especialidades</span>
+          `;
+          container.appendChild(chip);
+        } else {
+          container.innerHTML = `<p style="color: #64748b; font-size: 0.9rem;">No se encontraron cursos asignados.</p>`;
+        }
+      }
+
+      // Render inicial inmediato
+      renderChipsCursos();
+
+      // ── PUENTE 1: Sincronización en segundo plano con Secretaría desde Google Sheets ──
+      function sincronizarPadronDocente() {
+        if (!window.PEBAL_CONECTOR || typeof window.PEBAL_CONECTOR.getMatriculas !== 'function') return;
+        if (!window.ALUMNOS_CATALOGO || !Array.isArray(window.ALUMNOS_CATALOGO)) return;
+
+        function resolverCursoId(cursoTxt, docenteTxt) {
+          if (!cursoTxt) return '';
+          const cNorm = String(cursoTxt || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+          const dNorm = String(docenteTxt || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+          if (window.PEBAL_DOCENTES && typeof window.PEBAL_DOCENTES.getAllCourses === 'function') {
+            const allCourses = window.PEBAL_DOCENTES.getAllCourses();
+            let mMatch = allCourses.find(c => c.id.toUpperCase() === cNorm);
+            if (mMatch) return mMatch.id;
+            mMatch = allCourses.find(c => {
+              const cTeacher = (c.teacher || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+              const cName = (c.name || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+              const docOk = !dNorm || cTeacher.includes(dNorm) || dNorm.includes(cTeacher);
+              const nameOk = cName.includes(cNorm) || cNorm.includes(cName);
+              return docOk && nameOk;
+            });
+            if (mMatch) return mMatch.id;
+          }
+          return cursoTxt;
+        }
+
+        window.PEBAL_CONECTOR.getMatriculas('2026-II').then(res => {
+          if (!res || res.status !== 'success' || !Array.isArray(res.students) || res.students.length === 0) return;
+          if (res.modoOffline) return;
+
+          let cambiosDetectados = 0;
+          const mapaDni = new Map();
+          const mapaId = new Map();
+          window.ALUMNOS_CATALOGO.forEach(a => {
+            if (a.dni) mapaDni.set(String(a.dni).trim(), a);
+            if (a.id) mapaId.set(String(a.id).trim(), a);
+          });
+
+          res.students.forEach(m => {
+            const dni = String(m.dni || m.DNI_ESTUDIANTE || '').trim();
+            const id = String(m.id || m.ID_MATRICULA || '').trim();
+            const nom = String(m.apellidosNombres || m.APELLIDOS_NOMBRES || `${m.apellidos || ''} ${m.nombres || ''}`).trim();
+            const cNom = String(m.curso || m.CURSO_PROGRAMA || '').trim();
+            const dNom = String(m.docente || m.DOCENTE || '').trim();
+            const cId = resolverCursoId(cNom, dNom);
+
+            const esCorrupto = (str) => !str || typeof str !== 'string' || str.includes('\ufffd') || str.includes('\uFFFD') || str.includes('');
+
+            let alu = null;
+            if (dni && mapaDni.has(dni)) alu = mapaDni.get(dni);
+            else if (id && mapaId.has(id)) alu = mapaId.get(id);
+
+            if (alu) {
+              let cambio = false;
+              if (nom && !esCorrupto(nom) && alu.apellidosNombres !== nom) { alu.apellidosNombres = nom; cambio = true; }
+              if (cId && alu.cursoId !== cId) { alu.cursoId = cId; cambio = true; }
+              if (cNom && !esCorrupto(cNom) && alu.cursoNombre !== cNom) { alu.cursoNombre = cNom; cambio = true; }
+              if (dNom && !esCorrupto(dNom) && alu.docenteNombre !== dNom) { alu.docenteNombre = dNom; cambio = true; }
+              if (cambio) cambiosDetectados++;
+            } else if (nom && !esCorrupto(nom)) {
+              const nuevo = {
+                id: id || ('SEC-' + (dni || Math.random().toString(36).substr(2, 6))),
+                dni: dni,
+                apellidosNombres: nom,
+                cursoId: cId || cNom,
+                cursoNombre: cNom,
+                docenteKey: '',
+                docenteNombre: dNom
+              };
+              window.ALUMNOS_CATALOGO.push(nuevo);
+              if (dni) mapaDni.set(dni, nuevo);
+              if (nuevo.id) mapaId.set(nuevo.id, nuevo);
+              cambiosDetectados++;
+            }
+          });
+
+          if (cambiosDetectados > 0) {
+            console.log(`✅ CETPRO Portal: ${cambiosDetectados} cambios sincronizados desde Secretaría.`);
+            renderChipsCursos();
+          }
+        }).catch(e => {
+          console.warn('Advertencia al sincronizar padrón en CETPRO:', e.message);
+        });
+      }
+
+      setTimeout(sincronizarPadronDocente, 1200);
+      // ─────────────────────────────────────────────────────────────────────────────────
+
+      // 5. Control de Cerrar Sesión
+      const btnCerrarSesion = document.getElementById('btnCerrarSesion');
+      if (btnCerrarSesion) {
+        btnCerrarSesion.addEventListener('click', () => {
+          if (confirm('¿Está seguro de que desea cerrar la sesión de docente?')) {
+            if (window.PEBAL_AUTH) {
+              window.PEBAL_AUTH.cerrarSesion('../index.html');
+            } else {
+              sessionStorage.removeItem('pebal_usuario');
+              localStorage.removeItem('pebal_usuario');
+              window.location.href = '../index.html';
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

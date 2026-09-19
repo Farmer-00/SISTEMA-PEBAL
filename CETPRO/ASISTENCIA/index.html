@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Asistencia | CETPRO PEBAL LA INMACULADA</title>
+  <link rel="stylesheet" href="../../COMPARTIDO/css/pebal-core.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/jpeg" href="../../COMPARTIDO/mini logo.jpg">
+</head>
+<body>
+
+  <!-- Encabezado Institucional -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="header-brand">
+        <img src="../../COMPARTIDO/mini logo.jpg" alt="Logo PEBAL" class="header-logo" id="headerLogoImg" onerror="this.src='../../COMPARTIDO/logo pebal.jpg';">
+        <div class="header-titles">
+          <h1>CETPRO PEBAL LA INMACULADA</h1>
+          <p>Sistema Oficial de Registro y Control de Asistencias</p>
+        </div>
+      </div>
+      <a href="../index.html" class="btn-volver-menu" title="Volver al Portal Docente CETPRO">
+        Volver al Menú CETPRO
+      </a>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Selector de Cursos / Horarios -->
+    <nav class="course-tabs-bar" id="courseTabs" aria-label="Selección de grupo">
+      <!-- Generado dinámicamente con app.js -->
+    </nav>
+
+    <!-- Tarjeta Principal de Operaciones -->
+    <section class="panel-card">
+      <header class="panel-header">
+        <div class="panel-title-area">
+          <div>
+            <h2 class="panel-title" id="activeCourseName">Cargando curso...</h2>
+            <p style="font-size: 0.8rem; color: var(--text-muted);" id="activeCourseSchedule"></p>
+          </div>
+        </div>
+        <div class="view-tabs" role="tablist">
+          <button class="view-tab active" data-view="attendance" role="tab">Tomar Asistencia</button>
+          <button class="view-tab" data-view="history" role="tab">Historial de Fechas</button>
+          <button class="view-tab" data-view="students" role="tab">Alumnos</button>
+        </div>
+      </header>
+
+      <div class="panel-body">
+
+        <!-- ================= VISTA 1: TOMAR ASISTENCIA ================= -->
+        <div id="viewAttendance">
+          <!-- Barra de Controles de Sesión -->
+          <div class="session-bar">
+            <div class="date-selection-box">
+              <label for="inputDate" class="date-label">
+                <span>📅</span> Fecha de Asistencia:
+              </label>
+              <input type="date" id="inputDate" class="input-date">
+              <button id="btnToday" class="btn btn-sm btn-outline" title="Cargar fecha de hoy">Hoy</button>
+            </div>
+            <div>
+              <span id="sessionStatus" class="session-status new">Nueva sesión</span>
+            </div>
+          </div>
+
+          <!-- Acciones Rápidas y Estadísticas en Vivo -->
+          <div class="actions-and-stats-bar">
+            <div class="quick-action-group">
+              <button id="btnMarkAll" class="btn btn-sm btn-outline" title="Marcar a todos como Asistió">
+                Marcar Todos
+              </button>
+              <button id="btnUnmarkAll" class="btn btn-sm btn-outline" title="Desmarcar a todos (Falta)">
+                Desmarcar Todos
+              </button>
+              <button id="btnInvert" class="btn btn-sm btn-outline" title="Invertir estado actual">
+                Invertir
+              </button>
+              <button id="btnToggleHoliday" class="btn btn-sm btn-outline" title="Declarar esta sesión como FERIADO (según Calendarización)">
+                Declarar Feriado
+              </button>
+            </div>
+
+            <div class="stats-container">
+              <div class="stat-pill stat-total" id="statTotal">Total: 0</div>
+              <div class="stat-pill stat-present" id="statPresent">Asistieron: 0 (0%)</div>
+              <div class="stat-pill stat-absent" id="statAbsent">Faltas: 0 (0%)</div>
+            </div>
+          </div>
+
+          <!-- Banner de Aviso de Feriado Oficial -->
+          <div id="holidayBanner" style="display: none; padding: 0.75rem 1rem; margin-bottom: 1rem; background-color: #fef3c7; border: 1.5px solid #fde68a; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; color: #92400e;">
+            <!-- Contenido dinámico desde app.js -->
+          </div>
+
+          <!-- Tabla de Registro de Asistencia -->
+          <div class="table-responsive">
+            <table class="attendance-table" id="attendanceTable">
+              <thead>
+                <tr>
+                  <th class="col-num">N°</th>
+                  <th class="col-name">Apellidos y Nombres</th>
+                  <th class="col-status">Estado</th>
+                  <th class="col-toggle">Asistencia</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <!-- Se llena con app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Barra Inferior de Guardado y Reportes -->
+          <div class="bottom-bar">
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button id="btnExportExcel" class="btn btn-excel" title="Generar archivo Excel oficial con hojas por mes">
+                Generar Reporte Excel
+              </button>
+              <button id="btnExportPdf" class="btn btn-pdf" title="Generar archivo PDF oficial por mes">
+                Generar Reporte PDF
+              </button>
+              <button id="btnExportAllExcel" class="btn btn-outline" title="Descargar reportes Excel de todos los cursos asignados">
+                Descargar Todos (Excel)
+              </button>
+              <button id="btnExportAllPdf" class="btn btn-outline" title="Descargar reportes PDF de todos los cursos asignados">
+                Descargar Todos (PDF)
+              </button>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button id="btnSave" class="btn btn-success" style="font-size: 1rem; padding: 0.65rem 1.5rem;">
+                Guardar Asistencia
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= VISTA 2: HISTORIAL DE SESIONES ================= -->
+        <div id="viewHistory" style="display: none;">
+          <div style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+              Lista de todas las fechas registradas para este curso. Puedes hacer clic en <strong>Modificar</strong> para cargar y editar cualquier fecha anterior.
+            </p>
+          </div>
+          <div class="table-responsive">
+            <table class="attendance-table history-table">
+              <thead>
+                <tr>
+                  <th style="width: 60px; text-align: center;">Sesión</th>
+                  <th>Fecha Registrada</th>
+                  <th>Resumen de Asistencias</th>
+                  <th>% Asistencia</th>
+                  <th style="text-align: right;">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <!-- Se llena dinámicamente -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= VISTA 3: GESTIONAR ALUMNOS ================= -->
+        <div id="viewStudents" style="display: none;">
+          <div style="margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+              Resumen en vivo de asistencias y faltas por estudiante en este curso.
+            </p>
+            <div style="display: none; gap: 0.5rem;">
+              <button id="btnAddStudent" class="btn btn-sm btn-primary">Agregar Alumno</button>
+              <button id="btnResetData" class="btn btn-sm btn-outline" title="Restablecer a la lista original de matriculados">Restablecer Oficial</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="attendance-table">
+              <thead>
+                <tr>
+                  <th style="width: 60px; text-align: center;">N°</th>
+                  <th>Apellidos y Nombres</th>
+                  <th style="text-align: center; width: 110px;">Asistencias</th>
+                  <th style="text-align: center; width: 110px;">Faltas</th>
+                  <th style="text-align: center; width: 100px;">% Asistencia</th>
+                </tr>
+              </thead>
+              <tbody id="manageStudentsTableBody">
+                <!-- Se llena dinámicamente -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Sección de Seguridad y Respaldo -->
+    <section class="panel-card" style="padding: 1.25rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--primary);">Copia de Seguridad de Datos</h4>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">
+            Tus asistencias se guardan automáticamente en tu navegador. Puedes descargar una copia de seguridad o transferir tus datos a otra computadora.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button id="btnBackup" class="btn btn-sm btn-outline">Descargar Copia (JSON)</button>
+          <label class="btn btn-sm btn-outline" style="cursor: pointer; margin: 0;">
+            Restaurar Copia
+            <input type="file" id="inputRestore" accept=".json" style="display: none;">
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal para Agregar/Editar Alumno -->
+  <div id="studentModal" class="modal-backdrop" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Alumno</h3>
+        <button id="btnCloseModal" class="modal-close">&times;</button>
+      </div>
+      <form id="studentForm">
+        <div class="modal-body">
+          <input type="hidden" id="modalStudentId">
+          <div class="form-group">
+            <label for="modalStudentName">Apellidos y Nombres:</label>
+            <input type="text" id="modalStudentName" class="form-control" placeholder="Ej: Pérez Álvarez Carlos Juan" required autofocus>
+            <small style="color: var(--text-muted); font-size: 0.8rem; margin-top: 5px; display: block;">Las primeras letras de los nombres y apellidos se guardarán automáticamente con Mayúscula.</small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelStudentModal" class="btn btn-outline">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Alumno</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contenedor de Alertas Flotantes (Toasts) -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Librerías Institucionales Centrales -->
+  <script src="../../COMPARTIDO/libs/exceljs.min.js"></script>
+  <script src="../../COMPARTIDO/libs/jspdf.umd.min.js"></script>
+  <script src="../../COMPARTIDO/libs/jspdf.plugin.autotable.min.js"></script>
+  <script src="../../COMPARTIDO/js/auth.js"></script>
+  <script>
+    (function() {
+      if (window.PEBAL_AUTH) {
+        window.PEBAL_AUTH.verificarSesion(
+          ['DOCENTE_CETPRO', 'SUPERADMIN', 'SECRETARIA', 'DIRECCION'],
+          '../../index.html'
+        );
+      }
+    })();
+  </script>
+  <script src="js/logo_data.js"></script>
+  <script src="js/template_base64.js"></script>
+  <script src="../../COMPARTIDO/js/docentes_data.js"></script>
+  <script src="../../COMPARTIDO/js/alumnos_data.js"></script>
+  <script src="js/initial_data.js"></script>
+  <script src="js/excel_export.js"></script>
+  <script src="js/pdf_export.js"></script>
+  <script src="../../COMPARTIDO/GOOGLE_APPS_SCRIPT_CONECTOR.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

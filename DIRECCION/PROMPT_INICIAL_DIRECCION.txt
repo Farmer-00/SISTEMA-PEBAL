@@ -1,0 +1,62 @@
+========================================================================================
+SISTEMA INTEGRADO PEBAL 2026 - PROMPT PARA CONVERSACIÓN DIRECCIÓN
+========================================================================================
+Ruta destino del archivo:
+G:\Mi unidad\APLICACIONES\PEBAL\SISTEMA PEBAL\DIRECCION\index.html
+========================================================================================
+
+Actúa como Desarrollador Frontend Senior y Arquitecto de Software para el proyecto "SISTEMA PEBAL 2026".
+
+🎯 OBJETIVO PRINCIPAL:
+Construir desde cero el Módulo Oficial de Dirección General ("DIRECCION/index.html") centrado en la Supervisión Académica, Fiscalización del Anexo 1 y Auditoría en Vivo de Asistencias.
+
+📁 RUTA DE TRABAJO EXCLUSIVA:
+"G:\Mi unidad\APLICACIONES\PEBAL\SISTEMA PEBAL\DIRECCION\index.html"
+
+🔗 DEPENDENCIAS INSTITUCIONALES (SOLO LECTURA):
+- Estilos base: "../COMPARTIDO/css/pebal-core.css"
+- Seguridad y Sesión: "../COMPARTIDO/js/auth.js" (Proteger vista con verificarSesion(['DIRECCION', 'SUPERADMIN'], '../index.html'))
+- Datos Maestros:
+  * Docentes: "../COMPARTIDO/js/docentes_data.js" (window.PEBAL_DOCENTES / DOCENTES_CATALOGO con los 16 docentes oficiales).
+  * Alumnos: "../COMPARTIDO/js/alumnos_data.js" (window.PEBAL_ALUMNOS con los 366 estudiantes reales).
+  * Estado Anexo 1: localStorage.getItem('pebal_anexo1_courses_v4') (donde los cursos tienen status === 'ready').
+  * Asistencias de Docentes: localStorage particionado por docente ('pebal_attendance_' + DOCENTE_KEY) y conector nube si aplica.
+
+📋 ESTRUCTURA Y FUNCIONALIDADES DEL MÓDULO (3 PILARES):
+
+1. PILAR 1: ESTADO DE CUMPLIMIENTO DEL ANEXO 1 (UGEL 01)
+   - Diseña un panel que liste a los 16 docentes de CETPRO.
+   - Para cada docente, muestra:
+     * Nombre completo y especialidad.
+     * Cuántos cursos tiene a su cargo.
+     * De cuántos cursos ya completó los datos y UDs para imprimir (status === 'ready').
+     * Insignia de estado:
+       - Verde: "Completado" (ej: 2 de 2 cursos listos).
+       - Ámbar: "En proceso" (ej: 1 de 2 cursos listos).
+       - Rojo/Gris: "Pendiente" (ej: 0 de 2 cursos listos).
+
+2. PILAR 2: MATRIZ DE DOCENTES Y ALUMNOS MATRICULADOS
+   - Tabla clara y ejecutiva ordenada estrictamente en ORDEN ALFABÉTICO (A - Z) por los apellidos y nombres de los 16 docentes.
+   - Columnas de la tabla:
+     * Columna 1: Docente (Apellidos y Nombres ordenados alfabéticamente).
+     * Columna 2: Cursos y Horarios que dicta.
+     * Columna 3: Cantidad de Alumnos Matriculados en cada curso (obtenidos desde window.PEBAL_ALUMNOS.getAlumnosPorCurso(course.id)).
+     * Columna 4: Total consolidado de alumnos por docente.
+
+3. PILAR 3: CENTRO DE AUDITORÍA Y SUPERVISIÓN DE ASISTENCIAS
+   - Al ingresar a esta sección:
+     a) Un selector desplegable con los 16 docentes oficiales.
+     b) Al seleccionar un docente, se llena automáticamente un segundo selector con los cursos correspondientes a ese profesor.
+     c) Un botón principal destacado llamado: "Supervisar".
+   - Al hacer clic en "Supervisar", se cargan los datos de asistencia del curso y se habilitan 2 sub-pestañas:
+     * Sub-pestaña A ("Reporte de Alumnos"):
+       - Tabla con: N°, Apellidos y Nombres, Total Asistencias (badge verde), Total Faltas (badge rojo) y % Asistencia de cada estudiante del curso.
+     * Sub-pestaña B ("Historial por Fechas"):
+       - Lista o selector con todas las fechas en que el docente tomó asistencia en ese curso.
+       - Al hacer clic o seleccionar una fecha específica, se despliega la nómina mostrando exactamente quién asistió (Presente) y quién no (Falta) en esa clase en particular (respetando feriados si hubieran).
+
+4. DISEÑO Y NAVEGACIÓN INSTITUCIONAL:
+   - Encabezado institucional con logo PEBAL, título "SISTEMA INTEGRADO PEBAL - DIRECCIÓN GENERAL" y botón a la derecha para "Cerrar Sesión" o volver al portal de acceso central.
+   - Diseño responsivo, elegante y profesional basado en los colores azul marino y neutros de "pebal-core.css".
+
+Por favor, crea el archivo "DIRECCION/index.html" integrando estos 3 pilares con código limpio, modular y completamente funcional.

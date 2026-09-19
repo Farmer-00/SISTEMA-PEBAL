@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mantenimiento - Purga Ciclo Anterior - PEBAL 2026</title>
+  <link rel="icon" type="image/jpeg" href="../COMPARTIDO/mini logo.jpg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); display: flex; align-items: center; justify-content: center; padding: 20px; color: #1e293b; }
+    .card { width: 100%; max-width: 560px; background: #fff; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.45); overflow: hidden; }
+    .card-header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1e3a8a 100%); color: #fff; padding: 28px 32px 20px; text-align: center; }
+    .card-header img { height: 52px; margin-bottom: 12px; }
+    .card-header h1 { font-size: 17px; font-weight: 700; }
+    .card-header p { font-size: 12px; opacity: .75; margin-top: 4px; }
+    .card-body { padding: 28px 32px; }
+    .warning-box { background: #fffbeb; border: 1.5px solid #fde68a; border-left: 5px solid #f59e0b; border-radius: 8px; padding: 14px 16px; margin-bottom: 22px; }
+    .warning-box h3 { font-size: 13px; font-weight: 700; color: #92400e; margin-bottom: 6px; }
+    .warning-box li { font-size: 12.5px; color: #78350f; line-height: 1.7; margin-left: 16px; }
+    .scope-list { margin-bottom: 22px; }
+    .scope-list h3 { font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 10px; }
+    .scope-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+    .scope-item.danger { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .scope-item.safe { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-left: auto; }
+    .scope-item.danger .badge { background: #dc2626; color: #fff; }
+    .scope-item.safe .badge { background: #16a34a; color: #fff; }
+    .btn-purge { width: 100%; padding: 14px; background: #991b1b; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-purge:hover:not(:disabled) { background: #7f1d1d; }
+    .btn-purge:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-back { width: 100%; margin-top: 10px; padding: 11px; background: transparent; color: #64748b; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .result-box { display: none; margin-top: 20px; border-radius: 8px; overflow: hidden; }
+    .result-box.success { border: 1.5px solid #bbf7d0; }
+    .result-box.error { border: 1.5px solid #fecaca; }
+    .result-header { padding: 12px 16px; font-size: 13px; font-weight: 700; }
+    .result-box.success .result-header { background: #f0fdf4; color: #166534; }
+    .result-box.error .result-header { background: #fef2f2; color: #991b1b; }
+    .result-detail { background: #f8fafc; padding: 14px 16px; }
+    .result-detail pre { background: #0f172a; color: #7dd3fc; border-radius: 6px; padding: 12px; font-size: 11.5px; overflow-x: auto; margin-top: 8px; white-space: pre-wrap; }
+    .spinner { width: 16px; height: 16px; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <img src="../COMPARTIDO/mini logo.jpg" alt="Logo PEBAL" onerror="this.style.display='none'">
+      <h1>PEBAL - Mantenimiento de Base de Datos</h1>
+      <p>Purga del Ciclo Anterior - Preparacion para 2026-II</p>
+    </div>
+    <div class="card-body">
+      <div class="warning-box">
+        <h3>ATENCION ANTES DE CONTINUAR</h3>
+        <ul>
+          <li>Esta operacion borra permanentemente todos los registros de alumnos del ciclo anterior en Google Sheets.</li>
+          <li>Se eliminaran los datos de MATRICULAS, ASISTENCIAS y CAJA (filas desde la 2 en adelante).</li>
+          <li>Los encabezados (Fila 1) de cada hoja quedan intactos.</li>
+          <li>La tabla USUARIOS NO se modifica bajo ninguna circunstancia.</li>
+        </ul>
+      </div>
+      <div class="scope-list">
+        <h3>Alcance de la operacion:</h3>
+        <div class="scope-item danger">MATRICULAS - datos de alumnos <span class="badge">SE LIMPIA</span></div>
+        <div class="scope-item danger">ASISTENCIAS - historial de asistencias <span class="badge">SE LIMPIA</span></div>
+        <div class="scope-item danger">CAJA - movimientos del ciclo anterior <span class="badge">SE LIMPIA</span></div>
+        <div class="scope-item danger">Cola offline local (pebal_offline_queue) <span class="badge">SE LIMPIA</span></div>
+        <div class="scope-item safe">USUARIOS - cuentas, contrasenas y roles <span class="badge">INTOCABLE</span></div>
+      </div>
+      <button class="btn-purge" id="btnPurge" onclick="ejecutarPurga()">
+        <span id="btnPurgeText">Ejecutar Purga de Datos del Ciclo Anterior</span>
+      </button>
+      <button class="btn-back" onclick="history.back()">Volver sin hacer cambios</button>
+      <div class="result-box" id="resultBox">
+        <div class="result-header" id="resultHeader"></div>
+        <div class="result-detail" id="resultDetail"></div>
+      </div>
+    </div>
+  <script src="./GOOGLE_APPS_SCRIPT_CONECTOR.js"></script>
+  <script>
+    async function ejecutarPurga() {
+      var btn = document.getElementById('btnPurge');
+      var resultBox = document.getElementById('resultBox');
+      var resultHeader = document.getElementById('resultHeader');
+      var resultDetail = document.getElementById('resultDetail');
+      if (!confirm('PRIMERA CONFIRMACION\n\nEsta a punto de eliminar TODOS los registros del ciclo anterior.\n\nDesea continuar?')) return;
+      if (!confirm('SEGUNDA CONFIRMACION\n\nEsta accion NO se puede deshacer.\n\nSe purgaran: MATRICULAS, ASISTENCIAS, CAJA y cola offline local.\nLa tabla USUARIOS permanecera 100% intacta.\n\nConfirma?')) return;
+      btn.disabled = true;
+      btn.innerHTML = '<div class="spinner"></div><span>Ejecutando purga en Google Sheets...</span>';
+      resultBox.style.display = 'none';
+      try {
+        if (!window.PEBAL_CONECTOR || typeof window.PEBAL_CONECTOR.purgarDatosAlumnos !== 'function') {
+          throw new Error('El conector PEBAL_CONECTOR no esta disponible o no tiene el metodo purgarDatosAlumnos. Verifique que el Apps Script fue re-desplegado.');
+        }
+        var resultado = await window.PEBAL_CONECTOR.purgarDatosAlumnos();
+        var nube = resultado.nube || {};
+        var exitoNube = nube.status === 'success';
+        var exitoLocal = resultado.local && resultado.local.ok;
+        resultBox.className = 'result-box ' + (exitoNube ? 'success' : 'error');
+        resultHeader.textContent = exitoNube ? 'Purga completada exitosamente' : 'Error en la purga de Google Sheets';
+        var detalle = '';
+        detalle += 'Cola offline local: ' + (exitoLocal ? 'LIMPIADA' : 'Error - ' + (resultado.local ? resultado.local.error : 'N/A')) + '\n';
+        if (exitoNube && nube.informe) {
+          detalle += '\nResultados en Google Sheets:\n';
+          nube.informe.forEach(function(item) {
+            detalle += item.hoja + ': ' + item.estado;
+            if (item.filasBorradas !== undefined) detalle += ' (' + item.filasBorradas + ' filas eliminadas)';
+            detalle += '\n';
+          });
+          if (nube.verificacion) {
+            detalle += '\nVerificacion de seguridad:\n  ' + nube.verificacion.USUARIOS + '\n  Timestamp: ' + nube.verificacion.timestamp;
+          }
+        } else if (!exitoNube) {
+          detalle += '\nError Google Sheets: ' + (nube.message || JSON.stringify(nube));
+        }
+        resultDetail.innerHTML = '<strong>Informe:</strong><pre>' + detalle + '</pre>';
+        resultBox.style.display = 'block';
+        btn.disabled = exitoNube;
+        btn.innerHTML = '<span>' + (exitoNube ? 'Purga Completada' : 'Reintentar') + '</span>';
+        if (exitoNube) btn.style.background = '#166534';
+      } catch (err) {
+        resultBox.className = 'result-box error';
+        resultHeader.textContent = 'Error inesperado';
+        resultDetail.innerHTML = '<strong>Error:</strong><pre>' + err.message + '</pre><p style="font-size:12px;color:#64748b;margin-top:8px">Verifique que tiene internet y que el WebApp de Google Apps Script esta publicado y activo.</p>';
+        resultBox.style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = '<span>Reintentar Purga</span>';
+      }
+    }
+  </script>
+</body>
+</html>

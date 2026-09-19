@@ -1,0 +1,1762 @@
+/**
+ * =========================================================================================
+ * SISTEMA PEBAL 2026 - MÓDULO OFICIAL ANEXO N° 03: ORGANIZACIÓN DEL MÓDULO
+ * Archivo: style.css
+ * Ubicación: CETPRO/ANEXOS/ANEXO 3/style.css
+ * =========================================================================================
+ * Estilos del Hub de Cursos, Editor Split-Screen y Hoja A4 Horizontal Oficial (MINEDU Landscape)
+ * =========================================================================================
+ */
+
+/* --- RESET Y VARIABLES INSTITUCIONALES --- */
+:root {
+  --cetpro-navy: #07253d;
+  --cetpro-blue: #0b3b60;
+  --cetpro-interactive: #155d99;
+  --cetpro-accent: #2563eb;
+  --cetpro-gold: #d97706;
+  --pane-border: #e2e8f0;
+  --card-bg: #ffffff;
+  --viewer-bg: #334155;
+  --table-gray-header: #d8d8d8;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f8fafc;
+  font-family: var(--pebal-font, 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================================
+   1. ENCABEZADO INSTITUCIONAL OFICIAL (#07253d)
+   ========================================================================= */
+.official-top-bar {
+  background: #07253d !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 4px 16px rgba(5, 25, 41, 0.25) !important;
+  padding: 0.75rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.top-bar-inner {
+  max-width: 1560px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.btn-back-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-back-nav:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateX(-2px);
+}
+
+.btn-back-nav i {
+  width: 15px;
+  height: 15px;
+}
+
+.brand-logo-box {
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.brand-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-headings .brand-badge-mini {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: #93c5fd !important;
+  margin-bottom: 2px;
+}
+
+.brand-headings .brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+  line-height: 1.2;
+  color: #ffffff !important;
+}
+
+.brand-headings .brand-subtitle {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.82) !important;
+  margin: 2px 0 0 0;
+  font-weight: 500;
+}
+
+.top-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.docente-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.docente-pill i {
+  width: 15px;
+  height: 15px;
+  color: #38bdf8;
+}
+
+.select-docente-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lbl-docente-switch {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+}
+
+.docente-dropdown {
+  background: #0f3759;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.38rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.docente-dropdown:hover,
+.docente-dropdown:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
+}
+
+/* =========================================================================
+   2. PASO 1: HUB SELECTOR DE CURSOS
+   ========================================================================= */
+.hub-container {
+  max-width: 1300px;
+  margin: 1.75rem auto 3rem auto;
+  padding: 0 1.5rem;
+  flex: 1;
+  width: 100%;
+}
+
+.hub-hero {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+@media (max-width: 900px) {
+  .hub-hero {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.hero-tag i {
+  width: 14px;
+  height: 14px;
+}
+
+.hub-hero-content h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.4rem 0;
+  letter-spacing: -0.02em;
+}
+
+.hub-hero-content p {
+  font-size: 0.92rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hub-meta-box {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meta-value {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-top: 1px;
+}
+
+.courses-grid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.courses-grid-header h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.courses-grid-header h3 i {
+  width: 20px;
+  height: 20px;
+  color: #2563eb;
+}
+
+.legend-note {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.course-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 14px 28px -6px rgba(11, 59, 96, 0.12), 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.course-icon-badge {
+  width: 42px;
+  height: 42px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0284c7;
+}
+
+.course-icon-badge i {
+  width: 22px;
+  height: 22px;
+}
+
+.status-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status-badge.completado {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.status-badge.vinculado {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.status-badge.pendiente {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.course-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.35rem 0;
+  line-height: 1.3;
+}
+
+.course-schedule-tag {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.course-schedule-tag i {
+  width: 14px;
+  height: 14px;
+}
+
+.course-stats-table {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-box .stat-num {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.stat-box .stat-label {
+  font-size: 0.7rem;
+  color: #64748b;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.card-bottom-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1rem;
+}
+
+.last-saved-hint {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.btn-card-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #0b3b60;
+  color: #ffffff;
+  border: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-card-edit:hover {
+  background: #155d99;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(11, 59, 96, 0.25);
+}
+
+.btn-card-edit i {
+  width: 16px;
+  height: 16px;
+}
+
+/* =========================================================================
+   3. PANTALLA SPLIT-SCREEN (EDITOR + VISTA PREVIA A4 LANDSCAPE)
+   ========================================================================= */
+.editor-section {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 72px);
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+/* Toolbar Superior del Editor */
+.editor-toolbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.65rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  z-index: 50;
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.btn-tool-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-tool-secondary:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.btn-tool-secondary.active {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+.btn-tool-secondary.active:hover {
+  background: #bae6fd;
+  color: #0284c7;
+}
+
+.course-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.dot-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0284c7;
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.btn-tool-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.48rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-tool-ghost:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.btn-tool-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #16a34a;
+  border: 1px solid #15803d;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.2);
+}
+
+.btn-tool-save:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+}
+
+.btn-tool-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #2563eb;
+  border: 1px solid #1d4ed8;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.5rem 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+.btn-tool-download:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.btn-tool-download:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-tool-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #0b3b60;
+  border: 1px solid #07253d;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(11, 59, 96, 0.2);
+}
+
+.btn-tool-print:hover {
+  background: #07253d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(11, 59, 96, 0.3);
+}
+
+.btn-tool-print i,
+.btn-tool-save i,
+.btn-tool-download i,
+.btn-tool-ghost i,
+.btn-tool-secondary i {
+  width: 16px;
+  height: 16px;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 1. Proporción exacta 50% / 50% en modo dividido */
+.split-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  overflow: hidden;
+  height: 100%;
+  transition: grid-template-columns 0.25s ease;
+}
+
+/* 2. Aprovechamiento total del espacio en pantalla cuando se oculta la vista previa */
+.split-container.preview-collapsed {
+  grid-template-columns: 1fr !important;
+}
+
+.split-container.preview-collapsed .preview-pane {
+  display: none !important;
+}
+
+.split-container.preview-collapsed .editor-pane {
+  border-right: none;
+  width: 100% !important;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 3.5rem;
+}
+
+.split-container.preview-collapsed .form-card {
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.split-container.preview-collapsed .form-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.split-container.preview-collapsed .form-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+/* 3. Modo responsivo en pantallas menores a 1024px */
+@media (max-width: 1024px) {
+  .split-container {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+}
+
+/* =========================================================================
+   PANEL IZQUIERDO: FORMULARIO REACTIVO
+   ========================================================================= */
+.editor-pane {
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.pane-header {
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  background: #fafafa;
+}
+
+.pane-title-group h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.25rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pane-title-group h3 i {
+  width: 18px;
+  height: 18px;
+  color: #2563eb;
+}
+
+.pane-title-group p {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.editor-form {
+  padding: 1.25rem 1.5rem 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Tarjetas dentro del Formulario */
+.form-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.card-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+.card-section-title i {
+  width: 17px;
+  height: 17px;
+  color: #2563eb;
+}
+
+.card-section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.section-desc {
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.4;
+  margin: 0 0 1rem 0;
+}
+
+/* Acordeón de Datos Heredados */
+.form-accordion .accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  padding: 0.25rem 0;
+}
+
+.acc-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.acc-title i {
+  width: 16px;
+  height: 16px;
+  color: #0284c7;
+}
+
+.acc-badge {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  margin-left: auto;
+  margin-right: 0.5rem;
+}
+
+.acc-chevron {
+  width: 16px;
+  height: 16px;
+  color: #94a3b8;
+  transition: transform 0.2s ease;
+}
+
+.form-accordion.collapsed .acc-chevron {
+  transform: rotate(-90deg);
+}
+
+.form-accordion.collapsed .accordion-body {
+  display: none;
+}
+
+.accordion-body {
+  padding-top: 1rem;
+  border-top: 1px dashed #e2e8f0;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Campos de Formulario */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-field:last-child {
+  margin-bottom: 0;
+}
+
+.form-field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.required-star {
+  color: #ef4444;
+}
+
+.form-field input[type="text"],
+.form-field input[type="number"],
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  color: #1e293b;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  background: #ffffff;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.inp-primary {
+  border-color: #93c5fd !important;
+  background: #f8fafc !important;
+  font-weight: 600;
+}
+
+.inp-readonly {
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+  cursor: default;
+}
+
+.field-hint {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.btn-action-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-action-sm:hover {
+  background: #dbeafe;
+}
+
+.btn-action-sm i {
+  width: 14px;
+  height: 14px;
+}
+
+/* =========================================================================
+   ESTRUCTURA DE CAPACIDADES E INDICADORES DINÁMICOS
+   ========================================================================= */
+.capacidades-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.capacidad-item-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  position: relative;
+}
+
+.capacidad-item-box.empleabilidad {
+  border-left: 4px solid #0284c7;
+}
+
+.capacidad-item-box.tecnica {
+  border-left: 4px solid #2563eb;
+}
+
+.capacidad-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cap-badge-num {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0b3b60;
+  text-transform: uppercase;
+}
+
+.btn-del-cap {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: all 0.2s;
+}
+
+.btn-del-cap:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.btn-del-cap i {
+  width: 14px;
+  height: 14px;
+}
+
+/* Indicadores dentro de la capacidad */
+.indicadores-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-left: 0.5rem;
+  border-left: 2px solid #e2e8f0;
+  margin-top: 0.25rem;
+}
+
+.indicador-row-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.indicador-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ind-badge-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.btn-del-ind {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.2rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.btn-del-ind:hover {
+  color: #ef4444;
+  background: #fee2e2;
+}
+
+.btn-del-ind i {
+  width: 14px;
+  height: 14px;
+}
+
+.cred-horas-calc-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  align-items: flex-end;
+  background: #f1f5f9;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+}
+
+.calc-stat-pill {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+.calc-stat-pill strong {
+  font-size: 0.85rem;
+  color: #0f172a;
+}
+
+/* EFSRT Box */
+.efsrt-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.efsrt-box:last-child {
+  margin-bottom: 0;
+}
+
+.efsrt-box-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+
+.efsrt-box-title i {
+  width: 16px;
+  height: 16px;
+  color: #0284c7;
+}
+
+.form-footer-action {
+  margin-top: 0.5rem;
+}
+
+.btn-block {
+  width: 100%;
+  justify-content: center;
+  padding: 0.75rem;
+  font-size: 0.92rem;
+}
+
+/* =========================================================================
+   4. PANEL DERECHO: VISTA PREVIA EN VIVO (MINEDU WYSIWYG A4 LANDSCAPE)
+   ========================================================================= */
+.preview-pane {
+  background: var(--viewer-bg);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.preview-top-controls {
+  background: rgba(31, 41, 55, 0.96);
+  backdrop-filter: blur(8px);
+  padding: 0.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 5;
+}
+
+.preview-zoom-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-zoom {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-zoom:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.btn-zoom i {
+  width: 15px;
+  height: 15px;
+}
+
+#lbl-zoom-level {
+  font-size: 0.8rem;
+  font-weight: 700;
+  min-width: 48px;
+  text-align: center;
+  color: #f1f5f9;
+}
+
+.preview-meta-info {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.preview-format-tag {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.preview-format-tag i {
+  width: 14px;
+  height: 14px;
+  color: #38bdf8;
+}
+
+.preview-badge-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #93c5fd;
+}
+
+.preview-badge-status i {
+  width: 15px;
+  height: 15px;
+  color: #38bdf8;
+}
+
+.preview-scroll-viewport {
+  flex: 1;
+  overflow: auto;
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.a4-wrapper {
+  transform-origin: top center;
+  transition: transform 0.15s ease-out;
+}
+
+/* =========================================================================
+   5. HOJA A4 OFICIAL: ANEXO 3 (LANDSCAPE - REPLICACIÓN EXACTA DE EXCEL)
+   ========================================================================= */
+.a4-sheet {
+  background: #ffffff;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+  font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.a4-sheet.a4-landscape {
+  width: 297mm;
+  min-height: 210mm;
+  padding: 10mm 12mm 10mm 12mm;
+}
+
+/* Títulos del Formato */
+.sheet-title-box {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.sheet-top-anexo {
+  font-size: 11pt;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: #000000;
+  margin-bottom: 2px;
+}
+
+.sheet-top-title {
+  font-size: 12.5pt;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+  color: #000000;
+  line-height: 1.2;
+}
+
+/* Tablas Oficiales */
+.official-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #000000;
+  margin-bottom: 8px;
+  table-layout: fixed;
+}
+
+.official-table td,
+.official-table th {
+  border: 1px solid #000000;
+  padding: 3px 5px;
+  font-size: 8.2pt;
+  line-height: 1.2;
+  color: #000000;
+  vertical-align: middle;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+.cell-label {
+  font-weight: bold;
+  font-size: 7.6pt;
+  text-transform: uppercase;
+}
+
+.cell-bg-white {
+  background-color: #ffffff;
+}
+
+.cell-bg-gray {
+  background-color: var(--table-gray-header) !important;
+}
+
+.row-header-gray th,
+.row-header-gray td {
+  background-color: var(--table-gray-header) !important;
+  font-weight: bold;
+  text-align: center;
+}
+
+.row-header-white th {
+  background-color: #ffffff !important;
+  font-weight: bold;
+  text-align: center;
+}
+
+.cell-center {
+  text-align: center;
+}
+
+.cell-bold {
+  font-weight: bold;
+}
+
+.cell-justify {
+  text-align: justify;
+}
+
+/* Bloque UC */
+.table-uc {
+  margin-bottom: 6px;
+}
+
+.th-uc-title {
+  font-size: 10pt;
+  font-weight: bold;
+  padding: 4px;
+}
+
+.cell-uc-desc {
+  padding: 6px 8px;
+  font-size: 8.5pt;
+  text-align: justify;
+  line-height: 1.25;
+}
+
+/* Bloque Denominación del Módulo */
+.table-modulo {
+  margin-bottom: 8px;
+}
+
+.cell-modulo-val {
+  font-size: 9.5pt;
+  text-align: center;
+}
+
+/* Tabla Grid Modular (Capacidades Técnicas y Empleabilidad) */
+.table-grid-modular {
+  margin-bottom: 8px;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.table-grid-modular th {
+  padding: 3px 2px;
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.15;
+  box-sizing: border-box;
+}
+
+.table-grid-modular th.th-main-header {
+  font-size: 7.2pt;
+  font-weight: bold;
+  padding: 4px 3px;
+  letter-spacing: 0.01em;
+}
+
+.table-grid-modular th.th-group-header {
+  font-size: 7.6pt;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+  padding: 3px 2px;
+}
+
+.table-grid-modular th.th-total-header {
+  font-size: 6.4pt;
+  font-weight: bold;
+  line-height: 1.05;
+  padding: 2px 1px;
+}
+
+.table-grid-modular th.th-sub-col {
+  font-size: 6.7pt;
+  font-weight: bold;
+  padding: 2px 1px;
+}
+
+.th-empleabilidad-title {
+  font-size: 8.6pt;
+  font-weight: bold;
+  padding: 4px 6px;
+  border-bottom: none !important;
+}
+
+.th-empleabilidad-desc {
+  font-size: 7.6pt;
+  font-weight: normal;
+  font-style: italic;
+  padding: 2px 6px 4px 6px;
+  border-top: none !important;
+}
+
+/* Filas dinámicas de la grilla */
+.td-cap-cell {
+  vertical-align: middle;
+  text-align: justify;
+  font-size: 7.4pt;
+  line-height: 1.2;
+  font-weight: 500;
+  padding: 4px 5px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.td-ind-cell {
+  vertical-align: middle;
+  text-align: justify;
+  font-size: 7.4pt;
+  line-height: 1.2;
+  padding: 4px 5px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.td-cont-cell {
+  vertical-align: middle;
+  font-size: 7.1pt;
+  line-height: 1.2;
+  padding: 4px 5px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.td-ud-cell {
+  vertical-align: middle;
+  text-align: center;
+  font-size: 7.3pt;
+  font-weight: bold;
+  padding: 3px 4px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.td-per-cell {
+  vertical-align: middle;
+  text-align: center;
+  font-size: 6.9pt;
+  padding: 2px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.15;
+}
+
+.td-cred-cell,
+.td-horas-cell {
+  vertical-align: middle;
+  text-align: center;
+  font-size: 7.8pt;
+  padding: 2px 1px;
+}
+
+.td-perfil-cell {
+  vertical-align: middle;
+  text-align: center;
+  font-size: 7.1pt;
+  line-height: 1.15;
+  padding: 4px 3px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Tabla EFSRT */
+.table-efsrt {
+  margin-bottom: 8px;
+}
+
+.th-efsrt-title {
+  font-size: 8.5pt;
+  padding: 4px;
+}
+
+.table-efsrt td {
+  padding: 4px 6px;
+  font-size: 7.8pt;
+}
+
+/* Notas a pie */
+.sheet-footnotes {
+  margin-top: 4px;
+}
+
+.sheet-footnotes p {
+  font-size: 7.5pt;
+  color: #000000;
+  margin: 1px 0;
+  line-height: 1.2;
+}
+
+/* =========================================================================
+   6. TOAST NOTIFICATION
+   ========================================================================= */
+.toast-box {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.9rem 1.25rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 380px;
+}
+
+.toast-icon {
+  color: #10b981;
+}
+
+.toast-icon i {
+  width: 22px;
+  height: 22px;
+}
+
+.toast-content strong {
+  display: block;
+  font-size: 0.88rem;
+  margin-bottom: 2px;
+}
+
+.toast-content p {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================================
+   REGLAS OFICIALES DE IMPRESIÓN A4 HORIZONTAL (1 SOLA HOJA COMPACTA)
+   ========================================================================= */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 4mm 6mm; /* Márgenes compactos para ganar altura vertical */
+  }
+
+  /* Ocultar elementos no imprimibles */
+  .no-print,
+  .official-top-bar,
+  .editor-toolbar,
+  .editor-pane,
+  .preview-top-controls,
+  .toast-box {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 7.2pt !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .editor-section,
+  .split-container,
+  .preview-pane,
+  .preview-scroll-viewport,
+  .a4-wrapper {
+    display: block !important;
+    height: auto !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .a4-sheet {
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Títulos de Cabecera Compactos */
+  .sheet-title-box {
+    margin-bottom: 4px !important;
+    text-align: center !important;
+  }
+
+  .sheet-top-anexo {
+    font-size: 10pt !important;
+    font-weight: bold !important;
+    margin-bottom: 1px !important;
+    line-height: 1.1 !important;
+  }
+
+  .sheet-top-title {
+    font-size: 11pt !important;
+    font-weight: bold !important;
+    line-height: 1.15 !important;
+  }
+
+  /* Tablas Oficiales Compactadas */
+  .official-table {
+    width: 100% !important;
+    border: 1px solid #000000 !important;
+    margin-bottom: 3.5px !important; /* Separación mínima para ahorrar espacio */
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    table-layout: fixed !important;
+  }
+
+  .official-table td,
+  .official-table th {
+    border: 1px solid #000000 !important;
+    padding: 1.6px 3.2px !important; /* Altura de celda delgada para que entren todas las filas */
+    font-size: 7.2pt !important;
+    line-height: 1.15 !important;
+    vertical-align: middle !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .cell-bg-gray,
+  .row-header-gray th,
+  .row-header-gray td,
+  .th-sub-col {
+    background-color: #d8d8d8 !important;
+    font-weight: bold !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Notas al Pie */
+  .sheet-footnotes {
+    font-size: 6.2pt !important;
+    line-height: 1.15 !important;
+    margin-top: 2px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .sheet-footnotes p {
+    margin: 1px 0 !important;
+  }
+}

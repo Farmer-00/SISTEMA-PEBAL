@@ -1,0 +1,41 @@
+========================================================================================
+SISTEMA INTEGRADO PEBAL 2026 - PROMPT DE TESTEO PROFUNDO DEL SISTEMA
+========================================================================================
+Ubicación de este archivo:
+G:\Mi unidad\APLICACIONES\PEBAL\SISTEMA PEBAL\PROMPT_TESTEO_PROFUNDO.txt
+========================================================================================
+
+Actúa como Arquitecto de Software y Especialista en Control de Calidad (QA) para el proyecto "SISTEMA PEBAL 2026" (Ruta: "G:\Mi unidad\APLICACIONES\PEBAL\SISTEMA PEBAL").
+
+🎯 OBJETIVO:
+Realizar un testeo profundo, técnico y funcional de todo el sistema integrado para certificar que contamos con una base sólida y 100% libre de errores antes de continuar con los siguientes desarrollos.
+
+🧪 BATERÍA DE PRUEBAS A EJECUTAR:
+
+1. ACCESO CENTRAL (index.html):
+   - Verificar la autenticación y que las credenciales locales/fallback funcionen.
+   - Probar la redirección según rol:
+     * "SUPERADMIN" / "DIRECCION" -> Redirección a DIRECCION/index.html (o selector de administración).
+     * "SECRETARIA" -> Redirección a SECRETARIA/index.html.
+     * "DOCENTE_CETPRO" -> Redirección a CETPRO/index.html.
+     * "DOCENTE_CEBA" -> Redirección a CEBA/index.html.
+
+2. MÓDULO DIRECCIÓN (DIRECCION/index.html recién construido):
+   - Auditar Pilar 1: Listado de los 16 profesores y detección del estado de sus Anexos 1.
+   - Auditar Pilar 2: Matriz alfabética (A-Z) de docentes y verificación del conteo de alumnos reales (366 alumnos de window.PEBAL_ALUMNOS).
+   - Auditar Pilar 3: Selector de docente, actualización dinámica de cursos, acción del botón "Supervisar", cálculo de asistencias/faltas en subtab Alumnos y renderizado de la nómina en subtab Fechas.
+   - Verificar que no existan errores de consola (JavaScript console errors ni bucles en toTitleCase).
+
+3. MÓDULO ASISTENCIA (CETPRO/ASISTENCIA/index.html):
+   - Verificar que al ingresar con docentes como Gerson Vilca (DNI 46997151) o Cecilia Alvarado (DNI 09687673) la cabecera cargue inmediatamente sin quedarse en "Cargando curso...".
+   - Verificar que el botón "Volver al Menú CETPRO" esté a la derecha y sin emoticones.
+   - En la pestaña "Alumnos", comprobar que la tabla muestre el resumen de "Asistencias", "Faltas" y "% Asistencia" en tiempo real en lugar de los botones "Editar/Eliminar".
+
+4. NÚCLEO Y BASE DE DATOS (COMPARTIDO):
+   - Verificar que "COMPARTIDO/apps_script/Codigo.js" gestione exclusivamente las 4 pestañas oficiales (USUARIOS, MATRICULAS, ASISTENCIAS, CAJA) sin referencias a PADRON_HISTORICO.
+   - Verificar que no haya enlaces rotos hacia librerías (xlsx, jspdf, autotable, exceljs) ni duplicados huérfanos.
+
+5. PORTAL CETPRO Y ANEXOS:
+   - Comprobar la navegación limpia en CETPRO/index.html y CETPRO/ANEXOS/index.html (botones y pastillas sin emoticones de puerta ni flechas).
+
+Por favor, ejecuta estas revisiones, comprueba que la carga de scripts sea sólida y entrégame un reporte detallado con el veredicto final de cada módulo.

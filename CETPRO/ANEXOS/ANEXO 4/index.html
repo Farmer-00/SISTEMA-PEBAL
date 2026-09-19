@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANEXO N° 04: Organización de la Unidad Didáctica | CETPRO PEBAL La Inmaculada</title>
+  
+  <!-- Favicon Oficial Institucional -->
+  <link rel="icon" type="image/jpeg" href="../../../COMPARTIDO/mini logo.jpg">
+  
+  <!-- Tipografía Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Iconografía Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Generador Directo de PDF Oficial de Alta Resolución (html2canvas + jsPDF) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+  <!-- Estilos Centrales Institucionales PEBAL Core -->
+  <link rel="stylesheet" href="../../../COMPARTIDO/css/pebal-core.css">
+  
+  <!-- Estilos Propios del Módulo ANEXO 4 -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Scripts Centrales del Sistema PEBAL -->
+  <script src="../../../COMPARTIDO/js/auth.js"></script>
+  <script src="../../../COMPARTIDO/js/docentes_data.js"></script>
+  <script src="../../../COMPARTIDO/GOOGLE_APPS_SCRIPT_CONECTOR.js"></script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. ENCABEZADO INSTITUCIONAL OFICIAL (#07253d)
+       ========================================================================= -->
+  <header class="pebal-header-institucional official-top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <a href="../index.html" class="btn-back-nav" title="Volver a Selección de Anexos">
+          <i data-lucide="arrow-left"></i>
+          <span>Volver a Selección de Anexos</span>
+        </a>
+        <div class="brand-logo-box">
+          <img src="../../../COMPARTIDO/mini logo.jpg" alt="Logo CETPRO PEBAL" onerror="this.src='../mini logo.jpg';">
+        </div>
+        <div class="brand-headings">
+          <div class="brand-badge-mini">CETPRO PEBAL LA INMACULADA · UGEL 01</div>
+          <h1 class="brand-title">ANEXO N° 04: ORGANIZACIÓN DE LA UNIDAD DIDÁCTICA</h1>
+          <p class="brand-subtitle">Planificación Curricular y Dosificación Pedagógica de la UD Oficial</p>
+        </div>
+      </div>
+
+      <div class="top-controls-group">
+        <div class="docente-pill" id="active-docente-pill" title="Docente en sesión activa">
+          <i data-lucide="user-check"></i>
+          <span id="txt-active-docente-name">Docente: Gerson Vilca</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. PASO 1: HUB SELECTOR DE CURSOS DEL DOCENTE
+       ========================================================================= -->
+  <main id="view-courses-hub" class="hub-container no-print">
+    <section class="hub-hero">
+      <div class="hub-hero-content">
+        <div class="hero-tag">
+          <i data-lucide="file-spreadsheets"></i>
+          <span>Dosificación Curricular de Unidades Didácticas · MINEDU</span>
+        </div>
+        <h2 id="hub-welcome-title">Cursos a Cargo del Docente</h2>
+        <p id="hub-welcome-desc">
+          Seleccione el curso o grupo que desea programar. El sistema hereda automáticamente la estructura modular, contenidos y periodos de los <strong>Anexos 2 y 3</strong>. Podrá dosificar cada <strong>Unidad Didáctica</strong> de forma individual o generar la <strong>Nómina Integral</strong> completa según la Norma Técnica de Formación Continua.
+        </p>
+      </div>
+
+      <div class="hub-meta-box">
+        <div class="meta-item">
+          <span class="meta-label">Institución:</span>
+          <strong class="meta-value">CETPRO "PEBAL La Inmaculada"</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Código Modular:</span>
+          <strong class="meta-value">643452</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Periodo Académico:</span>
+          <strong class="meta-value">2026-II</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Modalidad:</span>
+          <strong class="meta-value">Presencial</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Encabezado de la Grilla de Cursos -->
+    <div class="courses-grid-header">
+      <div class="grid-title-left">
+        <h3>
+          <i data-lucide="layout-grid"></i>
+          <span>Programas de Formación Continua (<span id="courses-count">0</span> disponibles)</span>
+        </h3>
+        <p class="legend-note">
+          💡 Los datos guardados en el Anexo 2 y Anexo 3 se sincronizan automáticamente en este módulo.
+        </p>
+      </div>
+    </div>
+
+    <!-- Grilla de Tarjetas de Cursos -->
+    <div id="courses-cards-container" class="courses-grid">
+      <!-- Rellenado dinámicamente por script.js -->
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       3. PASO 2: EDITOR SPLIT-SCREEN (DOSIFICACIÓN + VISTA PREVIA A4 LANDSCAPE)
+       ========================================================================= -->
+  <section id="view-editor" class="editor-section hidden">
+    
+    <!-- Barra de Herramientas del Editor -->
+    <div class="editor-toolbar no-print">
+      <div class="toolbar-left">
+        <button type="button" id="btn-back-hub" class="btn-tool-secondary" title="Volver a la selección de cursos">
+          <i data-lucide="arrow-left"></i>
+          <span>Volver a Mis Cursos</span>
+        </button>
+
+        <button type="button" id="btn-toggle-preview" class="btn-tool-secondary active" title="Ocultar o mostrar vista previa en vivo">
+          <i data-lucide="eye"></i>
+          <span>Vista Previa</span>
+        </button>
+
+        <div class="course-active-badge">
+          <span class="dot-live"></span>
+          <span id="lbl-active-course-name">Curso Seleccionado</span>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" id="btn-reset-defaults" class="btn-tool-ghost" title="Restablecer a valores curriculares predeterminados">
+          <i data-lucide="rotate-ccw"></i>
+          <span>Reestablecer Valores</span>
+        </button>
+
+        <button type="button" id="btn-save-master" class="btn-tool-save" title="Guardar cambios en el navegador (Ctrl + S)">
+          <i data-lucide="save"></i>
+          <span>Guardar Cambios</span>
+        </button>
+
+        <button type="button" id="btn-download-pdf" class="btn-tool-download" title="Descargar directamente el archivo PDF oficial A4">
+          <i data-lucide="download"></i>
+          <span>Descargar PDF</span>
+        </button>
+
+        <button type="button" id="btn-print-official" class="btn-tool-print" title="Imprimir formato oficial A4">
+          <i data-lucide="printer"></i>
+          <span>Imprimir</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenedor Dividido (Split) -->
+    <div class="split-container" id="split-container">
+
+      <!-- =====================================================================
+           COLUMNA IZQUIERDA: FORMULARIO DE AJUSTE PEDAGÓGICO DE LA UD
+           ===================================================================== -->
+      <aside class="editor-pane no-print" id="editor-pane">
+        
+        <!-- Encabezado del Panel Izquierdo -->
+        <div class="pane-header">
+          <div class="pane-title-group">
+            <h3><i data-lucide="sliders-horizontal"></i> Formulario de Ajuste Pedagógico</h3>
+            <p>Dosifique las capacidades técnicas, indicadores, contenidos, perfil docente y EFSRT de la Unidad Didáctica.</p>
+          </div>
+        </div>
+
+        <form id="form-anexo4" class="editor-form" onsubmit="return false;">
+
+          <!-- BLOQUE 1: DATOS GENERALES HEREDADOS (ACORDEÓN RESUMEN) -->
+          <div class="form-card form-accordion">
+            <div class="accordion-header" id="acc-header-herencia">
+              <div class="acc-title">
+                <i data-lucide="database"></i>
+                <span>1. Información Curricular Heredada (Anexos 2 y 3)</span>
+              </div>
+              <span class="acc-badge">Heredado Automáticamente</span>
+              <i data-lucide="chevron-down" class="acc-chevron"></i>
+            </div>
+            <div class="accordion-body" id="acc-body-herencia">
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label>Denominación de la Institución:</label>
+                  <input type="text" id="inp-institucion" class="inp-readonly" readonly>
+                </div>
+                <div class="form-field">
+                  <label>Código Modular:</label>
+                  <input type="text" id="inp-cod-modular" class="inp-readonly" readonly>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="form-field">
+                  <label>Sector Económico:</label>
+                  <input type="text" id="inp-sector-economico" class="inp-readonly" readonly>
+                </div>
+                <div class="form-field">
+                  <label>Familia Productiva:</label>
+                  <input type="text" id="inp-familia-productiva" class="inp-readonly" readonly>
+                </div>
+                <div class="form-field">
+                  <label>Actividad Económica:</label>
+                  <input type="text" id="inp-actividad-economica" class="inp-readonly" readonly>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="form-field">
+                  <label>Programa de Formación:</label>
+                  <input type="text" id="inp-denominacion-prog" class="inp-readonly" readonly>
+                </div>
+                <div class="form-field">
+                  <label>Código Programa Vinculado:</label>
+                  <input type="text" id="inp-codigo-cnof" placeholder="Código CNOF o dejar en blanco">
+                </div>
+                <div class="form-field">
+                  <label>Tipo de Programa:</label>
+                  <input type="text" id="inp-tipo-programa" class="inp-readonly" readonly>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="form-field">
+                  <label>Horas Totales:</label>
+                  <input type="number" id="inp-horas-totales" class="inp-readonly" readonly>
+                </div>
+                <div class="form-field">
+                  <label>Créditos Totales:</label>
+                  <input type="number" id="inp-creditos-totales" class="inp-readonly" readonly>
+                </div>
+                <div class="form-field">
+                  <label>Modalidad:</label>
+                  <input type="text" id="inp-modalidad" class="inp-readonly" readonly>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOQUE 2: UNIDAD DE COMPETENCIA Y MÓDULO -->
+          <div class="form-card">
+            <div class="card-section-title">
+              <i data-lucide="target"></i>
+              <span>2. Módulo y Unidad de Competencia</span>
+            </div>
+
+            <div class="form-field">
+              <label for="inp-denominacion-modulo">
+                Denominación del Módulo: <span class="required-star">*</span>
+              </label>
+              <input type="text" id="inp-denominacion-modulo" class="inp-primary" placeholder="Ej. Microsoft Excel" required>
+            </div>
+
+            <div class="form-field">
+              <label for="inp-unidad-competencia">
+                Unidad de Competencia:
+              </label>
+              <textarea id="inp-unidad-competencia" rows="3" placeholder="Gestionar la información financiera y administrativa del emprendimiento..."></textarea>
+            </div>
+          </div>
+
+          <!-- BLOQUE 3: DOSIFICACIÓN Y ORGANIZACIÓN DE UNIDADES DIDÁCTICAS (CAPACIDADES TÉCNICAS) -->
+          <div class="form-card">
+            <div class="card-section-header-row">
+              <div class="card-section-title">
+                <i data-lucide="cpu"></i>
+                <span>3. Organización de la(s) Unidad(es) Didáctica(s)</span>
+              </div>
+              <button type="button" id="btn-add-capacidad-tecnica" class="btn-action-sm" title="Agregar nueva capacidad formativa">
+                <i data-lucide="plus"></i>
+                <span>Nueva Capacidad</span>
+              </button>
+            </div>
+            <p class="section-desc">
+              Ajuste los contenidos específicos, indicadores pedagógicos, periodos, créditos teóricos/prácticos y el perfil del docente asignado a cada Unidad Didáctica. Las horas se calculan de acuerdo a la norma (Teórico × 16, Práctica × 32).
+            </p>
+
+            <div id="container-capacidades-tecnicas" class="capacidades-list">
+              <!-- Rellenado dinámicamente según la UD seleccionada o nómina completa -->
+            </div>
+          </div>
+
+          <!-- BLOQUE 4: COMPETENCIAS PARA LA EMPLEABILIDAD ARTICULADAS -->
+          <div class="form-card">
+            <div class="card-section-header-row">
+              <div class="card-section-title">
+                <i data-lucide="users"></i>
+                <span>4. Competencias para la Empleabilidad</span>
+              </div>
+              <button type="button" id="btn-add-capacidad-empleabilidad" class="btn-action-sm" title="Agregar nueva capacidad de empleabilidad">
+                <i data-lucide="plus"></i>
+                <span>Nueva Capacidad</span>
+              </button>
+            </div>
+            <p class="section-desc">
+              Competencias de empleabilidad incorporadas mediante Unidad Didáctica específica (comunicación, ética, TIC, liderazgo).
+            </p>
+
+            <div id="container-capacidades-empleabilidad" class="capacidades-list">
+              <!-- Rellenado dinámicamente -->
+            </div>
+          </div>
+
+          <!-- BLOQUE 5: EXPERIENCIAS FORMATIVAS EN SITUACIONES REALES DE TRABAJO (EFSRT) -->
+          <div class="form-card">
+            <div class="card-section-title">
+              <i data-lucide="briefcase"></i>
+              <span>5. Experiencias Formativas en Situaciones Reales de Trabajo (EFSRT)</span>
+            </div>
+            <p class="section-desc">
+              Estrategia institucional y créditos asignados a las prácticas reales articuladas con la Unidad Didáctica.
+            </p>
+
+            <!-- EFSRT EN CETPRO -->
+            <div class="efsrt-box">
+              <div class="efsrt-box-title">
+                <i data-lucide="school"></i>
+                <strong>En el CETPRO PEBAL LA INMACULADA</strong>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="inp-efsrt-cetpro-ambiente">Ambientes / Áreas (1):</label>
+                  <input type="text" id="inp-efsrt-cetpro-ambiente" placeholder="Ej. Aula de computación / Laboratorio">
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="inp-efsrt-cetpro-cred">Créditos:</label>
+                    <input type="number" id="inp-efsrt-cetpro-cred" min="0" step="0.5" value="1">
+                  </div>
+                  <div class="form-field">
+                    <label for="inp-efsrt-cetpro-horas">Horas:</label>
+                    <input type="number" id="inp-efsrt-cetpro-horas" class="inp-readonly" readonly value="32">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="inp-efsrt-cetpro-estrategia">Descripción de la estrategia para la implementación (2):</label>
+                <textarea id="inp-efsrt-cetpro-estrategia" rows="3" placeholder="Se aplicará el Aprendizaje Basado en Proyectos (ABP)..."></textarea>
+              </div>
+            </div>
+
+            <!-- EFSRT EN CENTROS LABORALES -->
+            <div class="efsrt-box">
+              <div class="efsrt-box-title">
+                <i data-lucide="building-2"></i>
+                <strong>Centros laborales (empresas, organizaciones u otras Instituciones)</strong>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="inp-efsrt-lab-ambiente">Ambientes / Áreas (1):</label>
+                  <input type="text" id="inp-efsrt-lab-ambiente" placeholder="Ej. Área administrativa / Empresa externa (opcional)">
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="inp-efsrt-lab-cred">Créditos:</label>
+                    <input type="number" id="inp-efsrt-lab-cred" min="0" step="0.5" value="0">
+                  </div>
+                  <div class="form-field">
+                    <label for="inp-efsrt-lab-horas">Horas:</label>
+                    <input type="number" id="inp-efsrt-lab-horas" class="inp-readonly" readonly value="0">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="inp-efsrt-lab-estrategia">Descripción de la estrategia para la implementación (2):</label>
+                <textarea id="inp-efsrt-lab-estrategia" rows="2" placeholder="Prácticas formativas o pasantía en empresa externa (opcional)..."></textarea>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- BOTÓN DE GUARDADO AL FINAL DEL FORMULARIO -->
+          <div class="form-footer-action">
+            <button type="button" id="btn-save-master-bottom" class="btn-tool-save btn-block">
+              <i data-lucide="save"></i>
+              <span>Guardar Organización de la Unidad Didáctica (Anexo 4)</span>
+            </button>
+          </div>
+
+        </form>
+      </aside>
+
+      <!-- =====================================================================
+           COLUMNA DERECHA: VISTA PREVIA OFICIAL A4 LANDSCAPE (RÉPLICA EXCEL MINEDU)
+           ===================================================================== -->
+      <section class="preview-pane" id="preview-pane">
+        
+        <!-- Barra de Controles de Zoom -->
+        <div class="preview-top-controls no-print">
+          <div class="preview-zoom-group">
+            <button type="button" id="btn-zoom-out" class="btn-zoom" title="Reducir zoom">
+              <i data-lucide="minus"></i>
+            </button>
+            <span id="lbl-zoom-level">85%</span>
+            <button type="button" id="btn-zoom-in" class="btn-zoom" title="Aumentar zoom">
+              <i data-lucide="plus"></i>
+            </button>
+            <button type="button" id="btn-zoom-reset" class="btn-zoom" title="Ajustar al 100%">
+              <i data-lucide="maximize-2"></i>
+            </button>
+          </div>
+
+          <div class="preview-meta-info">
+            <span class="preview-scope-tag" id="preview-scope-badge">
+              <i data-lucide="file-spreadsheet"></i> Formato Oficial Anexo 4 (Vista Completa)
+            </span>
+            <span class="preview-badge-status">
+              <i data-lucide="check-check"></i> Vista Previa en Vivo
+            </span>
+          </div>
+        </div>
+
+        <!-- Visor con Desplazamiento y Escalado -->
+        <div class="preview-scroll-viewport" id="preview-scroll-viewport">
+          
+          <div class="a4-wrapper" id="a4-wrapper">
+            
+            <!-- HOJA A4 OFICIAL: ANEXO 4 (RÉPLICA MINISTERIAL EXACTA) -->
+            <div class="a4-sheet a4-landscape" id="a4-sheet-container">
+
+              <!-- CABECERA NORMA TÉCNICA MINEDU (Rows 2 a 6 de ANEXOS.xlsx) -->
+              <table class="official-header-box">
+                <tbody>
+                  <tr>
+                    <!-- B2:E6 Logo MINEDU / CETPRO -->
+                    <td class="header-cell-logo" rowspan="5">
+                      <div class="minedu-logo-wrapper">
+                        <img src="../../../COMPARTIDO/mini logo.jpg" alt="Logo Institucional PEBAL" onerror="this.src='mini logo.jpg';">
+                        <div class="logo-text-desc">
+                          <strong>CETPRO PEBAL</strong>
+                          <span>LA INMACULADA</span>
+                        </div>
+                      </div>
+                    </td>
+                    <!-- F2:O2 NORMA TÉCNICA -->
+                    <td class="header-cell-norma-title" colspan="10">
+                      NORMA TÉCNICA
+                    </td>
+                    <!-- P2:R2 Código Header -->
+                    <td class="header-cell-code-title" colspan="3">
+                      Código
+                    </td>
+                  </tr>
+                  <tr>
+                    <!-- F3:O6 Texto Disposiciones Oficiales -->
+                    <td class="header-cell-norma-body" colspan="10" rowspan="4">
+                      "DISPOSICIONES QUE ORIENTAN LA IMPLEMENTACIÓN DE LOS PROGRAMAS DE FORMACIÓN CONTINUA EN LOS CENTROS DE EDUCACIÓN TÉCNICO - PRODUCTIVA"
+                    </td>
+                    <!-- P4 Código NT -->
+                    <td class="header-cell-code-body" colspan="3">
+                      NT- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -01-
+                    </td>
+                  </tr>
+                  <tr>
+                    <!-- P5 MINEDU -->
+                    <td class="header-cell-minedu" colspan="3">
+                      MINEDU
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="header-cell-code-empty" colspan="3">&nbsp;</td>
+                  </tr>
+                  <tr>
+                    <td class="header-cell-code-empty" colspan="3">&nbsp;</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- IDENTIFICACIÓN DEL ANEXO (Rows 8 y 10) -->
+              <div class="sheet-title-box">
+                <div class="sheet-top-anexo">ANEXO 4</div>
+                <div class="sheet-top-title">ORGANIZACIÓN DE LA UNIDAD DIDÁCTICA DEL PROGRAMA DE FORMACIÓN CONTINUA</div>
+              </div>
+
+              <!-- TABLA 1: DATOS INSTITUCIONALES Y CURRICULARES (Rows 12 a 25) -->
+              <table class="official-table table-info">
+                <colgroup>
+                  <col style="width: 25%;">
+                  <col style="width: 27%;">
+                  <col style="width: 15%;">
+                  <col style="width: 13%;">
+                  <col style="width: 10%;">
+                  <col style="width: 10%;">
+                </colgroup>
+                <tbody>
+                  <tr>
+                    <td class="cell-label cell-bg-white">DENOMINACIÓN DE LA INSTITUCIÓN</td>
+                    <td class="cell-val cell-bold" colspan="2" id="pv-institucion">CETPRO "La Inmaculada Concepción"</td>
+                    <td class="cell-label cell-bg-white" colspan="2">CÓDIGO MODULAR DEL INSTITUTO</td>
+                    <td class="cell-val cell-bold cell-center" id="pv-cod-modular">643452</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-label cell-bg-white">SECTOR ECONÓMICO</td>
+                    <td class="cell-val" id="pv-sector-economico">Servicios</td>
+                    <td class="cell-label cell-bg-white">FAMILIA PRODUCTIVA</td>
+                    <td class="cell-val" id="pv-familia-productiva">Computación e Informática</td>
+                    <td class="cell-label cell-bg-white">ACTIVIDAD ECONÓMICA</td>
+                    <td class="cell-val" id="pv-actividad-economica">Servicios</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-label cell-bg-white">DENOMINACIÓN DEL PROGRAMA DE FORMACIÓN CONTINUA</td>
+                    <td class="cell-val cell-bold" colspan="2" id="pv-denominacion-prog">Microsoft Excel</td>
+                    <td class="cell-label cell-bg-white" colspan="2">CÓDIGO DEL PROGRAMA DE ESTUDIOS VINCULADO</td>
+                    <td class="cell-val cell-center" id="pv-codigo-cnof">-</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-label cell-bg-white">TIPO DE PROGRAMA DE FORMACIÓN CONTINUA</td>
+                    <td class="cell-val" id="pv-tipo-programa">Programa de capacitación</td>
+                    <td class="cell-label cell-bg-white">N° DE HORAS</td>
+                    <td class="cell-val cell-bold cell-center" id="pv-horas-totales">210</td>
+                    <td class="cell-label cell-bg-white">N° DE CRÉDITOS:</td>
+                    <td class="cell-val cell-bold cell-center" id="pv-creditos-totales">9</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-label cell-bg-white">MODALIDAD DEL SERVICIO EDUCATIVO</td>
+                    <td class="cell-val cell-bold" colspan="5" id="pv-modalidad">Presencial</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- TABLA 2: UNIDAD DE COMPETENCIA (Rows 27 a 28) -->
+              <table class="official-table table-uc">
+                <tbody>
+                  <tr class="row-header-gray">
+                    <th class="cell-center cell-bold th-uc-title">UNIDAD DE COMPETENCIA</th>
+                  </tr>
+                  <tr>
+                    <td class="cell-val cell-uc-desc" id="pv-unidad-competencia">
+                      Gestionar la información financiera y administrativa del emprendimiento mediante el uso de hojas de cálculo, automatizando procesos y analizando datos para la optimización de la toma de decisiones comerciales.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- TABLA 3: DENOMINACIÓN DEL MÓDULO (Rows 29 a 30) -->
+              <table class="official-table table-modulo">
+                <colgroup>
+                  <col style="width: 25%;">
+                  <col style="width: 75%;">
+                </colgroup>
+                <tbody>
+                  <tr>
+                    <td class="cell-label cell-bg-gray cell-bold">DENOMINACIÓN DEL MÓDULO:</td>
+                    <td class="cell-val cell-bold cell-modulo-val" id="pv-denominacion-modulo">Microsoft Excel</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- TABLA 4: MATRIZ DE ORGANIZACIÓN DE LA UNIDAD DIDÁCTICA (Rows 31 a 39) -->
+              <table class="official-table table-grid-ud" id="table-pv-tecnicas">
+                <colgroup>
+                  <col style="width: 16.5%;"> <!-- 1. Capacidad -->
+                  <col style="width: 19.5%;"> <!-- 2. Indicador -->
+                  <col style="width: 13.5%;"> <!-- 3. Contenidos -->
+                  <col style="width: 11.5%;"> <!-- 4. UD -->
+                  <col style="width: 8.5%;">  <!-- 5. Periodo -->
+                  <col style="width: 3.8%;">  <!-- 6. Créd. Teórico -->
+                  <col style="width: 3.8%;">  <!-- 7. Créd. Práctica -->
+                  <col style="width: 4.8%;">  <!-- 8. Total Créditos -->
+                  <col style="width: 3.8%;">  <!-- 9. Horas Teórico -->
+                  <col style="width: 3.8%;">  <!-- 10. Horas Práctica -->
+                  <col style="width: 4.8%;">  <!-- 11. Total Horas -->
+                  <col style="width: 5.7%;">  <!-- 12. Perfil Docente -->
+                </colgroup>
+                <thead>
+                  <tr class="row-header-gray">
+                    <th rowspan="2" class="th-main-header">CAPACIDADES TÉCNICAS O ESPECÍFICAS / CAPACIDADES PARA LA EMPLEABILIDAD</th>
+                    <th rowspan="2" class="th-main-header">INDICADORES DE LOGRO DE LA CAPACIDAD</th>
+                    <th rowspan="2" class="th-main-header">CONTENIDOS</th>
+                    <th rowspan="2" class="th-main-header">UNIDAD DIDACTICA</th>
+                    <th rowspan="2" class="th-main-header">Periodo</th>
+                    <th colspan="2" class="th-group-header">CRÉDITOS</th>
+                    <th rowspan="2" class="th-total-header">TOTAL DE CRÉDITOS</th>
+                    <th colspan="2" class="th-group-header">HORAS</th>
+                    <th rowspan="2" class="th-total-header">TOTAL DE HORAS</th>
+                    <th rowspan="2" class="th-main-header">PERFIL DOCENTE</th>
+                  </tr>
+                  <tr class="row-header-gray">
+                    <th class="th-sub-col">Teórico</th>
+                    <th class="th-sub-col">Práctica</th>
+                    <th class="th-sub-col">Teórico</th>
+                    <th class="th-sub-col">Práctica</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-pv-tecnicas">
+                  <!-- Rellenado dinámicamente con las capacidades e indicadores de la UD -->
+                </tbody>
+                <tfoot>
+                  <tr class="row-total-gray" id="tfoot-pv-tecnicas">
+                    <!-- Fila de totales calculados en tiempo real -->
+                  </tr>
+                </tfoot>
+              </table>
+
+              <!-- TABLA 5: COMPETENCIAS PARA LA EMPLEABILIDAD (Rows 40 a 44) -->
+              <table class="official-table table-grid-ud" id="table-pv-empleabilidad">
+                <colgroup>
+                  <col style="width: 16.5%;"> <!-- 1. Capacidad -->
+                  <col style="width: 19.5%;"> <!-- 2. Indicador -->
+                  <col style="width: 13.5%;"> <!-- 3. Contenidos -->
+                  <col style="width: 11.5%;"> <!-- 4. UD -->
+                  <col style="width: 8.5%;">  <!-- 5. Periodo -->
+                  <col style="width: 3.8%;">  <!-- 6. Créd. Teórico -->
+                  <col style="width: 3.8%;">  <!-- 7. Créd. Práctica -->
+                  <col style="width: 4.8%;">  <!-- 8. Total Créditos -->
+                  <col style="width: 3.8%;">  <!-- 9. Horas Teórico -->
+                  <col style="width: 3.8%;">  <!-- 10. Horas Práctica -->
+                  <col style="width: 4.8%;">  <!-- 11. Total Horas -->
+                  <col style="width: 5.7%;">  <!-- 12. Perfil Docente -->
+                </colgroup>
+                <thead>
+                  <tr class="row-header-white">
+                    <th colspan="12" class="th-empleabilidad-title">
+                      COMPETENCIAS PARA LA EMPLEABILIDAD INCORPORADAS MEDIANTE UNIDAD DIDÁCTICA
+                    </th>
+                  </tr>
+                  <tr class="row-header-gray">
+                    <th rowspan="2" class="th-main-header">CAPACIDADES DE EMPLEABILIDAD</th>
+                    <th rowspan="2" class="th-main-header">INDICADORES DE LOGRO DE LA CAPACIDAD</th>
+                    <th rowspan="2" class="th-main-header">CONTENIDOS</th>
+                    <th rowspan="2" class="th-main-header">UNIDAD DIDACTICA</th>
+                    <th rowspan="2" class="th-main-header">Periodo</th>
+                    <th colspan="2" class="th-group-header">CRÉDITOS</th>
+                    <th rowspan="2" class="th-total-header">TOTAL DE CRÉDITOS</th>
+                    <th colspan="2" class="th-group-header">HORAS</th>
+                    <th rowspan="2" class="th-total-header">TOTAL DE HORAS</th>
+                    <th rowspan="2" class="th-main-header">PERFIL DOCENTE</th>
+                  </tr>
+                  <tr class="row-header-gray">
+                    <th class="th-sub-col">Teórico</th>
+                    <th class="th-sub-col">Práctica</th>
+                    <th class="th-sub-col">Teórico</th>
+                    <th class="th-sub-col">Práctica</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-pv-empleabilidad">
+                  <!-- Rellenado dinámicamente -->
+                </tbody>
+              </table>
+
+              <!-- TABLA 6: EXPERIENCIAS FORMATIVAS EN SITUACIONES REALES DE TRABAJO (EFSRT) (Rows 45 a 51) -->
+              <table class="official-table table-efsrt" id="table-pv-efsrt">
+                <colgroup>
+                  <col style="width: 25%;">
+                  <col style="width: 15%;">
+                  <col style="width: 44%;">
+                  <col style="width: 8%;">
+                  <col style="width: 8%;">
+                </colgroup>
+                <thead>
+                  <tr class="row-header-gray">
+                    <th colspan="5" class="cell-center cell-bold th-efsrt-title">
+                      EXPERIENCIAS FORMATIVAS EN SITUACIONES REALES DE TRABAJO (EFSRT)
+                    </th>
+                  </tr>
+                  <tr class="row-header-gray">
+                    <th>LUGAR PARA EL DESARROLLO DE LA AFSRT</th>
+                    <th>AMBIENTES / ÁREAS (1)</th>
+                    <th>DESCRIPCIÓN DE LA ESTRATEGIA PARA LA IMPLEMENTACIÓN DE LA EFSRT (2)</th>
+                    <th>CRÉDITOS</th>
+                    <th>HORAS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="cell-bold">En el CETPRO</td>
+                    <td id="pv-efsrt-cetpro-ambiente">Aula de computación</td>
+                    <td class="cell-justify" id="pv-efsrt-cetpro-estrategia">
+                      El estudiante implementará un sistema integral de control financiero y administrativo para un emprendimiento real bajo supervisión.
+                    </td>
+                    <td class="cell-center cell-bold" id="pv-efsrt-cetpro-cred">1</td>
+                    <td class="cell-center cell-bold" id="pv-efsrt-cetpro-horas">32</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-bold">Centros laborales (empresas, organizaciones u otras Instituciones)</td>
+                    <td id="pv-efsrt-lab-ambiente"></td>
+                    <td class="cell-justify" id="pv-efsrt-lab-estrategia"></td>
+                    <td class="cell-center cell-bold" id="pv-efsrt-lab-cred"></td>
+                    <td class="cell-center cell-bold" id="pv-efsrt-lab-horas"></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- NOTAS A PIE DE PÁGINA REGLAMENTARIAS (Rows 53 a 56 de ANEXOS.xlsx) -->
+              <div class="sheet-footnotes">
+                <p>(1) En la Organización de una unidad didáctica (UD) se debe describir la o las competencias específicas o de empleabilidad</p>
+                <p>(2) Se describe los indicadores de logro de cada competencia específica o de empleabilidad.</p>
+                <p>(3) Se describe los contenidos de aprendizajes, la denominación de la UD, el periodo académico donde se desarrollará el número de créditos y horas académicas y el perfil del Docente que desarrolará la UD.</p>
+                <p>* Se considera el código del programa de estudios del CNOF al cual está vinculado el programa de formación continua. En caso de que el programa se encuentre en el CNOF dejarlo en blanco.</p>
+              </div>
+
+            </div> <!-- Fin .a4-sheet -->
+
+          </div> <!-- Fin .a4-wrapper -->
+
+        </div> <!-- Fin .preview-scroll-viewport -->
+
+      </section>
+
+    </div> <!-- Fin .split-container -->
+
+  </section>
+
+  <!-- =========================================================================
+       4. TOAST DE NOTIFICACIONES INSTITUCIONALES
+       ========================================================================= -->
+  <div id="toast-notification" class="toast-box hidden no-print">
+    <div class="toast-icon">
+      <i data-lucide="check-circle-2"></i>
+    </div>
+    <div class="toast-content">
+      <strong id="toast-title">Éxito</strong>
+      <p id="toast-msg">Mensaje de confirmación</p>
+    </div>
+  </div>
+
+  <!-- SCRIPT PROPIO DEL MÓDULO ANEXO 4 -->
+  <script src="script.js"></script>
+</body>
+</html>
