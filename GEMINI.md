@@ -37,3 +37,11 @@ Toda la información del sistema debe fluir y estar interconectada en tiempo rea
 3. **Supervisión de Puntos Ciegos en Testeos:**
    - En cualquier testeo del sistema, certificar no solo que la interfaz cargue bien, sino que el ciclo de vida de la información (altas, ediciones, asistencias, avance curricular) esté 100% interconectado entre Secretaría, Docentes y Dirección.
 
+---
+
+## 4. CONTROL DE VERSIONES Y SINCRONIZACIÓN AUTOMÁTICA
+- **Comando Clave de Usuario:** Si el usuario solicita `"Guarda todo"` (o variaciones como `"guarda todo"`, `"guarda y sube"`, etc.), el asistente ejecutará automáticamente el flujo completo de dos pasos:
+  1. `git add .` y creación de un `git commit` con un mensaje descriptivo y claro de los cambios realizados.
+  2. `git push origin main` para respaldar de inmediato en el repositorio remoto oficial de GitHub (`https://github.com/Farmer-00/SISTEMA-PEBAL.git`).
+  3. Confirmar al usuario con el hash del commit y el estado limpio del repositorio.
+
