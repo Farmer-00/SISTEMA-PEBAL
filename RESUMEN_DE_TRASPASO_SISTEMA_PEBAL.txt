@@ -1,55 +1,162 @@
 ========================================================================================
 SISTEMA INTEGRADO PEBAL 2026 - RESUMEN DE TRASPASO ENTRE COMPUTADORAS
 ========================================================================================
-Fecha de última actualización: 12/09/2026 - 12:50
-Ruta raíz del proyecto en Google Drive:
-G:\Mi unidad\APLICACIONES\PEBAL\SISTEMA PEBAL\
+Fecha de última actualización: 19/09/2026 - 11:55
+Nueva ruta local oficial del proyecto en Windows:
+C:\APLICACIONES\PEBAL\SISTEMA PEBAL\
+Repositorio Oficial en GitHub:
+https://github.com/Farmer-00/SISTEMA-PEBAL.git (Rama: main)
 ========================================================================================
 
 ****************************************************************************************
-ADVERTENCIA CRÍTICA PARA EL AGENTE DE IA (CONVERSACIÓN SISTEMA GENERAL / RAÍZ):
+ADVERTENCIA CRÍTICA PARA EL AGENTE DE IA GEMELO (EN LA OTRA COMPUTADORA):
 ****************************************************************************************
 1. ¡ESTRICTAMENTE PROHIBIDO PROGRAMAR O TOCAR CÓDIGO SIN ORDEN EXPLÍCITA!
-   - En esta conversación general, tu rol es EXCLUSIVAMENTE de:
-     * SUPERVISOR
-     * ARQUITECTO
-     * CONTROLADOR DE PUNTOS CIEGOS E INTERCONEXIÓN
-     * FORMULADOR DE PROMPTS Y PLANES CONCEPTUALES
+   - En esta conversación general (raíz), tu rol es EXCLUSIVAMENTE de:
+     * SUPERVISOR CENTRAL Y ARQUITECTO DEL MOTOR.
+     * CONTROLADOR DE PUNTOS CIEGOS E INTERCONEXIÓN TOTAL.
+     * FORMULADOR DE PROMPTS PARA LAS DEMÁS CONVERSACIONES.
    - NO generes archivos de código, NO edites HTML/JS/CSS, y NO implementes funciones
      ante simples consultas, preguntas exploratorias o comentarios del usuario.
-   - LECCIÓN APRENDIDA (INCIDENTE ANEXO 2): El agente anterior se adelantó a programar
-     el módulo Anexo 2 sin autorización, sin que el usuario diera el formato oficial y
-     desperdiciando tokens, teniendo que revertirse todo. ¡NO REPETIR ESTE ERROR!
+   - LECCIÓN APRENDIDA (INCIDENTE ANEXO 2): No adelantarse a programar sin formato oficial.
    - Solo se toca código si el usuario escribe una orden imperativa e inequívoca:
-     "procede a programar esto", "escribe este código" o "modifica este archivo".
-   - Cada anexo o módulo grande (como Anexo 2, CEBA, etc.) tiene su propia carpeta/proyecto
-     y un flujo independiente con plantillas oficiales que el usuario entrega primero.
+     "procede a programar esto", "escribe este código", "modifica este archivo" o
+     cuando te solicite ejecutar la sincronización con "Guarda todo".
+   - REGLA DE COOPERACIÓN SUPERVISORA ADOPTADA: Cuando detectes un problema sistémico
+     o de datos donde convenga actuar de forma centralizada:
+     1. Sugiere primero la solución técnica explicando el porqué.
+     2. Redacta de todas formas los prompts para las conversaciones individuales.
+     3. Deja que el usuario decida si te encarga resolverlo a ti o a cada módulo.
 ****************************************************************************************
 
 ----------------------------------------------------------------------------------------
-1. ESTRUCTURA DE CONVERSACIONES Y RESPONSABILIDADES
+1. PASO A PASO PARA EL USUARIO EN LA OTRA COMPUTADORA (MIGRACIÓN G: -> C:)
 ----------------------------------------------------------------------------------------
-El sistema se organiza en conversaciones activas especializadas:
-  • 0. SISTEMA GENERAL (Esta conversación / Carpeta Raíz):
-      - Exclusiva para: Supervisión, arquitectura, auditoría, control de puntos ciegos
-        y armado de prompts para las demás conversaciones.
-      - Administra index.html raíz, GEMINI.md y este archivo de traspaso.
-  • 1. COMPARTIDO:
-      - Administra: COMPARTIDO/ (GOOGLE_APPS_SCRIPT_CONECTOR.js, auth.js, docentes_data.js,
-        alumnos_data.js, libs, CSS institucional y backend Google Apps Script).
-  • 2. SECRETARIA:
-      - Administra: SECRETARIA/index.html (Padrón dinámico en caliente, caja y cobranzas).
-  • 3. CETPRO:
-      - Administra: CETPRO/index.html (Portal Docente) y CETPRO/ASISTENCIA/ (Asistencias).
-  • 4. CEBA:
-      - Administra: CEBA/index.html (Pausado; en espera del cierre de inscripciones).
-  • 5. DIRECCION:
-      - Administra: DIRECCION/index.html (Centro de mando con 3 pilares de fiscalización).
-  • PROYECTO PARALELO AISLADO:
-      - CETPRO/ANEXOS/ (Generador oficial de formatos curriculares UGEL 01).
+Cuando enciendas y configures la otra computadora, sigue este orden exacto:
+
+Paso 1: Mover la carpeta a disco local C:
+  - Copia o mueve la carpeta completa desde Google Drive hacia:
+    C:\APLICACIONES\PEBAL\SISTEMA PEBAL
+  - La estructura debe quedar así:
+    C:\APLICACIONES\PEBAL\
+      └── SISTEMA PEBAL\
+            ├── CEBA\
+            ├── CETPRO\
+            │     ├── ANEXOS\          <-- Proyecto Anexos UGEL 01
+            │     └── ASISTENCIA\       <-- Proyecto Asistencias
+            ├── COMPARTIDO\
+            ├── DIRECCION\
+            ├── SECRETARIA\
+            ├── .gitignore
+            ├── GEMINI.md
+            └── index.html
+
+Paso 2: Verificar Git en la computadora
+  - Asegúrate de que Git esté instalado (habitualmente en C:\Program Files\Git\cmd\git.exe).
+  - La variable PATH de Usuario debe incluir la ruta de Git (C:\Program Files\Git\cmd).
+  - Identidad de Git configurada:
+      git config --global user.name "Gerson"
+      git config --global user.email "gersonvilcaa@gmail.com"
+
+Paso 3: Verificar la vinculación con GitHub
+  - Abre una terminal en C:\APLICACIONES\PEBAL\SISTEMA PEBAL y verifica:
+      git remote -v
+  - Debe apuntar a:
+      origin  https://github.com/Farmer-00/SISTEMA-PEBAL.git (fetch)
+      origin  https://github.com/Farmer-00/SISTEMA-PEBAL.git (push)
+  - Si vas a traer los últimos cambios hechos desde aquí, ejecuta:
+      git pull origin main
+
+Paso 4: Abrir Antigravity y re-enlazar los espacios de trabajo
+  - En Antigravity, tus proyectos deben apuntar a las carpetas en C:
+    * Proyecto "SISTEMA PEBAL"  --> C:\APLICACIONES\PEBAL\SISTEMA PEBAL
+    * Proyecto "ASISTENCIA"     --> C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ASISTENCIA
+    * Proyecto "ANEXOS"         --> C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ANEXOS
 
 ----------------------------------------------------------------------------------------
-2. JERARQUÍA Y FLUJO DEL SISTEMA (VERIFICADO EN CÓDIGO)
+2. INTEGRACIÓN DE ANEXOS Y ASISTENCIA (CÓMO TRABAJAN SEPARADOS PERO UNIFICADOS)
+----------------------------------------------------------------------------------------
+• En Antigravity:
+    - ASISTENCIA y ANEXOS tienen conversaciones especializadas e independientes para que
+      la IA de cada módulo se enfoque al 100% en su interfaz y lógica específica sin
+      confundirse con los demás módulos.
+• En el Disco Duro:
+    - Ambas carpetas físicas (CETPRO/ASISTENCIA y CETPRO/ANEXOS) residen dentro de la
+      misma carpeta raíz del SISTEMA PEBAL.
+• En Git y GitHub:
+    - Existe UN SOLO repositorio Git ubicado en la raíz (C:\APLICACIONES\PEBAL\SISTEMA PEBAL).
+    - NO hay repositorios Git secundarios anidados dentro de ASISTENCIA ni de ANEXOS.
+    - Cuando trabajas en la ventana de ASISTENCIA o de ANEXOS, se modifican sus archivos
+      físicos locales directamente.
+    - Desde esta conversación supervisora (SISTEMA PEBAL), con solo decir:
+        "Guarda todo"
+      la IA rastrea automáticamente qué cambió en ASISTENCIA, qué cambió en ANEXOS,
+      y en cualquier otro módulo, crea el commit y lo sube todo junto a GitHub en segundos.
+
+----------------------------------------------------------------------------------------
+3. COMANDO CLAVE DE SINCRONIZACIÓN: "Guarda todo"
+----------------------------------------------------------------------------------------
+Registrado en GEMINI.md (Sección 4):
+- Cuando el usuario escriba "Guarda todo" (o variantes: "guarda todo", "guarda y sube"):
+  1. El agente ejecuta: git add .
+  2. Crea un commit con mensaje descriptivo y claro de los cambios.
+  3. Ejecuta: git push origin main hacia https://github.com/Farmer-00/SISTEMA-PEBAL.git
+  4. Confirma al usuario con el hash del commit y el estado limpio del repositorio.
+
+El archivo .gitignore oficial ya protege el repositorio ignorando:
+  - Temporales de Office: ~$*, ~$*.xlsx, ~WRL*.tmp.
+  - Temporales de Windows y sistema: desktop.ini, Thumbs.db, *.tmp, *.bak.
+  - Editores y entornos: .vscode/, .idea/.
+
+----------------------------------------------------------------------------------------
+4. HITOS TÉCNICOS LOGRADOS RECIENTEMENTE (NOVEDADES IMPORTANTES)
+----------------------------------------------------------------------------------------
+1. Saneamiento Total de Nombres con Tildes y Eñes (UTF-8):
+   - Diagnóstico: Se descubrió que 27 alumnos tenían el carácter corrupto (\ufffd / diamond )
+     en la hoja MATRICULAS de Google Sheets por una subida antigua en ANSI.
+   - Fuente Limpia: COMPARTIDO/js/alumnos_data.js tiene los 366 alumnos con tildes y eñes
+     100% perfectas en UTF-8 y formato Title Case.
+   - Solución Multinivel Implementada:
+     * Capa Conector (COMPARTIDO/GOOGLE_APPS_SCRIPT_CONECTOR.js): Se creó la función
+       _sanitizarEstudiantes() en getMatriculas(). Cualquier nombre con \ufffd recibido
+       de Google Sheets se cruza en memoria con alumnos_data.js y se entrega limpio.
+     * Escudos Defensivos: En CETPRO/ASISTENCIA/js/app.js, CETPRO/index.html y DIRECCION/index.html
+       se blindó sincronizarPadronDesdeSecretaria() con la regla !esCorrupto(nom), impidiendo
+       que datos dañados de la nube sobrescriban los datos limpios locales.
+     * Autolimpieza en Asistencia: Al cargar asistencias (loadData), se depuran nombres
+       residuales corruptos del localStorage.
+     * Backend Google Apps Script (COMPARTIDO/apps_script/Codigo.js):
+       - Se corrigió el bug de Caja: al actualizar datos de un alumno existente (targetRow > 0)
+         YA NO se duplican registros en la hoja CAJA.
+       - Se agregaron las funciones apiCorregirNombresMatriculas() y repararNombresDirecto(),
+         listas para ejecutar la reparación de los 27 nombres en la hoja MATRICULAS en 1 clic.
+
+2. Migración a Disco Local y GitHub:
+   - Proyecto migrado de Google Drive (G:) a disco local rápido (C:).
+   - Repositorio Git inicializado en rama main y sincronizado con GitHub.
+
+----------------------------------------------------------------------------------------
+5. ESTRUCTURA DE CONVERSACIONES Y ROLES DE CADA MÓDULO
+----------------------------------------------------------------------------------------
+  • 0. SISTEMA GENERAL (Esta conversación / Raíz C:\APLICACIONES\PEBAL\SISTEMA PEBAL):
+       - Supervisión, arquitectura, auditoría, control de versiones (Guarda todo),
+         archivo de traspaso y formulación de prompts.
+  • 1. COMPARTIDO:
+       - Administra: COMPARTIDO/ (Conector, auth.js, docentes_data.js, alumnos_data.js,
+         libs centralizadas, css y apps_script/Codigo.js).
+  • 2. SECRETARIA:
+       - Administra: SECRETARIA/index.html (Padrón dinámico en caliente, cobranzas y caja).
+  • 3. CETPRO (ASISTENCIA):
+       - Administra: CETPRO/index.html (Portal Docente) y CETPRO/ASISTENCIA/ (Asistencias).
+  • 4. ANEXOS:
+       - Administra: CETPRO/ANEXOS/ (ANEXO 1 Fichas de matrícula; Anexos 2, 3 y 4 futuros).
+  • 5. DIRECCION:
+       - Administra: DIRECCION/index.html (Centro de mando con 3 pilares de fiscalización).
+  • 6. CEBA:
+       - Administra: CEBA/index.html (En pausa hasta finalizar inscripciones).
+
+----------------------------------------------------------------------------------------
+6. JERARQUÍA Y FLUJO DEL SISTEMA (VERIFICADO EN CÓDIGO)
 ----------------------------------------------------------------------------------------
 El flujo del sistema es estrictamente jerárquico y descendente:
 
@@ -68,81 +175,19 @@ El flujo del sistema es estrictamente jerárquico y descendente:
         |
         +---> ROL CEBA (Futuro)    ==> CEBA/index.html (En espera)
 
-* NOTA IMPORTANTE: Asistencia y Anexos NO son accesibles de forma independiente desde el
-  login raíz. El docente ingresa exclusivamente a través de CETPRO/index.html, y ambas
-  subcarpetas cuentan con botón de retorno al portal docente ("../index.html").
-* Diagrama gráfico oficial disponible en raíz: FLUJOGRAMA_SISTEMA_PEBAL.jpg.
+* Recordatorio: ASISTENCIA y ANEXOS dependen del portal docente CETPRO/index.html;
+  ninguno se abre de forma huérfana en producción.
 
 ----------------------------------------------------------------------------------------
-3. ESTADO ACTUAL DE CADA COMPONENTE (AUDITADO Y OPERATIVO AL 100%)
+7. TAREAS PENDIENTES
 ----------------------------------------------------------------------------------------
-  [✔] index.html (Login Raíz):
-      - Autenticación con Google Sheets vía POST con fallback a caché local offline.
-      - 16 docentes integrados en cuentas locales.
-      - Cambio forzoso de clave en primer ingreso activo (validación en tiempo real).
-      - Redirección limpia por roles: SECRETARIA, DOCENTE_CETPRO, DIRECCION, CEBA.
-
-  [✔] COMPARTIDO/:
-      - GOOGLE_APPS_SCRIPT_CONECTOR.js: Motor maestro offline-first con cola local en
-        localStorage y subida por lote al reconectar.
-      - apps_script/Codigo.js:
-        * apiGuardarMatricula / apiGetMatriculas dinámicos.
-        * apiGuardarEstadoAnexo1 / apiGetEstadoAnexo1 (upsert por docente y periodo).
-        * apiGuardarAsistencias y caja.
-        * Sistema de Backup Diario Automático en Google Drive (23:00 hrs, retención 30 días).
-      - js/docentes_data.js: 16 Docentes oficiales, 30 cursos, UDs y horarios.
-      - js/alumnos_data.js: 366 Estudiantes reales enlazados por cursoId y docenteKey.
-      - libs/: Centralizadas exceljs, jspdf, autotable, xlsx (sin duplicados locales).
-      - css/pebal-core.css: Estilos institucionales maestros (azul marino #07253d).
-
-  [✔] SECRETARIA/index.html:
-      - Padrón Dinámico Central: Altas, ediciones y cobros de caja.
-      - Cualquier modificación en un alumno actualiza la base y se sincroniza en vivo con
-        Asistencias, Dirección y Anexos (Mandato de Interconexión Total).
-
-  [✔] CETPRO/index.html (Portal Docente):
-      - Cursos y talleres dinámicos por docente según sesión iniciada.
-      - Acceso centralizado a Control de Asistencia y Generación de Anexos.
-      - Tarjetas de Calificaciones y Recursos listas como "Próximamente".
-
-  [✔] CETPRO/ASISTENCIA/:
-      - Toma diaria de asistencia (P, T, F, J) con calendario y soporte offline.
-      - Exportación oficial en Excel institucional (ExcelJS) y PDF.
-      - Retorno configurado hacia el portal docente ("../index.html").
-
-  [✔] CETPRO/ANEXOS/:
-      - ANEXO 1 (Fichas de Matrícula): 100% operativo en CETPRO/ANEXOS/ANEXO 1/.
-      - ANEXOS 2, 3 y 4: Tarjetas en estado inactivo "Próximamente" en el menú.
-        Se trabajarán cuando el usuario provea las plantillas normativas oficiales.
-
-  [✔] DIRECCION/index.html (Centro de Mando - TOTALMENTE OPERATIVO):
-      - Pilar 1: Fiscalización del estado de Anexo 1 de los 16 docentes en tiempo real.
-      - Pilar 2: Matriz consolidada de alumnos por docente/curso.
-      - Pilar 3: Auditoría en vivo de asistencias con auto-refresco periódico (cada 3 min).
-
-  [⏳] CEBA/index.html:
-      - Módulo listo en estructura, pausado a la espera del cierre de inscripciones.
-
-----------------------------------------------------------------------------------------
-4. MANDATO DE INTERCONEXIÓN TOTAL Y CONTROL DE PUNTOS CIEGOS (GEMINI.md)
-----------------------------------------------------------------------------------------
-  • Padrón Dinámico Bidireccional:
-    Cuando Secretaría matricula o edita datos de un alumno, el cambio debe impactar
-    automáticamente en Asistencia CETPRO, Portal Docente, Dirección y Anexos UGEL 01.
-  • Cero Retornos Prematuros:
-    Ningún script debe ignorar un DNI ya existente; debe actualizar sus campos en memoria.
-  • Control de Puntos Ciegos:
-    En cada prueba o auditoría, certificar la coherencia del ciclo de vida de los datos
-    entre Secretaría, Docentes y Dirección.
-
-----------------------------------------------------------------------------------------
-5. PRÓXIMAS TAREAS PENDIENTES
-----------------------------------------------------------------------------------------
-  1. ANEXO 2 (Programa de Formación Continua):
-     - Esperar a que el usuario entregue el formato oficial y solicite el prompt
-       específico para la conversación o proyecto de Anexos.
-     - NO escribir código en esta conversación de sistema general.
-  2. MÓDULO CEBA:
-     - Retomar una vez concluidas las inscripciones (en aproximadamente 4 días)
-       para cargar la nómina oficial y enlazar asistencias de CEBA.
+  1. En la conversación COMPARTIDO:
+     - Actualizar Codigo.gs en el editor web de Google Apps Script con el archivo local
+       COMPARTIDO/apps_script/Codigo.js y ejecutar repararNombresDirecto() para sanear
+       los 27 nombres en la hoja de cálculo de Google Sheets.
+  2. ANEXO 2 (Formación Continua):
+     - Esperar a que el usuario entregue el formato oficial para formular el prompt
+       específico para la conversación de ANEXOS.
+  3. MÓDULO CEBA:
+     - Retomar una vez culminadas las inscripciones.
 ========================================================================================
