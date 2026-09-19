@@ -30,48 +30,98 @@ ADVERTENCIA CRÍTICA PARA EL AGENTE DE IA GEMELO (EN LA OTRA COMPUTADORA):
 ****************************************************************************************
 
 ----------------------------------------------------------------------------------------
-1. PASO A PASO PARA EL USUARIO EN LA OTRA COMPUTADORA (MIGRACIÓN G: -> C:)
+1. PASO A PASO DESDE CERO EN LA OTRA COMPUTADORA (SIN NADA CONFIGURADO AÚN)
 ----------------------------------------------------------------------------------------
-Cuando enciendas y configures la otra computadora, sigue este orden exacto:
+Sigue esta guía paso a paso cuando te sientes en la otra computadora:
 
-Paso 1: Mover la carpeta a disco local C:
-  - Copia o mueve la carpeta completa desde Google Drive hacia:
-    C:\APLICACIONES\PEBAL\SISTEMA PEBAL
-  - La estructura debe quedar así:
-    C:\APLICACIONES\PEBAL\
-      └── SISTEMA PEBAL\
-            ├── CEBA\
-            ├── CETPRO\
-            │     ├── ANEXOS\          <-- Proyecto Anexos UGEL 01
-            │     └── ASISTENCIA\       <-- Proyecto Asistencias
-            ├── COMPARTIDO\
-            ├── DIRECCION\
-            ├── SECRETARIA\
-            ├── .gitignore
-            ├── GEMINI.md
-            └── index.html
+========================================================================================
+FASE A: INSTALAR GIT EN WINDOWS (SI NO ESTÁ INSTALADO)
+========================================================================================
+1. Descarga el instalador oficial de Git para Windows desde:
+   https://git-scm.com/download/win (versión "64-bit Git for Windows Setup").
+2. Ejecuta el instalador descargado.
+3. Puedes dejar todas las opciones predeterminadas que vienen marcadas por defecto
+   dándole a "Next" hasta completar "Install".
+4. Al finalizar la instalación, abre una ventana de CMD o PowerShell y escribe:
+     git --version
+   Si te muestra algo como "git version 2.x.x.windows.x", Git ya quedó instalado.
+5. Si por algún motivo el comando 'git' no se reconoce de inmediato, agrega la ruta
+   C:\Program Files\Git\cmd a las variables de entorno PATH de tu usuario (o reinicia el CMD).
 
-Paso 2: Verificar Git en la computadora
-  - Asegúrate de que Git esté instalado (habitualmente en C:\Program Files\Git\cmd\git.exe).
-  - La variable PATH de Usuario debe incluir la ruta de Git (C:\Program Files\Git\cmd).
-  - Identidad de Git configurada:
-      git config --global user.name "Gerson"
-      git config --global user.email "gersonvilcaa@gmail.com"
+========================================================================================
+FASE B: CONFIGURAR TU IDENTIDAD DE GIT (EJECUTAR EN CMD O POWERSHELL)
+========================================================================================
+Abre CMD o PowerShell y copia y pega estos dos comandos exactos presionando Enter:
 
-Paso 3: Verificar la vinculación con GitHub
-  - Abre una terminal en C:\APLICACIONES\PEBAL\SISTEMA PEBAL y verifica:
-      git remote -v
-  - Debe apuntar a:
-      origin  https://github.com/Farmer-00/SISTEMA-PEBAL.git (fetch)
-      origin  https://github.com/Farmer-00/SISTEMA-PEBAL.git (push)
-  - Si vas a traer los últimos cambios hechos desde aquí, ejecuta:
-      git pull origin main
+   git config --global user.name "Gerson"
+   git config --global user.email "gersonvilcaa@gmail.com"
 
-Paso 4: Abrir Antigravity y re-enlazar los espacios de trabajo
-  - En Antigravity, tus proyectos deben apuntar a las carpetas en C:
-    * Proyecto "SISTEMA PEBAL"  --> C:\APLICACIONES\PEBAL\SISTEMA PEBAL
-    * Proyecto "ASISTENCIA"     --> C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ASISTENCIA
-    * Proyecto "ANEXOS"         --> C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ANEXOS
+Esto asegura que todos los commits que hagas en esa computadora lleven tu autoría oficial.
+
+========================================================================================
+FASE C: MOVER Y UBICAR LA CARPETA DEL PROYECTO
+========================================================================================
+1. Mueve o copia la carpeta del proyecto desde el disco Google Drive (G:) al disco local C:
+   La ruta física final DEBE ser exactamente:
+   C:\APLICACIONES\PEBAL\SISTEMA PEBAL
+
+2. La estructura interna de carpetas quedará idéntica a esta:
+   C:\APLICACIONES\PEBAL\
+     └── SISTEMA PEBAL\
+           ├── CEBA\
+           ├── CETPRO\
+           │     ├── ANEXOS\          <-- Proyecto Anexos UGEL 01
+           │     └── ASISTENCIA\       <-- Proyecto Asistencias
+           ├── COMPARTIDO\
+           ├── DIRECCION\
+           ├── SECRETARIA\
+           ├── .gitignore
+           ├── GEMINI.md
+           ├── RESUMEN_DE_TRASPASO_SISTEMA_PEBAL.txt
+           └── index.html
+
+========================================================================================
+FASE D: VINCULAR Y SINCRONIZAR CON GITHUB (EN CMD O POWERSHELL)
+========================================================================================
+Abre tu CMD o PowerShell en la carpeta del proyecto ejecutando:
+
+   cd "C:\APLICACIONES\PEBAL\SISTEMA PEBAL"
+
+Luego verifica el origen remoto:
+   git remote -v
+
+- Caso 1: Si ya muestra origin https://github.com/Farmer-00/SISTEMA-PEBAL.git
+  Simplemente descarga lo más reciente ejecutando:
+     git pull origin main
+
+- Caso 2: Si no tuviera configurado el remote (o si la carpeta no tenía la carpeta .git oculta):
+  Ejecuta estos 3 comandos en orden:
+     git init -b main
+     git remote add origin https://github.com/Farmer-00/SISTEMA-PEBAL.git
+     git pull origin main
+
+- Nota de Autenticación en la Nube (GitHub):
+  La primera vez que hagas una operación con GitHub en esa PC, Windows abrirá una pequeña
+  pestaña en tu navegador web diciendo "Sign in with your browser" o "Authorize GitCredentialManager".
+  Le das clic a Autorizar, y listo: tus credenciales quedarán guardadas permanentemente.
+
+========================================================================================
+FASE E: ABRIR ANTIGRAVITY Y ENLAZAR LOS PROYECTOS (SISTEMA, ASISTENCIA Y ANEXOS)
+========================================================================================
+1. Abre tu aplicación Antigravity.
+2. Abre o re-direcciona los proyectos a sus carpetas físicas locales en C:
+   * Proyecto Principal: "SISTEMA PEBAL"
+     --> Abrir carpeta: C:\APLICACIONES\PEBAL\SISTEMA PEBAL
+   * Proyecto "ASISTENCIA":
+     --> Abrir carpeta: C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ASISTENCIA
+   * Proyecto "ANEXOS":
+     --> Abrir carpeta: C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ANEXOS
+
+3. En el chat de Antigravity en la conversación principal (SISTEMA PEBAL), solo escribe:
+   "Lee el archivo RESUMEN_DE_TRASPASO_SISTEMA_PEBAL.txt y verifica que todo esté sincronizado."
+
+4. A partir de allí, cada vez que termines de trabajar en cualquiera de los módulos,
+   en esta conversación solo dirás "Guarda todo" y la IA respaldará en automático a GitHub.
 
 ----------------------------------------------------------------------------------------
 2. INTEGRACIÓN DE ANEXOS Y ASISTENCIA (CÓMO TRABAJAN SEPARADOS PERO UNIFICADOS)
