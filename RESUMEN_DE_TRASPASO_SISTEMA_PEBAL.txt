@@ -1,256 +1,159 @@
 ========================================================================================
 SISTEMA INTEGRADO PEBAL 2026 - RESUMEN DE TRASPASO ENTRE COMPUTADORAS
 ========================================================================================
-Fecha de última actualización: 19/09/2026 - 11:55
-Nueva ruta local oficial del proyecto en Windows:
+Fecha de última actualización: 07/10/2026 - 21:50
+Ruta oficial del proyecto en Windows:
 C:\APLICACIONES\PEBAL\SISTEMA PEBAL\
 Repositorio Oficial en GitHub:
 https://github.com/Farmer-00/SISTEMA-PEBAL.git (Rama: main)
 ========================================================================================
 
 ****************************************************************************************
-ADVERTENCIA CRÍTICA PARA EL AGENTE DE IA GEMELO (EN LA OTRA COMPUTADORA):
+DIRECTIVA INMEDIATA Y OBLIGATORIA PARA EL AGENTE DE IA (EN LA OTRA COMPUTADORA):
 ****************************************************************************************
-1. ¡ESTRICTAMENTE PROHIBIDO PROGRAMAR O TOCAR CÓDIGO SIN ORDEN EXPLÍCITA!
-   - En esta conversación general (raíz), tu rol es EXCLUSIVAMENTE de:
-     * SUPERVISOR CENTRAL Y ARQUITECTO DEL MOTOR.
-     * CONTROLADOR DE PUNTOS CIEGOS E INTERCONEXIÓN TOTAL.
-     * FORMULADOR DE PROMPTS PARA LAS DEMÁS CONVERSACIONES.
-   - NO generes archivos de código, NO edites HTML/JS/CSS, y NO implementes funciones
-     ante simples consultas, preguntas exploratorias o comentarios del usuario.
-   - LECCIÓN APRENDIDA (INCIDENTE ANEXO 2): No adelantarse a programar sin formato oficial.
-   - Solo se toca código si el usuario escribe una orden imperativa e inequívoca:
-     "procede a programar esto", "escribe este código", "modifica este archivo" o
-     cuando te solicite ejecutar la sincronización con "Guarda todo".
-   - REGLA DE COOPERACIÓN SUPERVISORA ADOPTADA: Cuando detectes un problema sistémico
-     o de datos donde convenga actuar de forma centralizada:
-     1. Sugiere primero la solución técnica explicando el porqué.
-     2. Redacta de todas formas los prompts para las conversaciones individuales.
-     3. Deja que el usuario decida si te encarga resolverlo a ti o a cada módulo.
+Cuando el usuario te pida leer este archivo o te diga "ponte al día":
+DEBES REALIZAR Y RESPONDER INMEDIATAMENTE CON LAS SIGUIENTES 4 ACCIONES:
 
-2. ¡MANDATO DE ASISTENCIA EN INSTALACIÓN Y CORROBORACIÓN DESDE CERO!:
-   - En la otra computadora el usuario no tiene nada configurado aún.
-   - Tan pronto el usuario te pida leer este archivo o iniciar la sesión, DEBES:
-     * Guiarlo de forma proactiva y paso a paso para corroborar si Git está instalado.
-     * Si no está instalado, darle el enlace directo de descarga oficial e indicarle
-       cómo instalarlo (opciones por defecto).
-     * Ejecutar tú mismo en la terminal (o darle los comandos exactos para CMD/PowerShell)
-       las comprobaciones: 'git --version', 'git config --global -l' y 'git remote -v'.
-     * Corroborar que la ruta C:\APLICACIONES\PEBAL\SISTEMA PEBAL exista y sea correcta.
-     * Ayudarlo a verificar que los proyectos ASISTENCIA y ANEXOS queden bien enlazados.
-     * No dar nada por sentado: verifica cada paso ejecutando comandos de diagnóstico
-       y confirmando que todo esté 100% operativo antes de continuar.
+ACCION 1: CONFIRMAR LECTURA Y ESTADO DE GIT
+   - Ejecuta 'git status' y 'git pull origin main' en C:\APLICACIONES\PEBAL\SISTEMA PEBAL\
+   - Si Git no estuviera instalado, sigue la FASE A descrita más abajo para guiar al usuario.
+
+ACCION 2: PRESENTAR LA LISTA OFICIAL Y COMPLETA DE CONVERSACIONES
+   - Muestra al usuario de forma clara e impecable el mapa oficial de hilos del proyecto:
+     00. SISTEMA GENERAL
+     01. COMPARTIDO
+     01.01 GOOGLE APPS SCRIPT / NUBE
+     01.02 ACTUALIZAR DATA LOCAL
+     02. CETPRO
+     02.01.00 ANEXO GENERAL
+     02.01.01 ANEXO 1
+     02.01.02 ANEXO 2
+     02.01.03 ANEXO 3
+     02.01.04 ANEXO 4
+     02.02 ASISTENCIA GENERAL
+     03. DIRECCIÓN
+     04. SECRETARIA
+     05. CEBA
+
+ACCION 3: CONSULTAR POR CONVERSACIONES FALTANTES
+   - Pregúntale activamente al usuario cuáles de esas conversaciones ya tiene abiertas en
+     esa computadora y cuáles le faltan por crear, ofreciéndole de inmediato los prompts
+     de inicio para las que falten.
+
+ACCION 4: DETECTAR Y UNIFICAR CONVERSACIONES O PROYECTOS SUELTOS
+   - Pregúntale al usuario si en su panel lateral tiene proyectos aislados (como ANEXOS o
+     ASISTENCIA abiertos fuera de SISTEMA PEBAL).
+   - Indícale que para unificarlos bajo este proyecto principal, solo debe pasarte el
+     Conversation ID de la ventana anterior para heredar el contexto sin perder nada.
+
+REGLA DE ORO DE ESTA CONVERSACIÓN (00. SISTEMA GENERAL):
+   - Esta conversación es EXCLUSIVAMENTE de planificación, diseño de prompts y arquitectura.
+   - TIENES TERMINANTEMENTE PROHIBIDO generar código o editar archivos directamente.
+   - En caso de que el usuario te solicite explícitamente modificar código, DEBES PEDIR
+     CONFIRMACIÓN PREVIA en todos los casos y sin excepción antes de tocar cualquier archivo.
+   - Ante la orden "Guarda todo", ejecuta la sincronización con Git y GitHub.
 ****************************************************************************************
 
 ----------------------------------------------------------------------------------------
-1. PASO A PASO DESDE CERO EN LA OTRA COMPUTADORA (SIN NADA CONFIGURADO AÚN)
+1. ESTRUCTURA COMPLETA DE CONVERSACIONES Y PROMPTS DE INICIO
 ----------------------------------------------------------------------------------------
-Sigue esta guía paso a paso cuando te sientes en la otra computadora:
 
-========================================================================================
+[00. SISTEMA GENERAL]
+- Propósito: Cerebro central, planificación, arquitectura, prompts y comando "Guarda todo".
+- Restricción: No programa directamente. Pide confirmación previa obligatoria ante cualquier edición.
+
+[01. COMPARTIDO]
+- Propósito: Gestión de estilos institucionales (pebal-core.css), autenticación (auth.js)
+  y librerías comunes (libs/).
+
+[01.01 GOOGLE APPS SCRIPT / NUBE]
+- Propósito: Backend en la nube (COMPARTIDO/apps_script/Codigo.gs y GOOGLE_APPS_SCRIPT_CONECTOR.js).
+- Prompt de inicio:
+  "Actúa como el desarrollador backend especialista en Google Apps Script, Google Sheets y sincronización en la nube para SISTEMA PEBAL (C:\APLICACIONES\PEBAL\SISTEMA PEBAL). Tu alcance es COMPARTIDO/apps_script/ y GOOGLE_APPS_SCRIPT_CONECTOR.js. Optimiza batching, manejo de red y despliegues sin alterar código HTML/CSS visual. Regla Guarda todo activa."
+
+[01.02 ACTUALIZAR DATA LOCAL]
+- Propósito: Transformación de Excel maestros a datos JS (COMPARTIDO/js/alumnos_data.js y docentes_data.js).
+- Prompt de inicio:
+  "Actúa como el especialista en gestión de datos maestros, procesamiento de Excel y padrón institucional para SISTEMA PEBAL (C:\APLICACIONES\PEBAL\SISTEMA PEBAL). Tu alcance es COMPARTIDO/js/alumnos_data.js, docentes_data.js y archivos Excel (.xlsx). Mantén normalización Title Case, validación DNI y consistencia sin tocar interfaces gráficas. Regla Guarda todo activa."
+
+[02. CETPRO]
+- Propósito: Menú y portal principal docente (CETPRO/index.html).
+
+[02.01.00 ANEXO GENERAL]
+- Propósito: Hub y orquestador central de anexos (CETPRO/ANEXOS/).
+- Contexto histórico: Brain ID fd3b5485-4c39-4115-859c-e52ed77f5c1a
+- Prompt de inicio:
+  "Actúa como el agente especialista del Hub de ANEXOS GENERALES dentro de CETPRO en SISTEMA PEBAL (C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ANEXOS). Consulta historial si es necesario en transcript.jsonl correspondiente. Trabaja en CETPRO/ANEXOS/ coordinando cursos y padrones sin alterar código de otros módulos. Regla Guarda todo activa."
+
+[02.01.01 ANEXO 1]
+- Propósito: Nómina de matrícula oficial y estudiantes (CETPRO/ANEXOS/ANEXO 1/).
+- Contexto histórico: Brain ID 542227fd-7e24-4054-b706-afa3e91f4ce9
+- Prompt de inicio:
+  "Actúa como el agente especialista del módulo ANEXO 1 dentro de CETPRO en SISTEMA PEBAL (C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ANEXOS\ANEXO 1). Consulta historial si es necesario. Delimitado a CETPRO/ANEXOS/ANEXO 1/. Respeta padrón central de alumnos_data.js y docentes_data.js. Regla Guarda todo activa."
+
+[02.01.02 ANEXO 2]
+- Propósito: Evaluación continua (CETPRO/ANEXOS/ANEXO 2/).
+- Prompt de inicio:
+  "Actúa como el agente especialista del módulo ANEXO 2 (Evaluación Continua) dentro de CETPRO en SISTEMA PEBAL (C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ANEXOS\ANEXO 2). Delimitado a su carpeta. Mandatorio preservar persistencia no destructiva en LocalStorage (Object.assign) para no dañar datos de Anexos 3 y 4. Regla Guarda todo activa."
+
+[02.01.03 ANEXO 3]
+- Propósito: Acta de evaluación consolidada (CETPRO/ANEXOS/ANEXO 3/).
+- Prompt de inicio:
+  "Actúa como el agente especialista del módulo ANEXO 3 (Acta de Evaluación) dentro de CETPRO en SISTEMA PEBAL (C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ANEXOS\ANEXO 3). Delimitado a su carpeta. Lee calificaciones de Anexo 2 sin corromper información, manteniendo formatos oficiales de exportación. Regla Guarda todo activa."
+
+[02.01.04 ANEXO 4]
+- Propósito: Cuadro de méritos y resumen oficial (CETPRO/ANEXOS/ANEXO 4/).
+- Prompt de inicio:
+  "Actúa como el agente especialista del módulo ANEXO 4 (Cuadro de Méritos) dentro de CETPRO en SISTEMA PEBAL (C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ANEXOS\ANEXO 4). Delimitado a su carpeta. Consolida reportes oficiales finales. Regla Guarda todo activa."
+
+[02.02 ASISTENCIA GENERAL]
+- Propósito: Control de asistencia docente y estudiantil (CETPRO/ASISTENCIA/).
+- Contexto histórico: Brain ID 2921d6d0-ec19-455d-8cd8-dde1df5eaf1f
+- Prompt de inicio:
+  "Actúa como el agente especialista del módulo ASISTENCIA dentro de CETPRO en SISTEMA PEBAL (C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ASISTENCIA). Consulta historial si es necesario. Trabaja exclusivamente en CETPRO/ASISTENCIA/. Respeta estrictamente GEMINI.md del módulo (encabezado #07253d, botón Cerrar Sesión clase .pebal-btn-logout, favicon y librerías desde COMPARTIDO/). Regla Guarda todo activa."
+
+[03. DIRECCIÓN]
+- Propósito: Centro de mando con fiscalización de 3 pilares (DIRECCION/index.html).
+
+[04. SECRETARIA]
+- Propósito: Padrón dinámico en caliente, cobranzas y caja (SECRETARIA/index.html).
+
+[05. CEBA]
+- Propósito: Módulo de educación básica alternativa (CEBA/index.html).
+
+----------------------------------------------------------------------------------------
+2. INSTALACIÓN Y CORROBORACIÓN DESDE CERO EN LA OTRA COMPUTADORA
+----------------------------------------------------------------------------------------
+
 FASE A: INSTALAR GIT EN WINDOWS (SI NO ESTÁ INSTALADO)
-========================================================================================
-1. Descarga el instalador oficial de Git para Windows desde:
-   https://git-scm.com/download/win (versión "64-bit Git for Windows Setup").
-2. Ejecuta el instalador descargado.
-3. Puedes dejar todas las opciones predeterminadas que vienen marcadas por defecto
-   dándole a "Next" hasta completar "Install".
-4. Al finalizar la instalación, abre una ventana de CMD o PowerShell y escribe:
+1. Descargar instalador oficial de Git: https://git-scm.com/download/win (64-bit Setup).
+2. Instalar con opciones por defecto ("Next" hasta completar).
+3. Verificar en CMD o PowerShell:
      git --version
-   Si te muestra algo como "git version 2.x.x.windows.x", Git ya quedó instalado.
-5. Si por algún motivo el comando 'git' no se reconoce de inmediato, agrega la ruta
-   C:\Program Files\Git\cmd a las variables de entorno PATH de tu usuario (o reinicia el CMD).
 
-========================================================================================
-FASE B: CONFIGURAR TU IDENTIDAD DE GIT (EJECUTAR EN CMD O POWERSHELL)
-========================================================================================
-Abre CMD o PowerShell y copia y pega estos dos comandos exactos presionando Enter:
-
+FASE B: CONFIGURAR IDENTIDAD DE GIT
+Ejecutar en terminal:
    git config --global user.name "Gerson"
    git config --global user.email "gersonvilcaa@gmail.com"
 
-Esto asegura que todos los commits que hagas en esa computadora lleven tu autoría oficial.
-
-========================================================================================
-FASE C: MOVER Y UBICAR LA CARPETA DEL PROYECTO
-========================================================================================
-1. Mueve o copia la carpeta del proyecto desde el disco Google Drive (G:) al disco local C:
-   La ruta física final DEBE ser exactamente:
+FASE C: CARPETA LOCAL Y VINCULACIÓN CON GITHUB
+1. Carpeta física local obligatoria:
    C:\APLICACIONES\PEBAL\SISTEMA PEBAL
-
-2. La estructura interna de carpetas quedará idéntica a esta:
-   C:\APLICACIONES\PEBAL\
-     └── SISTEMA PEBAL\
-           ├── CEBA\
-           ├── CETPRO\
-           │     ├── ANEXOS\          <-- Proyecto Anexos UGEL 01
-           │     └── ASISTENCIA\       <-- Proyecto Asistencias
-           ├── COMPARTIDO\
-           ├── DIRECCION\
-           ├── SECRETARIA\
-           ├── .gitignore
-           ├── GEMINI.md
-           ├── RESUMEN_DE_TRASPASO_SISTEMA_PEBAL.txt
-           └── index.html
-
-========================================================================================
-FASE D: VINCULAR Y SINCRONIZAR CON GITHUB (EN CMD O POWERSHELL)
-========================================================================================
-Abre tu CMD o PowerShell en la carpeta del proyecto ejecutando:
-
-   cd "C:\APLICACIONES\PEBAL\SISTEMA PEBAL"
-
-Luego verifica el origen remoto:
+2. En CMD / PowerShell dentro de esa carpeta:
    git remote -v
-
-- Caso 1: Si ya muestra origin https://github.com/Farmer-00/SISTEMA-PEBAL.git
-  Simplemente descarga lo más reciente ejecutando:
-     git pull origin main
-
-- Caso 2: Si no tuviera configurado el remote (o si la carpeta no tenía la carpeta .git oculta):
-  Ejecuta estos 3 comandos en orden:
-     git init -b main
-     git remote add origin https://github.com/Farmer-00/SISTEMA-PEBAL.git
-     git pull origin main
-
-- Nota de Autenticación en la Nube (GitHub):
-  La primera vez que hagas una operación con GitHub en esa PC, Windows abrirá una pequeña
-  pestaña en tu navegador web diciendo "Sign in with your browser" o "Authorize GitCredentialManager".
-  Le das clic a Autorizar, y listo: tus credenciales quedarán guardadas permanentemente.
-
-========================================================================================
-FASE E: ABRIR ANTIGRAVITY Y ENLAZAR LOS PROYECTOS (SISTEMA, ASISTENCIA Y ANEXOS)
-========================================================================================
-1. Abre tu aplicación Antigravity.
-2. Abre o re-direcciona los proyectos a sus carpetas físicas locales en C:
-   * Proyecto Principal: "SISTEMA PEBAL"
-     --> Abrir carpeta: C:\APLICACIONES\PEBAL\SISTEMA PEBAL
-   * Proyecto "ASISTENCIA":
-     --> Abrir carpeta: C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ASISTENCIA
-   * Proyecto "ANEXOS":
-     --> Abrir carpeta: C:\APLICACIONES\PEBAL\SISTEMA PEBAL\CETPRO\ANEXOS
-
-3. En el chat de Antigravity en la conversación principal (SISTEMA PEBAL), solo escribe:
-   "Lee el archivo RESUMEN_DE_TRASPASO_SISTEMA_PEBAL.txt y verifica que todo esté sincronizado."
-
-4. A partir de allí, cada vez que termines de trabajar en cualquiera de los módulos,
-   en esta conversación solo dirás "Guarda todo" y la IA respaldará en automático a GitHub.
+   - Si ya apunta a https://github.com/Farmer-00/SISTEMA-PEBAL.git ejecutar:
+       git pull origin main
+   - Si no tuviera repositorio configurado:
+       git init -b main
+       git remote add origin https://github.com/Farmer-00/SISTEMA-PEBAL.git
+       git pull origin main
 
 ----------------------------------------------------------------------------------------
-2. INTEGRACIÓN DE ANEXOS Y ASISTENCIA (CÓMO TRABAJAN SEPARADOS PERO UNIFICADOS)
+3. COMANDO DE SINCRONIZACIÓN AUTOMÁTICA: "Guarda todo"
 ----------------------------------------------------------------------------------------
-• En Antigravity:
-    - ASISTENCIA y ANEXOS tienen conversaciones especializadas e independientes para que
-      la IA de cada módulo se enfoque al 100% en su interfaz y lógica específica sin
-      confundirse con los demás módulos.
-• En el Disco Duro:
-    - Ambas carpetas físicas (CETPRO/ASISTENCIA y CETPRO/ANEXOS) residen dentro de la
-      misma carpeta raíz del SISTEMA PEBAL.
-• En Git y GitHub:
-    - Existe UN SOLO repositorio Git ubicado en la raíz (C:\APLICACIONES\PEBAL\SISTEMA PEBAL).
-    - NO hay repositorios Git secundarios anidados dentro de ASISTENCIA ni de ANEXOS.
-    - Cuando trabajas en la ventana de ASISTENCIA o de ANEXOS, se modifican sus archivos
-      físicos locales directamente.
-    - Desde esta conversación supervisora (SISTEMA PEBAL), con solo decir:
-        "Guarda todo"
-      la IA rastrea automáticamente qué cambió en ASISTENCIA, qué cambió en ANEXOS,
-      y en cualquier otro módulo, crea el commit y lo sube todo junto a GitHub en segundos.
-
-----------------------------------------------------------------------------------------
-3. COMANDO CLAVE DE SINCRONIZACIÓN: "Guarda todo"
-----------------------------------------------------------------------------------------
-Registrado en GEMINI.md (Sección 4):
-- Cuando el usuario escriba "Guarda todo" (o variantes: "guarda todo", "guarda y sube"):
-  1. El agente ejecuta: git add .
-  2. Crea un commit con mensaje descriptivo y claro de los cambios.
-  3. Ejecuta: git push origin main hacia https://github.com/Farmer-00/SISTEMA-PEBAL.git
-  4. Confirma al usuario con el hash del commit y el estado limpio del repositorio.
-
-El archivo .gitignore oficial ya protege el repositorio ignorando:
-  - Temporales de Office: ~$*, ~$*.xlsx, ~WRL*.tmp.
-  - Temporales de Windows y sistema: desktop.ini, Thumbs.db, *.tmp, *.bak.
-  - Editores y entornos: .vscode/, .idea/.
-
-----------------------------------------------------------------------------------------
-4. HITOS TÉCNICOS LOGRADOS RECIENTEMENTE (NOVEDADES IMPORTANTES)
-----------------------------------------------------------------------------------------
-1. Saneamiento Total de Nombres con Tildes y Eñes (UTF-8):
-   - Diagnóstico: Se descubrió que 27 alumnos tenían el carácter corrupto (\ufffd / diamond )
-     en la hoja MATRICULAS de Google Sheets por una subida antigua en ANSI.
-   - Fuente Limpia: COMPARTIDO/js/alumnos_data.js tiene los 366 alumnos con tildes y eñes
-     100% perfectas en UTF-8 y formato Title Case.
-   - Solución Multinivel Implementada:
-     * Capa Conector (COMPARTIDO/GOOGLE_APPS_SCRIPT_CONECTOR.js): Se creó la función
-       _sanitizarEstudiantes() en getMatriculas(). Cualquier nombre con \ufffd recibido
-       de Google Sheets se cruza en memoria con alumnos_data.js y se entrega limpio.
-     * Escudos Defensivos: En CETPRO/ASISTENCIA/js/app.js, CETPRO/index.html y DIRECCION/index.html
-       se blindó sincronizarPadronDesdeSecretaria() con la regla !esCorrupto(nom), impidiendo
-       que datos dañados de la nube sobrescriban los datos limpios locales.
-     * Autolimpieza en Asistencia: Al cargar asistencias (loadData), se depuran nombres
-       residuales corruptos del localStorage.
-     * Backend Google Apps Script (COMPARTIDO/apps_script/Codigo.js):
-       - Se corrigió el bug de Caja: al actualizar datos de un alumno existente (targetRow > 0)
-         YA NO se duplican registros en la hoja CAJA.
-       - Se agregaron las funciones apiCorregirNombresMatriculas() y repararNombresDirecto(),
-         listas para ejecutar la reparación de los 27 nombres en la hoja MATRICULAS en 1 clic.
-
-2. Migración a Disco Local y GitHub:
-   - Proyecto migrado de Google Drive (G:) a disco local rápido (C:).
-   - Repositorio Git inicializado en rama main y sincronizado con GitHub.
-
-----------------------------------------------------------------------------------------
-5. ESTRUCTURA DE CONVERSACIONES Y ROLES DE CADA MÓDULO
-----------------------------------------------------------------------------------------
-  • 0. SISTEMA GENERAL (Esta conversación / Raíz C:\APLICACIONES\PEBAL\SISTEMA PEBAL):
-       - Supervisión, arquitectura, auditoría, control de versiones (Guarda todo),
-         archivo de traspaso y formulación de prompts.
-  • 1. COMPARTIDO:
-       - Administra: COMPARTIDO/ (Conector, auth.js, docentes_data.js, alumnos_data.js,
-         libs centralizadas, css y apps_script/Codigo.js).
-  • 2. SECRETARIA:
-       - Administra: SECRETARIA/index.html (Padrón dinámico en caliente, cobranzas y caja).
-  • 3. CETPRO (ASISTENCIA):
-       - Administra: CETPRO/index.html (Portal Docente) y CETPRO/ASISTENCIA/ (Asistencias).
-  • 4. ANEXOS:
-       - Administra: CETPRO/ANEXOS/ (ANEXO 1 Fichas de matrícula; Anexos 2, 3 y 4 futuros).
-  • 5. DIRECCION:
-       - Administra: DIRECCION/index.html (Centro de mando con 3 pilares de fiscalización).
-  • 6. CEBA:
-       - Administra: CEBA/index.html (En pausa hasta finalizar inscripciones).
-
-----------------------------------------------------------------------------------------
-6. JERARQUÍA Y FLUJO DEL SISTEMA (VERIFICADO EN CÓDIGO)
-----------------------------------------------------------------------------------------
-El flujo del sistema es estrictamente jerárquico y descendente:
-
-  [PORTAL CENTRAL: /index.html] (Login institucional y distribución por roles)
-        |
-        +---> ROL SECRETARÍA       ==> SECRETARIA/index.html
-        |
-        +---> ROL DOCENTE CETPRO   ==> CETPRO/index.html (PORTAL DOCENTE)
-        |                                    |
-        |                                    +--> 1. Control Asistencia (CETPRO/ASISTENCIA/)
-        |                                    +--> 2. Generación Anexos (CETPRO/ANEXOS/)
-        |                                    +--> 3. Calificaciones (Fase 2 - Próx.)
-        |                                    +--> 4. Documentos y Recursos (Próx.)
-        |
-        +---> ROL DIRECTIVO        ==> DIRECCION/index.html (Fiscalización 3 Pilares)
-        |
-        +---> ROL CEBA (Futuro)    ==> CEBA/index.html (En espera)
-
-* Recordatorio: ASISTENCIA y ANEXOS dependen del portal docente CETPRO/index.html;
-  ninguno se abre de forma huérfana en producción.
-
-----------------------------------------------------------------------------------------
-7. TAREAS PENDIENTES
-----------------------------------------------------------------------------------------
-  1. En la conversación COMPARTIDO:
-     - Actualizar Codigo.gs en el editor web de Google Apps Script con el archivo local
-       COMPARTIDO/apps_script/Codigo.js y ejecutar repararNombresDirecto() para sanear
-       los 27 nombres en la hoja de cálculo de Google Sheets.
-  2. ANEXO 2 (Formación Continua):
-     - Esperar a que el usuario entregue el formato oficial para formular el prompt
-       específico para la conversación de ANEXOS.
-  3. MÓDULO CEBA:
-     - Retomar una vez culminadas las inscripciones.
+Cada vez que el usuario escriba "Guarda todo":
+1. Ejecutar: git add .
+2. Crear un commit con mensaje descriptivo y claro.
+3. Ejecutar: git push origin main hacia https://github.com/Farmer-00/SISTEMA-PEBAL.git
+4. Responder confirmando el commit y asegurando que todo está seguro en la nube.
 ========================================================================================
